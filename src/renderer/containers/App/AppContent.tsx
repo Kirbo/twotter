@@ -2,7 +2,7 @@ import { RootState } from 'twitcher';
 
 import * as React from 'react';
 import { Button, Table } from 'antd';
-import { ConnectedComponentClass, connect } from 'react-redux';
+import { ConnectedComponent, connect } from 'react-redux';
 
 import { Current } from './Styled';
 import { OBSState, connectionStatus } from '../../../redux/obs';
@@ -79,4 +79,4 @@ const smart = connect(
   }),
 );
 
-export default smart(App) as ConnectedComponentClass<any, any>;
+export default smart(App) as ConnectedComponent<any, any>;

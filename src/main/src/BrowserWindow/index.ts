@@ -10,13 +10,12 @@ let saveWindowSettingsTimeout: any = null;
 let window: any = null;
 let quit: boolean = false;
 
-
 const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
 
-const saveWindowSettings = (key: string = 'windowSettings', win: any) => () => {
+const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) => () => {
   clearTimeout(saveWindowSettingsTimeout);
   saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = await storage.get(key);
+    const windowSettings = await storage.get(key) as any;
     const position = win.getPosition();
     const size = win.getSize();
 
@@ -44,6 +43,9 @@ export const createMainWindow = async (app: any) => {
     height,
     x,
     y,
+    webPreferences: {
+      nodeIntegration: true
+    },
   });
 
   if (isDevelopment) {
@@ -126,8 +128,8 @@ export const createMainWindow = async (app: any) => {
       APOLLO_DEVELOPER_TOOLS,
     ].forEach((extension) => {
       installExtension(extension)
-        // .then((name: string) => console.log('Added Extension: ', name))
-        .catch((err: Error) => console.log('An error occurred: ', err));
+        // .then((name: string) => console.info('Added Extension: ', name))
+        .catch((err: Error) => console.error('An error occurred: ', err));
     });
   });
 
