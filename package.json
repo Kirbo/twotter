@@ -8,6 +8,7 @@
     "compile": "electron-webpack",
     "lint": "tslint -c tslint.json 'src/**/*.ts'",
     "dist": "yarn compile && electron-builder",
+    "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
     "dist:dir": "yarn dist --dir -c.compression=store -c.mac.identity=null"
   },
   "devDependencies": {
@@ -26,6 +27,7 @@
     "axios": "0.19.2",
     "babel-loader": "8.0.6",
     "connected-react-router": "6.6.1",
+    "cross-env": "6.0.3",
     "electron": "7.1.10",
     "electron-builder": "22.2.0",
     "electron-webpack": "2.7.4",

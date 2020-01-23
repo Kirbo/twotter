@@ -3,9 +3,9 @@ import { ReduxAction } from 'twitcher';
 import ACTION_TYPES from './actionTypes';
 import { ServerState } from '.';
 
-export const saveServer = (connection: ServerState): ReduxAction => ({
+export const saveServer = (server: ServerState): ReduxAction => ({
   type: ACTION_TYPES.SAVE_SERVER,
-  payload: { connection },
+  payload: { server },
 });
 
 export const createSetting = (setting: object = {}): ReduxAction => ({

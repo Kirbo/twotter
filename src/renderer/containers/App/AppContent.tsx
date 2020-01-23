@@ -1,27 +1,39 @@
 import { RootState } from 'twitcher';
 
 import * as React from 'react';
-import { Button, Table } from 'antd';
+import { Button, Table, Input } from 'antd';
 import { ConnectedComponent, connect } from 'react-redux';
 
 import { Current } from './Styled';
 import { OBSState, connectionStatus } from '../../../redux/obs';
+import { SettingsState, ServerState } from '../../../redux/settings';
+import { saveServer } from '../../../redux/settings/actions';
 import { requestConnect, requestDisconnect } from '../../../redux/obs/actions/connection';
 import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes';
 
 interface IProps {
   obs: OBSState;
+  settings: SettingsState;
   callConnect: any;
   callDisconnect: any;
   callRequestScenes: any;
   callSwitchScene: any;
+  callSaveServer: any;
 }
 
 interface ISceneRow {
   name: string;
 }
 
-const App: React.FunctionComponent<IProps> = ({ obs, callConnect, callDisconnect, callRequestScenes, callSwitchScene }): JSX.Element => {
+const App: React.FunctionComponent<IProps> = ({
+  obs,
+  settings,
+  callConnect,
+  callDisconnect,
+  callRequestScenes,
+  callSwitchScene,
+  callSaveServer,
+}): JSX.Element => {
   const columns = [
     {
       title: 'Name',
@@ -31,10 +43,28 @@ const App: React.FunctionComponent<IProps> = ({ obs, callConnect, callDisconnect
     },
   ];
 
+  const setServer = (field: string) => (e: any) => {
+    callSaveServer({
+      ...settings.server,
+      [field]: e.target.value || null,
+    })
+  };
+
   return (
     <React.Fragment>
       <div>
         connection: {obs.connection}
+      </div>
+      <div>
+        <div>
+          Host: <Input placeholder='Host' allowClear onChange={setServer('host')} value={settings.server.host} />
+        </div>
+        <div>
+          Port: <Input placeholder='Port' allowClear onChange={setServer('port')} value={settings.server.port} />
+        </div>
+        <div>
+          Password: <Input placeholder='Password' allowClear onChange={setServer('password')} value={settings.server.password} />
+        </div>
       </div>
       {obs.connection !== connectionStatus.CONNECTED ? <Button onClick={() => callConnect()}>Connect</Button> : null}
       {obs.connection === connectionStatus.CONNECTED
@@ -68,14 +98,16 @@ const App: React.FunctionComponent<IProps> = ({ obs, callConnect, callDisconnect
 };
 
 const smart = connect(
-  ({ obs }: RootState) => ({
+  ({ obs, settings }: RootState) => ({
     obs,
+    settings,
   }),
   (dispatch) => ({
     callConnect: () => dispatch(requestConnect()),
     callDisconnect: () => dispatch(requestDisconnect()),
     callRequestScenes: () => dispatch(requestScenes()),
     callSwitchScene: (sceneName: string) => dispatch(switchScene(sceneName)),
+    callSaveServer: (server: ServerState) => dispatch(saveServer(server)),
   }),
 );
 

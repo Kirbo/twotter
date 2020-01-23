@@ -98,40 +98,42 @@ export const createMainWindow = async (app: any) => {
     });
   });
 
-  window.webContents.on('did-finish-load', () => {
-    const {
-      default: installExtension,
-      // EMBER_INSPECTOR,
-      REACT_DEVELOPER_TOOLS,
-      // BACKBONE_DEBUGGER,
-      // JQUERY_DEBUGGER,
-      // ANGULARJS_BATARANG,
-      // VUEJS_DEVTOOLS,
-      REDUX_DEVTOOLS,
-      // REACT_PERF,
-      // CYCLEJS_DEVTOOL,
-      // MOBX_DEVTOOLS,
-      APOLLO_DEVELOPER_TOOLS,
-    } = require('electron-devtools-installer');
+  if (isDevelopment) {
+    window.webContents.on('did-finish-load', () => {
+      const {
+        default: installExtension,
+        // EMBER_INSPECTOR,
+        REACT_DEVELOPER_TOOLS,
+        // BACKBONE_DEBUGGER,
+        // JQUERY_DEBUGGER,
+        // ANGULARJS_BATARANG,
+        // VUEJS_DEVTOOLS,
+        REDUX_DEVTOOLS,
+        // REACT_PERF,
+        // CYCLEJS_DEVTOOL,
+        // MOBX_DEVTOOLS,
+        APOLLO_DEVELOPER_TOOLS,
+      } = require('electron-devtools-installer');
 
-    [
-      // EMBER_INSPECTOR,
-      REACT_DEVELOPER_TOOLS,
-      // BACKBONE_DEBUGGER,
-      // JQUERY_DEBUGGER,
-      // ANGULARJS_BATARANG,
-      // VUEJS_DEVTOOLS,
-      REDUX_DEVTOOLS,
-      // REACT_PERF,
-      // CYCLEJS_DEVTOOL,
-      // MOBX_DEVTOOLS,
-      APOLLO_DEVELOPER_TOOLS,
-    ].forEach((extension) => {
-      installExtension(extension)
-        // .then((name: string) => console.info('Added Extension: ', name))
-        .catch((err: Error) => console.error('An error occurred: ', err));
+      [
+        // EMBER_INSPECTOR,
+        REACT_DEVELOPER_TOOLS,
+        // BACKBONE_DEBUGGER,
+        // JQUERY_DEBUGGER,
+        // ANGULARJS_BATARANG,
+        // VUEJS_DEVTOOLS,
+        REDUX_DEVTOOLS,
+        // REACT_PERF,
+        // CYCLEJS_DEVTOOL,
+        // MOBX_DEVTOOLS,
+        APOLLO_DEVELOPER_TOOLS,
+      ].forEach((extension) => {
+        installExtension(extension)
+          // .then((name: string) => console.info('Added Extension: ', name))
+          .catch((err: Error) => console.error('An error occurred: ', err));
+      });
     });
-  });
+  }
 
   return window;
 };
