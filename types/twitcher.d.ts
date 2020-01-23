@@ -2,7 +2,6 @@ import { Action, Store } from 'redux';
 
 import { OBSState } from '../src/redux/obs';
 import { SettingsState } from '../src/redux/settings';
-import { ConnectionState } from '../src/redux/connection';
 import { PowerState } from '../src/redux/powerState';
 
 interface GenericObject {
@@ -38,7 +37,6 @@ export interface Scene {
 
 export interface RootState {
   router: any,
-  connection: ConnectionState,
   powerState: PowerState,
   obs: OBSState,
   settings: SettingsState,

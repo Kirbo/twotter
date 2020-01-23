@@ -4,12 +4,14 @@ import {
   watchConnect,
   watchDisconnect,
   watchConnectionSetState,
-} from './connection/sagas';
+  watchRequestScenes,
+} from './obs/sagaWatchers';
 
 export default function* root() {
   yield all([
     watchConnect(),
     watchDisconnect(),
     watchConnectionSetState(),
+    watchRequestScenes(),
   ]);
 }

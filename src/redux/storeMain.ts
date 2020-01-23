@@ -11,18 +11,20 @@ import { rootReducerMain } from './rootReducer';
 const configureStore = (initialState: object = {}) => {
   const sagaMiddleware = createSagaMiddleware({ sagaMonitor });
 
+  const enhancer: any = compose(
+    applyMiddleware(
+      sagaMiddleware,
+      thunk,
+    ),
+    electronEnhancer({
+      dispatchProxy: (a: ReduxAction) => store.dispatch(a),
+    }),
+  );
+
   const store = createStore(
     rootReducerMain,
     initialState,
-    compose(
-      applyMiddleware(
-        sagaMiddleware,
-        thunk,
-      ),
-      electronEnhancer({
-        dispatchProxy: (a: ReduxAction) => store.dispatch(a),
-      }),
-    ),
+    enhancer,
   ) as TwitcherStore;
 
   if (module.hot) {

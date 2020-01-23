@@ -7609,10 +7609,10 @@ reduce-function-call@^1.0.1:
   dependencies:
     balanced-match "^0.4.2"
 
-redux-electron-store@0.6.4:
-  version "0.6.4"
-  resolved "https://registry.npmjs.org/redux-electron-store/-/redux-electron-store-0.6.4.tgz#c128114938d23673babd9b1eb541b95fe30b21a5"
-  integrity sha512-TimUtU32jxHYEcbHOvad1pS1LcPD9v7X+36SnaZUfFcj+Yzme/r4V1K5WnAwxBnvlRuM3byWLNuTVqTt165biQ==
+redux-electron-store@0.6.6:
+  version "0.6.6"
+  resolved "https://registry.npmjs.org/redux-electron-store/-/redux-electron-store-0.6.6.tgz#8738f6f7845d61cfcf56f51c31de189bf99d6cab"
+  integrity sha512-4Rk0cnj2tsmlcd6LNh1imC1i3epSgF97xBKAVKK6W+lC/o+r4nVu1fNS5BlnFnSOhTXHdvgTBGXLvxBxOdGhIQ==
   dependencies:
     lodash "^4.13.1"
 

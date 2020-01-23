@@ -8,13 +8,41 @@ export default (state: OBSState = initialState, action: ReduxAction) => {
   const { type, payload } = action;
 
   const types = {
+    // Connection reducers
+    [ACTION_TYPES.CONNECTION_STATE]: (): OBSState => ({
+      ...state,
+      connection: payload.newStatus,
+    }),
+    [ACTION_TYPES.CONNECT]: (): OBSState => ({
+      ...state,
+      connection: payload.newStatus,
+    }),
+    [ACTION_TYPES.DISCONNECT]: (): OBSState => ({
+      ...state,
+      connection: payload.newStatus,
+    }),
+
+    // Streaming reducers
     [ACTION_TYPES.STREAMING]: (): OBSState => ({
       ...state,
-      streaming: payload.streaming,
+      streaming: payload.newStatus,
     }),
     [ACTION_TYPES.RECORDING]: (): OBSState => ({
       ...state,
-      recording: payload.recording,
+      recording: payload.newStatus,
+    }),
+
+    // Scene reducers
+    [ACTION_TYPES.REQUEST_SCENES]: (): OBSState => ({
+      ...state,
+    }),
+    [ACTION_TYPES.UPDATE_SCENES]: (): OBSState => ({
+      ...state,
+      scenes: payload.newScenes,
+    }),
+    [ACTION_TYPES.CURRENT_SCENE]: (): OBSState => ({
+      ...state,
+      currentScene: payload.currentScene,
     }),
   };
 

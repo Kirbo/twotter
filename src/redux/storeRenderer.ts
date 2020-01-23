@@ -18,20 +18,23 @@ declare global {
 }
 
 const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+// const composeEnhancer = compose;
 
 const configureStore = (initialState: object = {}) => {
+  const enhancer: any = composeEnhancer(
+    applyMiddleware(
+      routerMiddleware(history),
+      thunk,
+    ),
+    electronEnhancer({
+      dispatchProxy: (a: ReduxAction) => store.dispatch(a),
+    }),
+  );
+
   const store = createStore(
     rootReducerRenderer(history),
     initialState,
-    composeEnhancer(
-      applyMiddleware(
-        routerMiddleware(history),
-        thunk,
-      ),
-      electronEnhancer({
-        dispatchProxy: (a: ReduxAction) => store.dispatch(a),
-      }),
-    ),
+    enhancer,
   );
 
   if (module.hot) {

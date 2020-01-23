@@ -4,37 +4,42 @@ import * as React from 'react';
 import { Button } from 'antd';
 import { ConnectedComponentClass, connect } from 'react-redux';
 
-import { requestConnect, requestDisconnect, ConnectionState, status } from '../../../redux/connection';
+import { OBSState } from '../../../redux/obs';
+import { requestConnect, requestDisconnect } from '../../../redux/obs/actions/connection';
+import { requestScenes } from '../../../redux/obs/actions/scenes';
 
 interface IProps {
-  connection: ConnectionState;
+  obs: OBSState;
   callConnect: any;
   callDisconnect: any;
+  callRequestScenes: any;
 }
 
-const App: React.FunctionComponent<IProps> = ({ connection, callConnect, callDisconnect }): JSX.Element => (
+const App: React.FunctionComponent<IProps> = ({ obs, callConnect, callDisconnect, callRequestScenes }): JSX.Element => (
   <React.Fragment>
     <div>
-      connection: {connection}
+      connection: {obs.connection}
     </div>
-    <Button
-      onClick={() => {
-        [status.INITIAL, status.DISCONNECTED, status.DISCONNECTING].includes(connection) ? callConnect() : callDisconnect();
-      }}
-      // disabled={[status.CONNECTING, status.DISCONNECTING].includes(connection)}
-    >
-      {[status.INITIAL, status.DISCONNECTED, status.DISCONNECTING].includes(connection) ? 'Connect' : 'Disconnect'}
+    <Button onClick={() => callConnect()}>Connect</Button>
+    <Button onClick={() => callDisconnect()}>Disconnect</Button>
+
+    <Button onClick={() => callRequestScenes()}>
+      Get Scenes
     </Button>
+
+    <pre>Current scene: {obs.currentScene}</pre>
+    <pre>Scenes: {JSON.stringify(obs.scenes, null, 2)}</pre>
   </React.Fragment>
 );
 
 const smart = connect(
-  ({ connection }: RootState) => ({
-    connection,
+  ({ obs }: RootState) => ({
+    obs,
   }),
   (dispatch) => ({
     callConnect: () => dispatch(requestConnect()),
     callDisconnect: () => dispatch(requestDisconnect()),
+    callRequestScenes: () => dispatch(requestScenes()),
   }),
 );
 

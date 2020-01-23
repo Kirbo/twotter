@@ -1,0 +1,43 @@
+import { take, call, put, delay } from 'redux-saga/effects';
+
+import * as connection from './actions/connection';
+import ACTION_TYPES from './actionTypes/index';
+
+import {
+  requestConnect,
+  requestDisconnect,
+  requestScenes,
+} from './sagas';
+
+
+export function* watchConnect() {
+  while (true) {
+    yield take(ACTION_TYPES.CONNECT);
+    yield delay(100);
+    yield call(requestConnect);
+  }
+}
+
+export function* watchDisconnect() {
+  while (true) {
+    yield take(ACTION_TYPES.DISCONNECT);
+    yield delay(100);
+    yield call(requestDisconnect);
+  }
+}
+
+export function* watchConnectionSetState() {
+  while (true) {
+    const { payload } = yield take(ACTION_TYPES.CONNECTION_STATE);
+    const { newStatus } = payload;
+    yield put(connection.updateConnectionState(newStatus));
+  }
+}
+
+export function* watchRequestScenes() {
+  while (true) {
+    yield take(ACTION_TYPES.REQUEST_SCENES);
+    yield delay(100);
+    yield call(requestScenes);
+  }
+}

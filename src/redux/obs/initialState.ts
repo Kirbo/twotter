@@ -1,7 +1,9 @@
-import { OBSState } from '.';
+import { OBSState, connectionStatus, streamingStatus, recordingStatus } from '.';
 
 export default {
-  streaming: false,
-  recording: false,
+  connection: connectionStatus.INITIAL,
+  streaming: streamingStatus.INITIAL,
+  recording: recordingStatus.INITIAL,
   scenes: [],
+  currentScene: '',
 } as OBSState;
