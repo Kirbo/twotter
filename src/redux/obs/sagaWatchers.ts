@@ -7,6 +7,7 @@ import {
   requestConnect,
   requestDisconnect,
   requestScenes,
+  requestSwitchScene,
 } from './sagas';
 
 
@@ -39,5 +40,14 @@ export function* watchRequestScenes() {
     yield take(ACTION_TYPES.REQUEST_SCENES);
     yield delay(100);
     yield call(requestScenes);
+  }
+}
+
+export function* watchSwitchScene() {
+  while (true) {
+    const { payload } = yield take(ACTION_TYPES.SWITCH_SCENE);
+    const sceneName = payload.updated.obs.currentScene;
+    yield delay(100);
+    yield call(requestSwitchScene, sceneName);
   }
 }

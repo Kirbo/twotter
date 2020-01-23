@@ -64,3 +64,13 @@ export function requestScenes() {
     store.dispatch(scenes.updateScenes(data.scenes));
   });
 }
+
+
+export function requestSwitchScene(sceneName: string) {
+  obs.sendCallback('SetCurrentScene', { 'scene-name': sceneName }, (error, data: any) => {
+    if (error) {
+      console.error('error', error);
+      return;
+    }
+  });
+}
