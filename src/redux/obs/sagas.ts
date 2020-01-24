@@ -26,12 +26,12 @@ export function* requestConnect() {
     .on('StreamStatus', (data) => updateStream(data))
 
     // Status events - recording
-    .on('RecordingStarting', () => store.dispatch(status.recording(recordingStatus.STARTING)))
-    .on('RecordingStarted', () => store.dispatch(status.recording(recordingStatus.STARTED)))
-    .on('RecordingStopping', () => store.dispatch(status.recording(recordingStatus.STOPPING)))
-    .on('RecordingStopped', () => store.dispatch(status.recording(recordingStatus.STOPPED)))
-    .on('RecordingPaused', () => store.dispatch(status.recording(recordingStatus.PAUSED)))
-    .on('RecordingResumed', () => store.dispatch(status.recording(recordingStatus.RESUMED)))
+    .on('RecordingStarting', () => store.dispatch(status.updateRecording({ status: recordingStatus.STARTING })))
+    .on('RecordingStarted', () => store.dispatch(status.updateRecording({ status: recordingStatus.STARTED })))
+    .on('RecordingStopping', () => store.dispatch(status.updateRecording({ status: recordingStatus.STOPPING })))
+    .on('RecordingStopped', () => store.dispatch(status.updateRecording({ status: recordingStatus.STOPPED })))
+    .on('RecordingPaused', () => store.dispatch(status.updateRecording({ status: recordingStatus.PAUSED })))
+    .on('RecordingResumed', () => store.dispatch(status.updateRecording({ status: recordingStatus.RESUMED })))
 
     // Scenes events
     .on('SwitchScenes', (data: any) => store.dispatch(scenes.updateCurrentScene(data.sceneName)))
