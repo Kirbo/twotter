@@ -16,7 +16,7 @@ export function* requestConnect() {
 
   obs
     // Connection events
-    .on('ConnectionClosed', () => store.dispatch(connection.updateConnectionState(connectionStatus.DISCONNECTED)))
+    .on('ConnectionClosed', () => store.dispatch(connection.updateConnectionState({ status: connectionStatus.DISCONNECTED })))
 
     // Status events - streaming
     .on('StreamStarting', () => store.dispatch(status.updateStreaming({ status: streamingStatus.STARTING })))
@@ -40,13 +40,13 @@ export function* requestConnect() {
   obs
     .connect({ address: `${settings.server.host}:${settings.server.port}`, password: settings.server.password })
     .then(() => {
-      store.dispatch(connection.updateConnectionState(connectionStatus.CONNECTED));
+      store.dispatch(connection.updateConnectionState({ status: connectionStatus.CONNECTED }));
       store.dispatch(scenes.requestScenes());
       store.dispatch(status.requestStreamingStatus());
     })
     .catch((error) => {
       console.error('error', error);
-      store.dispatch(connection.updateConnectionState(connectionStatus.ERROR));
+      store.dispatch(connection.updateConnectionState({ status: connectionStatus.ERROR }));
     });
 }
 
@@ -92,7 +92,7 @@ const updateStream = (data: any) => {
 
 export function* requestDisconnect() {
   obs.disconnect();
-  yield put(connection.updateConnectionState(connectionStatus.DISCONNECTED));
+  yield put(connection.updateConnectionState({ status: connectionStatus.DISCONNECTED }));
 }
 
 export function requestScenes() {

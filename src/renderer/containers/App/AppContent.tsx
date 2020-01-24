@@ -53,7 +53,16 @@ const App: React.FunctionComponent<IProps> = ({
   return (
     <React.Fragment>
       <div>
-        connection: {obs.connection}
+        connection: {obs.connection.status}
+        {obs.connection.status !== connectionStatus.CONNECTED
+          ? null
+          : (
+            <React.Fragment>
+              , recording: {obs.recording.status}
+              , streaming: {obs.streaming.status}
+            </React.Fragment>
+          )
+        }
       </div>
       <div>
         <div>
@@ -66,8 +75,8 @@ const App: React.FunctionComponent<IProps> = ({
           Password: <Input placeholder='Password' allowClear onChange={setServer('password')} value={settings.server.password} />
         </div>
       </div>
-      {obs.connection !== connectionStatus.CONNECTED ? <Button onClick={() => callConnect()}>Connect</Button> : null}
-      {obs.connection === connectionStatus.CONNECTED
+      {obs.connection.status !== connectionStatus.CONNECTED ? <Button onClick={() => callConnect()}>Connect</Button> : null}
+      {obs.connection.status === connectionStatus.CONNECTED
         ? (
           <React.Fragment>
             <Button onClick={() => callDisconnect()}>Disconnect</Button>
@@ -83,7 +92,7 @@ const App: React.FunctionComponent<IProps> = ({
               onRow={({ name }: ISceneRow) => {
                 return {
                   onClick: () => {
-                    if (obs.connection === connectionStatus.CONNECTED) {
+                    if (obs.connection.status === connectionStatus.CONNECTED) {
                       callSwitchScene(name);
                     }
                   },

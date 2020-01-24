@@ -3,7 +3,6 @@ import { all } from 'redux-saga/effects';
 import {
   watchConnect,
   watchDisconnect,
-  watchConnectionSetState,
   watchRequestScenes,
   watchSwitchScene,
   watchRequestStreamingStatus,
@@ -13,7 +12,6 @@ export default function* root() {
   yield all([
     watchConnect(),
     watchDisconnect(),
-    watchConnectionSetState(),
     watchRequestScenes(),
     watchSwitchScene(),
     watchRequestStreamingStatus(),

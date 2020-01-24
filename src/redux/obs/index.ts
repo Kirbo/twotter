@@ -9,7 +9,12 @@ export enum connectionStatus {
   ERROR = 'error',
 }
 
-export type ConnectionState = connectionStatus;
+interface IConnectionState {
+  status: connectionStatus;
+  update?: boolean;
+}
+
+export type ConnectionState = IConnectionState;
 
 export enum streamingStatus {
   INITIAL = 'initial',

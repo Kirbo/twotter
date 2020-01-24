@@ -6,17 +6,17 @@ import {
   connectionStatus,
 } from '..';
 
-export const updateConnectionState = (newStatus: ConnectionState = connectionStatus.INITIAL): ReduxActionUpdate => ({
+export const updateConnectionState = (connection: ConnectionState): ReduxActionUpdate => ({
   type: ACTION_TYPES.CONNECTION_STATE,
-  payload: { newStatus },
+  payload: { connection },
 });
 
-export const requestConnect = (newStatus: ConnectionState = connectionStatus.CONNECTING): ReduxActionUpdate => ({
-  type: ACTION_TYPES.CONNECT,
-  payload: { newStatus },
+export const requestConnect = (): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REQUEST_CONNECT,
+  payload: { connection: { status: connectionStatus.CONNECTING } }
 });
 
-export const requestDisconnect = (newStatus: ConnectionState = connectionStatus.DISCONNECTING): ReduxActionUpdate => ({
-  type: ACTION_TYPES.DISCONNECT,
-  payload: { newStatus },
+export const requestDisconnect = (): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REQUEST_DISCONNECT,
+  payload: { connection: { status: connectionStatus.DISCONNECTING } }
 });
