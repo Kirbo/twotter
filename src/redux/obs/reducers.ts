@@ -9,17 +9,26 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
 
   const types = {
     // Connection reducers
+    [ACTION_TYPES.REQUEST_CONNECT]: (): OBSState => ({
+      ...state,
+      connection: {
+        ...state.connection,
+        ...payload.connection,
+      },
+    }),
+    [ACTION_TYPES.REQUEST_DISCONNECT]: (): OBSState => ({
+      ...state,
+      connection: {
+        ...state.connection,
+        ...payload.connection,
+      },
+    }),
     [ACTION_TYPES.CONNECTION_STATE]: (): OBSState => ({
       ...state,
-      connection: payload.newStatus,
-    }),
-    [ACTION_TYPES.CONNECT]: (): OBSState => ({
-      ...state,
-      connection: payload.newStatus,
-    }),
-    [ACTION_TYPES.DISCONNECT]: (): OBSState => ({
-      ...state,
-      connection: payload.newStatus,
+      connection: {
+        ...state.connection,
+        ...payload.connection,
+      },
     }),
 
     // Streaming reducers

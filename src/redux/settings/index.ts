@@ -1,7 +1,7 @@
 export interface IServerState {
   host: string;
   port: number;
-  password: string;
+  password?: string;
 }
 
 export type ServerState = IServerState;

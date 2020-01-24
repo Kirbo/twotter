@@ -1,6 +1,5 @@
-import { take, call, put, delay, select } from 'redux-saga/effects';
+import { take, call, delay, select } from 'redux-saga/effects';
 
-import * as connection from './actions/connection';
 import ACTION_TYPES from './actionTypes/index';
 import { connectionStatus } from '.';
 
@@ -15,7 +14,7 @@ import {
 
 export function* watchConnect() {
   while (true) {
-    yield take(ACTION_TYPES.CONNECT);
+    yield take(ACTION_TYPES.REQUEST_CONNECT);
     yield delay(100);
     yield call(requestConnect);
   }
@@ -23,17 +22,9 @@ export function* watchConnect() {
 
 export function* watchDisconnect() {
   while (true) {
-    yield take(ACTION_TYPES.DISCONNECT);
+    yield take(ACTION_TYPES.REQUEST_DISCONNECT);
     yield delay(100);
     yield call(requestDisconnect);
-  }
-}
-
-export function* watchConnectionSetState() {
-  while (true) {
-    const { payload } = yield take(ACTION_TYPES.CONNECTION_STATE);
-    const { newStatus } = payload;
-    yield put(connection.updateConnectionState(newStatus));
   }
 }
 

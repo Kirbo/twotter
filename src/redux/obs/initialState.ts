@@ -1,7 +1,9 @@
 import { OBSState, connectionStatus, streamingStatus, recordingStatus } from '.';
 
 export default {
-  connection: connectionStatus.INITIAL,
+  connection: {
+    status: connectionStatus.INITIAL,
+  },
   streaming: {
     status: streamingStatus.INITIAL,
     timecode: '00:00:00.000',
