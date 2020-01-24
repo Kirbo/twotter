@@ -1,4 +1,4 @@
-import { take, takeEvery, call, put, delay, select } from 'redux-saga/effects';
+import { take, call, put, delay, select } from 'redux-saga/effects';
 
 import * as connection from './actions/connection';
 import ACTION_TYPES from './actionTypes/index';
