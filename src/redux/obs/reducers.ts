@@ -17,7 +17,7 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
       },
     }),
     [ACTION_TYPES.REQUEST_DISCONNECT]: (): OBSState => ({
-      ...state,
+      ...initialState,
       connection: {
         ...state.connection,
         ...payload.connection,
