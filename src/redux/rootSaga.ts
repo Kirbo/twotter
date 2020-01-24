@@ -6,6 +6,7 @@ import {
   watchConnectionSetState,
   watchRequestScenes,
   watchSwitchScene,
+  watchRequestStreamingStatus,
 } from './obs/sagaWatchers';
 
 export default function* root() {
@@ -15,5 +16,6 @@ export default function* root() {
     watchConnectionSetState(),
     watchRequestScenes(),
     watchSwitchScene(),
+    watchRequestStreamingStatus(),
   ]);
 }

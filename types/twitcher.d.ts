@@ -18,9 +18,13 @@ export type ScopedActions = GenericObject;
 export type Actions = GenericObject;
 export type ReduxActionPayload = GenericObject;
 
-export interface ReduxAction extends Action {
+export interface ReduxActionUpdate extends Action {
   type: any,
   payload: ReduxActionPayload,
+}
+
+export interface ReduxActionRequest extends Action {
+  type: any,
 }
 
 export interface Scene {

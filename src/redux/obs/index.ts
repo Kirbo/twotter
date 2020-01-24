@@ -19,7 +19,12 @@ export enum streamingStatus {
   STOPPED = 'stopped',
 }
 
-export type StreamingState = streamingStatus;
+interface IStreamingState {
+  status: streamingStatus;
+  timecode?: string;
+}
+
+export type StreamingState = IStreamingState;
 
 export enum recordingStatus {
   INITIAL = 'initial',
@@ -30,14 +35,40 @@ export enum recordingStatus {
   PAUSED = 'paused',
   RESUMED = 'resumed',
 }
+interface IRecordingState {
+  status: recordingStatus;
+  timecode?: string;
+}
 
-export type RecordingState = recordingStatus;
+export type RecordingState = IRecordingState;
+
+interface IStatsState {
+  previewOnly: boolean;
+  replayBufferActive: boolean;
+  fps: number;
+  strain: number;
+  averageFrameTime: number;
+  cpuUsage: number;
+  memoryUsage: number;
+  bytesPerSec: number;
+  kbitsPerSec: number;
+  freeDiskSpace: number;
+  numDroppedFrames: number;
+  numTotalFrames: number;
+  outputSkippedFrames: number;
+  outputTotalFrames: number;
+  renderMissedFrames: number;
+  renderTotalFrames: number;
+}
+
+export type StatsState = IStatsState;
 
 export interface IOBSState {
   connection: ConnectionState;
   streaming: StreamingState;
   recording: RecordingState;
   scenes: Scene[];
+  stats: StatsState;
   currentScene: string;
 }
 

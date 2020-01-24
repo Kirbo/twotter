@@ -1,4 +1,4 @@
-import { ReduxAction, ScopedActions } from 'twitcher';
+import { ReduxActionUpdate, ScopedActions } from 'twitcher';
 
 import { scopeActions } from '../helper';
 import { status } from '.';
@@ -11,7 +11,7 @@ const ACTIONS = {
 
 export const ACTION_TYPES = scopeActions(SCOPE, ACTIONS) as ScopedActions;
 
-export const updatePowerState = (newStatus: status): ReduxAction => ({
+export const updatePowerState = (newStatus: status): ReduxActionUpdate => ({
   type: ACTION_TYPES.POWER_STATE,
   payload: { newStatus },
 });

@@ -1,4 +1,4 @@
-import { ReduxAction } from 'twitcher';
+import { ReduxActionUpdate } from 'twitcher';
 
 import { createBrowserHistory } from 'history';
 import { applyMiddleware, compose, createStore } from 'redux';
@@ -27,7 +27,7 @@ const configureStore = (initialState: object = {}) => {
       thunk,
     ),
     electronEnhancer({
-      dispatchProxy: (a: ReduxAction) => store.dispatch(a),
+      dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
     }),
   );
 

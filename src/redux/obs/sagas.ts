@@ -19,10 +19,11 @@ export function* requestConnect() {
     .on('ConnectionClosed', () => store.dispatch(connection.updateConnectionState(connectionStatus.DISCONNECTED)))
 
     // Status events - streaming
-    .on('StreamStarting', () => store.dispatch(status.streaming(streamingStatus.STARTING)))
-    .on('StreamStarted', () => store.dispatch(status.streaming(streamingStatus.STARTED)))
-    .on('StreamStopping', () => store.dispatch(status.streaming(streamingStatus.STOPPING)))
-    .on('StreamStopped', () => store.dispatch(status.streaming(streamingStatus.STOPPED)))
+    .on('StreamStarting', () => store.dispatch(status.updateStreaming({ status: streamingStatus.STARTING })))
+    .on('StreamStarted', () => store.dispatch(status.updateStreaming({ status: streamingStatus.STARTED })))
+    .on('StreamStopping', () => store.dispatch(status.updateStreaming({ status: streamingStatus.STOPPING })))
+    .on('StreamStopped', () => store.dispatch(status.updateStreaming({ status: streamingStatus.STOPPED })))
+    .on('StreamStatus', (data) => updateStream(data))
 
     // Status events - recording
     .on('RecordingStarting', () => store.dispatch(status.recording(recordingStatus.STARTING)))
@@ -41,11 +42,52 @@ export function* requestConnect() {
     .then(() => {
       store.dispatch(connection.updateConnectionState(connectionStatus.CONNECTED));
       store.dispatch(scenes.requestScenes());
+      store.dispatch(status.requestStreamingStatus());
     })
     .catch((error) => {
       console.error('error', error);
       store.dispatch(connection.updateConnectionState(connectionStatus.ERROR));
     });
+}
+
+const updateStream = (data: any) => {
+  const {
+    previewOnly,
+    replayBufferActive,
+    fps,
+    strain,
+    averageFrameTime,
+    cpuUsage,
+    memoryUsage,
+    bytesPerSec,
+    kbitsPerSec,
+    freeDiskSpace,
+    numDroppedFrames,
+    numTotalFrames,
+    outputSkippedFrames,
+    outputTotalFrames,
+    renderMissedFrames,
+    renderTotalFrames,
+  }: any = data;
+
+  store.dispatch(status.updateStats({
+    previewOnly,
+    replayBufferActive,
+    fps,
+    strain,
+    averageFrameTime,
+    cpuUsage,
+    memoryUsage,
+    bytesPerSec,
+    kbitsPerSec,
+    freeDiskSpace,
+    numDroppedFrames,
+    numTotalFrames,
+    outputSkippedFrames,
+    outputTotalFrames,
+    renderMissedFrames,
+    renderTotalFrames,
+  }))
 }
 
 export function* requestDisconnect() {
@@ -65,6 +107,39 @@ export function requestScenes() {
   });
 }
 
+export function requestStreamingStatus() {
+  obs.sendCallback('GetStreamingStatus', (error, data: any) => {
+    if (error) {
+      console.error('error', error);
+      return;
+    }
+
+    const { streaming, recording, recordingPaused, streamTimecode = '00:00:00.000', recTimecode = '00:00:00.000' } = data;
+
+    const getRecordingStatus = () => {
+      if (recordingPaused) {
+        return recordingStatus.PAUSED;
+      } else if (recording) {
+        return recordingStatus.STARTED;
+      }
+
+      return recordingStatus.STOPPED;
+    }
+
+    const newRecordingStatus = {
+      status: getRecordingStatus(),
+      timecode: recTimecode,
+    }
+
+    const newStreamingStatus = {
+      status: streaming ? streamingStatus.STARTED : streamingStatus.STOPPED,
+      timecode: streamTimecode,
+    }
+
+    store.dispatch(status.updateRecording(newRecordingStatus));
+    store.dispatch(status.updateStreaming(newStreamingStatus));
+  });
+}
 
 export function requestSwitchScene(sceneName: string) {
   obs.sendCallback('SetCurrentScene', { 'scene-name': sceneName }, (error, data: any) => {

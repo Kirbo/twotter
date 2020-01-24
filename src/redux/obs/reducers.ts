@@ -1,10 +1,10 @@
-import { ReduxAction } from 'twitcher';
+import { ReduxActionUpdate } from 'twitcher';
 
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 import { OBSState } from '.';
 
-export default (state: OBSState = initialState, action: ReduxAction) => {
+export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
 
   const types = {
@@ -23,19 +23,31 @@ export default (state: OBSState = initialState, action: ReduxAction) => {
     }),
 
     // Streaming reducers
+    [ACTION_TYPES.REQUEST_STREAMING_STATUS]: (): OBSState => state,
     [ACTION_TYPES.STREAMING]: (): OBSState => ({
       ...state,
-      streaming: payload.newStatus,
+      streaming: {
+        ...state.streaming,
+        ...payload.streaming,
+      },
     }),
     [ACTION_TYPES.RECORDING]: (): OBSState => ({
       ...state,
-      recording: payload.newStatus,
+      recording: {
+        ...state.recording,
+        ...payload.recording,
+      },
+    }),
+    [ACTION_TYPES.UPDATE_STATS]: (): OBSState => ({
+      ...state,
+      stats: {
+        ...state.stats,
+        ...payload.stats,
+      },
     }),
 
     // Scene reducers
-    [ACTION_TYPES.REQUEST_SCENES]: (): OBSState => ({
-      ...state,
-    }),
+    [ACTION_TYPES.REQUEST_SCENES]: (): OBSState => state,
     [ACTION_TYPES.UPDATE_SCENES]: (): OBSState => ({
       ...state,
       scenes: payload.newScenes,

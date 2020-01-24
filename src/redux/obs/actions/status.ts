@@ -1,20 +1,27 @@
-import { ReduxAction } from 'twitcher';
+import { ReduxActionUpdate, ReduxActionRequest } from 'twitcher';
 
 import ACTION_TYPES from '../actionTypes';
 import {
   StreamingState,
   RecordingState,
-  streamingStatus,
-  recordingStatus,
+  StatsState,
 } from '..';
 
 
-export const streaming = (newStatus: StreamingState = streamingStatus.INITIAL): ReduxAction => ({
+
+export const requestStreamingStatus = (): ReduxActionRequest => ({ type: ACTION_TYPES.REQUEST_STREAMING_STATUS });
+
+export const updateStreaming = (streaming: StreamingState): ReduxActionUpdate => ({
   type: ACTION_TYPES.STREAMING,
-  payload: { newStatus },
+  payload: { streaming },
 });
 
-export const recording = (newStatus: RecordingState = recordingStatus.INITIAL): ReduxAction => ({
+export const updateRecording = (recording: RecordingState): ReduxActionUpdate => ({
   type: ACTION_TYPES.RECORDING,
-  payload: { newStatus },
+  payload: { recording },
+});
+
+export const updateStats = (stats: StatsState): ReduxActionUpdate => ({
+  type: ACTION_TYPES.UPDATE_STATS,
+  payload: { stats },
 });

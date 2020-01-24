@@ -1,24 +1,21 @@
-import { ReduxAction, Scene } from 'twitcher';
+import { ReduxActionUpdate, ReduxActionRequest, Scene } from 'twitcher';
 
 import ACTION_TYPES from '../actionTypes';
 
-export const requestScenes = (): ReduxAction => ({
-  type: ACTION_TYPES.REQUEST_SCENES,
-  payload: {},
-});
+export const requestScenes = (): ReduxActionRequest => ({ type: ACTION_TYPES.REQUEST_SCENES });
 
-export const updateScenes = (newScenes: Scene[] = []): ReduxAction => ({
+export const updateScenes = (newScenes: Scene[] = []): ReduxActionUpdate => ({
   type: ACTION_TYPES.UPDATE_SCENES,
   payload: { newScenes },
 });
 
-export const updateCurrentScene = (currentScene: string = ''): ReduxAction => ({
+export const updateCurrentScene = (currentScene: string = ''): ReduxActionUpdate => ({
   type: ACTION_TYPES.CURRENT_SCENE,
   payload: { currentScene },
 });
 
 
-export const switchScene = (sceneName: string = ''): ReduxAction => ({
+export const switchScene = (sceneName: string = ''): ReduxActionUpdate => ({
   type: ACTION_TYPES.SWITCH_SCENE,
   payload: { sceneName },
 });

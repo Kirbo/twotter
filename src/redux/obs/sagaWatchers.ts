@@ -1,13 +1,15 @@
-import { take, call, put, delay } from 'redux-saga/effects';
+import { take, takeEvery, call, put, delay, select } from 'redux-saga/effects';
 
 import * as connection from './actions/connection';
 import ACTION_TYPES from './actionTypes/index';
+import { connectionStatus } from '.';
 
 import {
   requestConnect,
   requestDisconnect,
   requestScenes,
   requestSwitchScene,
+  requestStreamingStatus,
 } from './sagas';
 
 
@@ -40,6 +42,16 @@ export function* watchRequestScenes() {
     yield take(ACTION_TYPES.REQUEST_SCENES);
     yield delay(100);
     yield call(requestScenes);
+  }
+}
+
+export function* watchRequestStreamingStatus() {
+  while (true) {
+    const { obs } = yield select();
+    if (obs.connection === connectionStatus.CONNECTED) {
+      yield call(requestStreamingStatus);
+    }
+    yield delay(1000);
   }
 }
 

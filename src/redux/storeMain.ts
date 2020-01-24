@@ -1,4 +1,4 @@
-import { ReduxAction, TwitcherStore } from 'twitcher';
+import { ReduxActionUpdate, TwitcherStore } from 'twitcher';
 
 import { applyMiddleware, compose, createStore } from 'redux';
 import createSagaMiddleware, { END } from 'redux-saga';
@@ -17,7 +17,7 @@ const configureStore = (initialState: object = {}) => {
       thunk,
     ),
     electronEnhancer({
-      dispatchProxy: (a: ReduxAction) => store.dispatch(a),
+      dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
     }),
   );
 

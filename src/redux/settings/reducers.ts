@@ -1,10 +1,10 @@
-import { ReduxAction } from 'twitcher';
+import { ReduxActionUpdate } from 'twitcher';
 
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 import { SettingsState } from '.';
 
-export default (state: SettingsState = initialState, action: ReduxAction) => {
+export default (state: SettingsState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
 
   const types = {
