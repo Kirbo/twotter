@@ -40,9 +40,9 @@ export function* requestConnect() {
   obs
     .connect({ address: `${settings.server.host}:${settings.server.port}`, password: settings.server.password })
     .then(() => {
+      store.dispatch(status.requestStreamingStatus());
       store.dispatch(connection.updateConnectionState({ status: connectionStatus.CONNECTED }));
       store.dispatch(scenes.requestScenes());
-      store.dispatch(status.requestStreamingStatus());
     })
     .catch((error) => {
       console.error('error', error);

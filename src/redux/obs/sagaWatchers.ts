@@ -39,7 +39,7 @@ export function* watchRequestScenes() {
 export function* watchRequestStreamingStatus() {
   while (true) {
     const { obs } = yield select();
-    if (obs.connection === connectionStatus.CONNECTED) {
+    if (obs.connection.status === connectionStatus.CONNECTED) {
       yield call(requestStreamingStatus);
     }
     yield delay(1000);
