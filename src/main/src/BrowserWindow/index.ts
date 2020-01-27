@@ -63,26 +63,7 @@ export const createMainWindow = async (app: any) => {
   window
     .once('ready-to-show', async () => {
       window.show();
-      // // if (isDevelopment) {
-      //   window.webContents.openDevTools();
-      // // }
     })
-    // .on('show', () => {
-    //   // if (isDevelopment) {
-    //     window.webContents.openDevTools();
-    //   // }
-    //   if (app.dock) {
-    //     app.dock.show();
-    //   }
-    // })
-    // .on('hide', () => {
-    //   // if (isDevelopment) {
-    //     window.webContents.closeDevTools();
-    //   // }
-    //   if (app.dock) {
-    //     app.dock.hide();
-    //   }
-    // })
     .on('move', saveWindowSettings('windowSettings', window))
     .on('resize', saveWindowSettings('windowSettings', window))
     .on('close', (event: Event) => {
@@ -106,36 +87,22 @@ export const createMainWindow = async (app: any) => {
     });
   });
 
-  if (isDevelopment) {
+  // if (isDevelopment) {
     require('devtron').install();
 
     window.webContents.on('did-finish-load', () => {
       const {
         default: installExtension,
-        // EMBER_INSPECTOR,
         REACT_DEVELOPER_TOOLS,
-        // BACKBONE_DEBUGGER,
-        // JQUERY_DEBUGGER,
-        // ANGULARJS_BATARANG,
-        // VUEJS_DEVTOOLS,
         REDUX_DEVTOOLS,
-        // REACT_PERF,
-        // CYCLEJS_DEVTOOL,
-        // MOBX_DEVTOOLS,
+        REACT_PERF,
         APOLLO_DEVELOPER_TOOLS,
       } = require('electron-devtools-installer');
 
       [
-        // EMBER_INSPECTOR,
         REACT_DEVELOPER_TOOLS,
-        // BACKBONE_DEBUGGER,
-        // JQUERY_DEBUGGER,
-        // ANGULARJS_BATARANG,
-        // VUEJS_DEVTOOLS,
         REDUX_DEVTOOLS,
-        // REACT_PERF,
-        // CYCLEJS_DEVTOOL,
-        // MOBX_DEVTOOLS,
+        REACT_PERF,
         APOLLO_DEVELOPER_TOOLS,
       ].forEach((extension) => {
         installExtension(extension)
@@ -143,7 +110,7 @@ export const createMainWindow = async (app: any) => {
           .catch((err: Error) => log.error('An error occurred: ', err));
       });
     });
-  }
+  // }
 
   return window;
 };
