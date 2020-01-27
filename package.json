@@ -1,8 +1,22 @@
 {
-  "name": "electron-webpack-quick-start",
-  "version": "0.0.0",
+  "version": "0.0.1",
+  "name": "twotter",
+  "description": "OBS Helpers for your Twitch stream.",
+  "productName": "Twotter",
+  "productUrl": "https://github.com/kirbo/twotter/releases",
+  "repository": "https://github.com/kirbo/twotter",
+  "product": {
+    "GitLabRepository": "https://gitlab.com/kirbo/twotter",
+    "GitHubRepository": "https://github.com/kirbo/twotter",
+    "Pages": "https://kirbo.gitlab.io/twotter/",
+    "Slack": "https://join.slack.com/t/slothy-app/shared_invite/enQtNjE1NTcxMzY1MTU4LTcyMzhhZmMwNzdlMjkwZTQ4NzNkYjc3NWI0NWY5YWVjNDg3NTg5MTlhNGQ2ZGQ4NDZjMGMxM2YxNGQxOTBhOTc",
+    "ClientId": "613360590693.615573455494",
+    "Protocol": "twotter",
+    "CrashReportUrl": ""
+  },
+  "author": "Kirbo (https://gitlab.com/kirbo)",
+  "private": true,
   "license": "MIT",
-  "productName": "Twitcher",
   "scripts": {
     "dev": "electron-webpack dev",
     "compile": "electron-webpack",
@@ -11,6 +25,41 @@
     "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
     "dist:dir": "yarn dist --dir -c.compression=store -c.mac.identity=null"
   },
+  "build": {
+    "appId": "com.electron.kirbo.twotter",
+    "asar": true,
+    "files": [
+      "build"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icons/fill/logo.icns"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icons/fill/logo.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "snap",
+        "zip"
+      ],
+      "icon": "build/icons/fill/logo.icns"
+    },
+    "protocols": [
+      {
+        "name": "twotter",
+        "role": "Viewer",
+        "schemes": [
+          "twotter"
+        ]
+      }
+    ]
+  },
+  "homepage": "./",
   "devDependencies": {
     "@babel/core": "7.8.3",
     "@babel/plugin-syntax-dynamic-import": "7.8.3",
@@ -24,10 +73,10 @@
     "@types/react-redux": "7.1.7",
     "@types/react-router": "5.1.4",
     "antd": "3.26.7",
-    "axios": "0.19.2",
     "babel-loader": "8.0.6",
     "connected-react-router": "6.6.1",
     "cross-env": "6.0.3",
+    "dotenv-webpack": "1.7.0",
     "electron": "7.1.10",
     "electron-builder": "22.2.0",
     "electron-webpack": "2.7.4",
@@ -52,6 +101,9 @@
     "webpack": "4.41.5"
   },
   "dependencies": {
+    "axios": "0.19.2",
+    "devtron": "1.4.0",
+    "electron-devtools-installer": "2.2.4",
     "electron-json-storage": "4.1.8",
     "electron-log": "4.0.4",
     "obs-websocket-js": "4.0.0",

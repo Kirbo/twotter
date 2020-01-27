@@ -2,6 +2,8 @@ import { BrowserWindow } from 'electron';
 import * as path from 'path';
 import { format as formatUrl } from 'url';
 
+import log from '../../../logger';
+
 import packageJson from '../../../../package.json';
 import storage from '../Storage';
 import constants from '../../constants';
@@ -61,29 +63,35 @@ export const createMainWindow = async (app: any) => {
   window
     .once('ready-to-show', async () => {
       window.show();
+      // // if (isDevelopment) {
+      //   window.webContents.openDevTools();
+      // // }
     })
-    .on('show', () => {
-      if (isDevelopment) {
-        window.webContents.openDevTools();
-      }
-      if (app.dock) {
-        app.dock.show();
-      }
-    })
-    .on('hide', () => {
-      if (isDevelopment) {
-        window.webContents.closeDevTools();
-      }
-      if (app.dock) {
-        app.dock.hide();
-      }
-    })
+    // .on('show', () => {
+    //   // if (isDevelopment) {
+    //     window.webContents.openDevTools();
+    //   // }
+    //   if (app.dock) {
+    //     app.dock.show();
+    //   }
+    // })
+    // .on('hide', () => {
+    //   // if (isDevelopment) {
+    //     window.webContents.closeDevTools();
+    //   // }
+    //   if (app.dock) {
+    //     app.dock.hide();
+    //   }
+    // })
     .on('move', saveWindowSettings('windowSettings', window))
     .on('resize', saveWindowSettings('windowSettings', window))
     .on('close', (event: Event) => {
       if (!quit) {
         event.preventDefault();
         window.hide();
+        // if (isDevelopment) {
+          window.webContents.closeDevTools();
+        // }
       }
     })
     .on('closed', (event: Event) => {
@@ -99,6 +107,8 @@ export const createMainWindow = async (app: any) => {
   });
 
   if (isDevelopment) {
+    require('devtron').install();
+
     window.webContents.on('did-finish-load', () => {
       const {
         default: installExtension,
@@ -129,8 +139,8 @@ export const createMainWindow = async (app: any) => {
         APOLLO_DEVELOPER_TOOLS,
       ].forEach((extension) => {
         installExtension(extension)
-          // .then((name: string) => console.info('Added Extension: ', name))
-          .catch((err: Error) => console.error('An error occurred: ', err));
+          // .then((name: string) => log.info('Added Extension: ', name))
+          .catch((err: Error) => log.error('An error occurred: ', err));
       });
     });
   }

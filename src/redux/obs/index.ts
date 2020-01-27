@@ -1,4 +1,4 @@
-import { Scene } from 'twitcher';
+import { Scene } from 'twotter';
 
 export enum connectionStatus {
   INITIAL = 'initial',

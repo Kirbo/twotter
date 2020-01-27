@@ -1,0 +1,12 @@
+import { ScopedActions } from 'twotter';
+
+import { scopeActions } from '../helper';
+
+const SCOPE = 'twitch';
+
+const ACTIONS = {
+  CREATE_SETTING: 'CREATE_SETTING',
+  DELETE_SETTING: 'DELETE_SETTING',
+};
+
+export default scopeActions(SCOPE, ACTIONS) as ScopedActions;

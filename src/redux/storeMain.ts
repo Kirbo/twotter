@@ -1,4 +1,4 @@
-import { ReduxActionUpdate, TwitcherStore } from 'twitcher';
+import { ReduxActionUpdate, TwotterStore } from 'twotter';
 
 import { applyMiddleware, compose, createStore } from 'redux';
 import createSagaMiddleware, { END } from 'redux-saga';
@@ -25,7 +25,7 @@ const configureStore = (initialState: object = {}) => {
     rootReducerMain,
     initialState,
     enhancer,
-  ) as TwitcherStore;
+  ) as TwotterStore;
 
   if (module.hot) {
     module.hot.accept();

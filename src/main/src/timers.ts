@@ -1,4 +1,4 @@
-import { TwitcherStore, Intervals } from 'twitcher';
+import { TwotterStore, Intervals } from 'twotter';
 
 // import constants from '../constants';
 // import { request as requestScenes } from '../../redux/scenes';
@@ -21,7 +21,7 @@ const timers: Intervals = {
 // };
 
 
-export const startTimers = async (store: TwitcherStore, callNow: boolean = true) => {
+export const startTimers = async (store: TwotterStore, callNow: boolean = true) => {
   await stopTimers();
   // startInterval('scenes', () => store.dispatch(requestScenes()), callNow);
 };

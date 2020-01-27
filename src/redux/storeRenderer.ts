@@ -1,4 +1,4 @@
-import { ReduxActionUpdate } from 'twitcher';
+import { ReduxActionUpdate } from 'twotter';
 
 import { createBrowserHistory } from 'history';
 import { applyMiddleware, compose, createStore } from 'redux';

@@ -22,14 +22,7 @@
     ],
     "no-conditional-assignment": true,
     "no-consecutive-blank-lines": false,
-    "no-console": {
-      "severity": "error",
-      "options": [
-        "debug",
-        "log",
-        "trace"
-      ]
-    }
+    "no-console": false,
   },
   "jsRules": {
     "max-line-length": {

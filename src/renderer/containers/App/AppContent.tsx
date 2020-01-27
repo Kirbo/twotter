@@ -1,4 +1,4 @@
-import { RootState } from 'twitcher';
+import { RootState } from 'twotter';
 
 import * as React from 'react';
 import { Button, Table, Input } from 'antd';
@@ -10,6 +10,12 @@ import { SettingsState, ServerState } from '../../../redux/settings';
 import { saveServer } from '../../../redux/settings/actions';
 import { requestConnect, requestDisconnect } from '../../../redux/obs/actions/connection';
 import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes';
+
+import packageJson from '../../../../package.json';
+
+import { openExternal } from '../../lib/utils';
+
+const protocol = packageJson.product.Protocol;
 
 interface IProps {
   obs: OBSState;
@@ -102,6 +108,19 @@ const App: React.FunctionComponent<IProps> = ({
           </React.Fragment>
         )
         : null}
+
+        <div>
+          Twitch
+          <Button
+          onClick={() => {
+            const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}&response_type=token&scope=${process.env.TWITCH_OAUTH_SCOPES}`;
+            console.log('button url', url);
+            openExternal(url);
+          }}
+          >
+            Authorize Twitch APP
+          </Button>
+        </div>
     </React.Fragment>
   );
 };

@@ -2,6 +2,8 @@ import { put, select } from 'redux-saga/effects';
 
 import OBSWebSocket from 'obs-websocket-js';
 
+import log from '../../logger';
+
 import * as connection from './actions/connection';
 import * as status from './actions/status';
 import * as scenes from './actions/scenes';
@@ -35,6 +37,9 @@ export function* requestConnect() {
 
     // Scenes events
     .on('SwitchScenes', (data: any) => store.dispatch(scenes.updateCurrentScene(data.sceneName)))
+    .on('ScenesChanged', () => store.dispatch(scenes.requestScenes()))
+    .on('SceneCollectionChanged', () => store.dispatch(scenes.requestScenes()))
+    .on('SceneCollectionListChanged', () => store.dispatch(scenes.requestScenes()))
     ;
 
   obs
@@ -45,7 +50,7 @@ export function* requestConnect() {
       store.dispatch(scenes.requestScenes());
     })
     .catch((error) => {
-      console.error('error', error);
+      log.error('error', error);
       store.dispatch(connection.updateConnectionState({ status: connectionStatus.ERROR }));
     });
 }
@@ -98,7 +103,7 @@ export function* requestDisconnect() {
 export function requestScenes() {
   obs.sendCallback('GetSceneList', (error, data: any) => {
     if (error) {
-      console.error('error', error);
+      log.error('error', error);
       return;
     }
 
@@ -110,7 +115,7 @@ export function requestScenes() {
 export function requestStreamingStatus() {
   obs.sendCallback('GetStreamingStatus', (error, data: any) => {
     if (error) {
-      console.error('error', error);
+      log.error('error', error);
       return;
     }
 
@@ -144,7 +149,7 @@ export function requestStreamingStatus() {
 export function requestSwitchScene(sceneName: string) {
   obs.sendCallback('SetCurrentScene', { 'scene-name': sceneName }, (error, data: any) => {
     if (error) {
-      console.error('error', error);
+      log.error('error', error);
       return;
     }
   });

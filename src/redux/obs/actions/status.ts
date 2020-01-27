@@ -1,4 +1,4 @@
-import { ReduxActionUpdate, ReduxActionRequest } from 'twitcher';
+import { ReduxActionUpdate, ReduxActionRequest } from 'twotter';
 
 import ACTION_TYPES from '../actionTypes';
 import {

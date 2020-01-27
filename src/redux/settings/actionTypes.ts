@@ -1,4 +1,4 @@
-import { ScopedActions } from 'twitcher';
+import { ScopedActions } from 'twotter';
 
 import { scopeActions } from '../helper';
 

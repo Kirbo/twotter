@@ -1,4 +1,4 @@
-import { ReduxActionUpdate, ScopedActions } from 'twitcher';
+import { ReduxActionUpdate, ScopedActions } from 'twotter';
 
 import { scopeActions } from '../helper';
 import { status } from '.';

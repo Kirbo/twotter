@@ -1,4 +1,4 @@
-import { Actions, ScopedActions } from 'twitcher';
+import { Actions, ScopedActions } from 'twotter';
 
 import axios, { AxiosResponse, AxiosError } from 'axios';
 

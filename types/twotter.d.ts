@@ -3,12 +3,15 @@ import { Action, Store } from 'redux';
 import { OBSState } from '../src/redux/obs';
 import { SettingsState } from '../src/redux/settings';
 import { PowerState } from '../src/redux/powerState';
+import { DiscordState } from '../src/redux/discord';
+import { TwitchState } from '../src/redux/twitch';
+import { SpotifyState } from '../src/redux/spotify';
 
 interface GenericObject {
   [key: string]: any
 }
 
-export interface TwitcherStore extends Store {
+export interface TwotterStore extends Store {
   runSaga: any;
   close: any;
 }
@@ -44,4 +47,7 @@ export interface RootState {
   powerState: PowerState,
   obs: OBSState,
   settings: SettingsState,
+  discord: DiscordState,
+  twitch: TwitchState,
+  spotify: SpotifyState,
 }
