@@ -1,7 +1,7 @@
 import { RootState } from 'twotter';
 
 import * as React from 'react';
-import { Button, Table, Input } from 'antd';
+import { Button, Table, Input, Progress, Icon } from 'antd';
 import { ConnectedComponent, connect } from 'react-redux';
 
 import { Current } from './Styled';
@@ -14,12 +14,18 @@ import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes';
 import packageJson from '../../../../package.json';
 
 import { openExternal } from '../../lib/utils';
+import { DiscordState } from '../../../redux/discord';
+import { SpotifyState } from '../../../redux/spotify';
+import { TwitchState } from '../../../redux/twitch';
 
 const protocol = packageJson.product.Protocol;
 
 interface IProps {
   obs: OBSState;
   settings: SettingsState;
+  discord: DiscordState;
+  spotify: SpotifyState;
+  twitch: TwitchState;
   callConnect: any;
   callDisconnect: any;
   callRequestScenes: any;
@@ -34,6 +40,9 @@ interface ISceneRow {
 const App: React.FunctionComponent<IProps> = ({
   obs,
   settings,
+  discord,
+  spotify,
+  twitch,
   callConnect,
   callDisconnect,
   callRequestScenes,
@@ -52,9 +61,11 @@ const App: React.FunctionComponent<IProps> = ({
   const setServer = (field: string) => (e: any) => {
     callSaveServer({
       ...settings.server,
-      [field]: e.target.value || null,
+      [field]: e.target.value || null,
     })
   };
+
+  const { nowPlaying } = spotify.tokens[0];
 
   return (
     <React.Fragment>
@@ -109,26 +120,67 @@ const App: React.FunctionComponent<IProps> = ({
         )
         : null}
 
-        <div>
-          Twitch
-          <Button
+      <div>
+        Twitch
+        <Button
           onClick={() => {
-            const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}&response_type=token&scope=${process.env.TWITCH_OAUTH_SCOPES}`;
-            console.log('button url', url);
+            // const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}&response_type=token&scope=${process.env.TWITCH_OAUTH_SCOPES}`;
+            const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}&response_type=code&scope=${process.env.TWITCH_OAUTH_SCOPES}`;
             openExternal(url);
           }}
-          >
-            Authorize Twitch APP
-          </Button>
-        </div>
+        >
+          Authorize Twitch APP
+        </Button>
+        <pre>{JSON.stringify(twitch, null, 2)}</pre>
+      </div>
+
+      <div>
+        Discord
+        <Button
+          onClick={() => {
+            // const url = `https://discordapp.com/api/oauth2/authorize?client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&response_type=token&scope=${process.env.DISCORD_OAUTH_SCOPES}`;
+            // const url = `https://discordapp.com/api/oauth2/authorize?client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&response_type=code&scope=${process.env.DISCORD_OAUTH_SCOPES}`;
+            const url = `https://discordapp.com/api/oauth2/authorize?response_type=code&client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&scope=${process.env.DISCORD_OAUTH_SCOPES}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&prompt=none`;
+            openExternal(url);
+          }}
+        >
+          Authorize Discord APP
+        </Button>
+        <pre>{JSON.stringify(discord, null, 2)}</pre>
+      </div>
+
+      <div>
+        Spotify
+        <Button
+          onClick={() => {
+            // const url = `https://accounts.spotify.com/authorize?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}&response_type=token&scope=${process.env.SPOTIFY_OAUTH_SCOPES}`;
+            const url = `https://accounts.spotify.com/authorize?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}&response_type=code&scope=${process.env.SPOTIFY_OAUTH_SCOPES}`;
+            openExternal(url);
+          }}
+        >
+          Authorize Spotify APP
+        </Button>
+        <div>
+          <Icon type={nowPlaying.isPlaying ? 'play-circle' : 'pause-circle'} /> {nowPlaying.artist} - {nowPlaying.song}
+          </div>
+        <Progress
+          percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
+          status={nowPlaying.isPlaying ? 'active' : 'normal'}
+          showInfo={false}
+        />
+        <pre>{JSON.stringify(spotify, null, 2)}</pre>
+      </div>
     </React.Fragment>
   );
 };
 
 const smart = connect(
-  ({ obs, settings }: RootState) => ({
+  ({ obs, settings, discord, spotify, twitch }: RootState) => ({
     obs,
     settings,
+    discord,
+    spotify,
+    twitch,
   }),
   (dispatch) => ({
     callConnect: () => dispatch(requestConnect()),

@@ -107,6 +107,7 @@
     "electron-devtools-installer": "2.2.4",
     "electron-json-storage-sync": "1.1.1",
     "electron-log": "4.0.4",
+    "moment": "2.24.0",
     "obs-websocket-js": "4.0.0",
     "source-map-support": "0.5.16"
   }

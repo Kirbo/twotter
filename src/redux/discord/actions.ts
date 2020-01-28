@@ -17,3 +17,8 @@ export const renameAuthentication = (token: DiscordSetting): ReduxActionUpdate =
   type: ACTION_TYPES.RENAME_AUTHENTICATION,
   payload: { token },
 });
+
+export const refreshAuthentication = (token: DiscordSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REFRESH_AUTHENTICATION,
+  payload: { token },
+});

@@ -70,7 +70,7 @@ const showOrCreateWindow = () => {
 }
 
 const onOpenUrl = (uri: string) => {
-  handleOpenUrl(store, uri)
+  handleOpenUrl(uri)
     .then(response => {
       if (response) {
         showOrCreateWindow();
@@ -102,14 +102,14 @@ if (!gotTheLock) {
     })
     .on('second-instance', async (event, argv, cwd) => {
       event.preventDefault();
-      log.info('second-instance: event', event);
+      // log.info('second-instance: event', event);
       log.info('second-instance: argv', argv);
       log.info('second-instance: cwd', cwd);
       onOpenUrl(argv.slice(-1)[0]);
     })
     .on('open-url', async (event, uri) => {
       event.preventDefault();
-      log.info('open-url event', event);
+      // log.info('open-url event', event);
       log.info('open-url uri', uri);
       onOpenUrl(uri);
     })

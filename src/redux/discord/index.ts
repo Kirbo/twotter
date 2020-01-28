@@ -9,7 +9,17 @@ export type DiscordState = IDiscordState;
 export interface DiscordSetting {
   id: uuid,
   accessToken: string,
+  refreshToken?: string,
+  expiresIn?: number,
+  expires?: string,
   name?: string,
+}
+
+export interface DiscordRefreshToken {
+  id: uuid,
+  refreshToken: string,
+  expiresIn: number,
+  expires: string,
 }
 
 export * from './actions';

@@ -17,3 +17,13 @@ export const renameAuthentication = (token: SpotifySetting): ReduxActionUpdate =
   type: ACTION_TYPES.RENAME_AUTHENTICATION,
   payload: { token },
 });
+
+export const refreshAuthentication = (token: SpotifySetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REFRESH_AUTHENTICATION,
+  payload: { token },
+});
+
+export const nowPlaying = (token: SpotifySetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.NOW_PLAYING,
+  payload: { token },
+});

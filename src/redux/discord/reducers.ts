@@ -2,7 +2,7 @@ import { ReduxActionUpdate } from 'twotter';
 
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
-import { DiscordState, DiscordSetting } from '.';
+import { DiscordState, DiscordSetting, DiscordRefreshToken } from '.';
 
 export default (state: DiscordState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
@@ -19,6 +19,10 @@ export default (state: DiscordState = initialState, action: ReduxActionUpdate) =
     [ACTION_TYPES.RENAME_AUTHENTICATION]: (): DiscordState => ({
       ...state,
       tokens: state.tokens.map((s: any): DiscordSetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
+    }),
+    [ACTION_TYPES.REFRESH_AUTHENTICATION]: (): DiscordState => ({
+      ...state,
+      tokens: state.tokens.map((s: any): DiscordRefreshToken => (s.id === payload.token.id ? { ...s, ...payload.token } : s)),
     }),
   };
 
