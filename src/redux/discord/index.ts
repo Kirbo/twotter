@@ -1,7 +1,15 @@
+import { uuid } from 'twotter';
+
 export interface IDiscordState {
-  discord: object[];
+  tokens: object[];
 }
 
 export type DiscordState = IDiscordState;
+
+export interface DiscordSetting {
+  id: uuid,
+  accessToken: string,
+  name?: string,
+}
 
 export * from './actions';

@@ -1,13 +1,17 @@
 import axios from 'axios';
 
+import { v4 as uuid } from 'uuid';
+
 import { getParameterByName } from '../Utils';
-import log from '../../../logger';
+import log from '../Logger';
+
+import { addAuthentication } from '../../../redux/twitch/actions';
 
 import packageJson from '../../../../package.json';
 
 const protocol = packageJson.product.Protocol;
 
-export const handleTwitchAuth = (uri: string) => (
+export const handleTwitchAuth = (store: any, uri: string) => (
   new Promise((resolve, reject) => {
     try {
       const access_token = getParameterByName(uri, 'access_token');
@@ -17,7 +21,6 @@ export const handleTwitchAuth = (uri: string) => (
         axios
           .post(url)
           .then(response => {
-            log.log(response);
             resolve(response);
           })
           .catch(error => {
@@ -25,7 +28,12 @@ export const handleTwitchAuth = (uri: string) => (
             reject(error);
           });
       } else {
-        console.log('access_token', access_token);
+        const token = {
+          id: uuid(),
+          accessToken: access_token,
+          name: '',
+        };
+        store.dispatch(addAuthentication(token));
         resolve(access_token);
       }
     } catch (error) {

@@ -8,12 +8,12 @@ export const saveServer = (server: ServerState): ReduxActionUpdate => ({
   payload: { server },
 });
 
-export const createSetting = (setting: object = {}): ReduxActionUpdate => ({
-  type: ACTION_TYPES.CREATE_SETTING,
+export const addSetting = (setting: object = {}): ReduxActionUpdate => ({
+  type: ACTION_TYPES.ADD_SETTING,
   payload: { setting },
 });
 
-export const deleteSetting = (setting: object = {}): ReduxActionUpdate => ({
-  type: ACTION_TYPES.DELETE_SETTING,
+export const removeSetting = (setting: object = {}): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REMOVE_SETTING,
   payload: { setting },
 });

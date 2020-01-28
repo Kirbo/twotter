@@ -12,14 +12,14 @@ export default (state: SettingsState = initialState, action: ReduxActionUpdate) 
       ...state,
       server: payload.server,
     }),
-    [ACTION_TYPES.CREATE_SETTING]: (): SettingsState => ({
+    [ACTION_TYPES.ADD_SETTING]: (): SettingsState => ({
       ...state,
       scenes: [ ...state.scenes, payload.setting ],
     }),
-    // [ACTION_TYPES.DELETE_SETTING]: (): SettingsState => ({
-    //   ...state,
-    //   scenes: state.scenes.filter((s) => s.id !== payload.settingId),
-    // }),
+    [ACTION_TYPES.REMOVE_SETTING]: (): SettingsState => ({
+      ...state,
+      scenes: state.scenes.filter((s: any) => s.id !== payload.settingId),
+    }),
   };
 
   return (types[type] ? types[type]() : state) as SettingsState;

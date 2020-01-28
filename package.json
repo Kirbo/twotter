@@ -98,13 +98,14 @@
     "ts-import-plugin": "1.6.2",
     "tslint": "6.0.0",
     "typescript": "3.7.5",
+    "uuid": "3.4.0",
     "webpack": "4.41.5"
   },
   "dependencies": {
     "axios": "0.19.2",
     "devtron": "1.4.0",
     "electron-devtools-installer": "2.2.4",
-    "electron-json-storage": "4.1.8",
+    "electron-json-storage-sync": "1.1.1",
     "electron-log": "4.0.4",
     "obs-websocket-js": "4.0.0",
     "source-map-support": "0.5.16"

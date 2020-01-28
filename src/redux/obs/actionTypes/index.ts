@@ -6,7 +6,7 @@ import connection from './connection';
 import status from './status';
 import scenes from './scenes';
 
-const SCOPE = 'obs';
+export const SCOPE = 'obs';
 
 const ACTIONS = {
   ...connection,

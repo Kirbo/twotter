@@ -1,11 +1,19 @@
-import { SettingsState } from '.';
+import { SettingsState, ServerState } from '.';
 
-export default {
+import Storage from '../../main/src/Storage';
+
+const initial = {
   server: {
     host: 'localhost',
     // host: '192.168.8.117',
     port: 4444,
     password: undefined,
-  },
-  scenes: [],
-} as SettingsState;
+  } as ServerState,
+  scenes: [] as any,
+};
+const initialState = {
+  ...initial,
+  ...Storage.get('settings', initial),
+};
+
+export default initialState as SettingsState;

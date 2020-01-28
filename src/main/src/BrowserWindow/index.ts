@@ -2,7 +2,7 @@ import { BrowserWindow } from 'electron';
 import * as path from 'path';
 import { format as formatUrl } from 'url';
 
-import log from '../../../logger';
+import log from '../Logger';
 
 import packageJson from '../../../../package.json';
 import storage from '../Storage';
@@ -17,11 +17,11 @@ const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG
 const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) => () => {
   clearTimeout(saveWindowSettingsTimeout);
   saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = await storage.get(key) as any;
+    const windowSettings = await storage.getAsync(key) as any;
     const position = win.getPosition();
     const size = win.getSize();
 
-    await storage.set(key, {
+    await storage.setAsync(key, {
       ...windowSettings,
       position,
       size,
@@ -30,7 +30,7 @@ const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) 
 };
 
 export const createMainWindow = async (app: any) => {
-  const windowSettings = await storage.get('windowSettings') as any;
+  const windowSettings = await storage.getAsync('windowSettings') as any;
 
   const [x, y] = windowSettings.position || [constants.position.default.x, constants.position.default.y];
   const [width, height] = windowSettings.size || [constants.sizes.default.width, constants.sizes.default.height];

@@ -1,4 +1,16 @@
-import { Scene } from 'twotter';
+import { GenericObject } from 'twotter';
+
+export interface Scene {
+  domain: string,
+  email_domain: string,
+  emojis: GenericObject[],
+  enabled: boolean,
+  icon: GenericObject[],
+  id: string,
+  name: string,
+  profile: GenericObject[],
+  token: string,
+}
 
 export enum connectionStatus {
   INITIAL = 'initial',

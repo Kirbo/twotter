@@ -30,17 +30,7 @@ export interface ReduxActionRequest extends Action {
   type: any,
 }
 
-export interface Scene {
-  domain: string,
-  email_domain: string,
-  emojis: GenericObject[],
-  enabled: boolean,
-  icon: GenericObject[],
-  id: string,
-  name: string,
-  profile: GenericObject[],
-  token: string,
-}
+export type uuid = string;
 
 export interface RootState {
   router: any,

@@ -1,6 +1,7 @@
-import { ReduxActionUpdate, ReduxActionRequest, Scene } from 'twotter';
+import { ReduxActionUpdate, ReduxActionRequest } from 'twotter';
 
 import ACTION_TYPES from '../actionTypes';
+import { Scene } from '..';
 
 export const requestScenes = (): ReduxActionRequest => ({ type: ACTION_TYPES.REQUEST_SCENES });
 

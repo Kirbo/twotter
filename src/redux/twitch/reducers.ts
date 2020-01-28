@@ -2,19 +2,23 @@ import { ReduxActionUpdate } from 'twotter';
 
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
-import { TwitchState } from '.';
+import { TwitchState, TwitchSetting } from '.';
 
 export default (state: TwitchState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
 
   const types = {
-    [ACTION_TYPES.CREATE_SETTING]: (): TwitchState => ({
+    [ACTION_TYPES.ADD_AUTHENTICATION]: (): TwitchState => ({
       ...state,
-      twitch: [...state.twitch, payload.twitch],
+      tokens: [...state.tokens, payload.token],
     }),
-    [ACTION_TYPES.DELETE_SETTING]: (): TwitchState => ({
+    [ACTION_TYPES.REMOVE_AUTHENTICATION]: (): TwitchState => ({
       ...state,
-      twitch: state.twitch.filter((s: any) => s.id !== payload.settingId),
+      tokens: state.tokens.filter((s: any) => s.id !== payload.id),
+    }),
+    [ACTION_TYPES.RENAME_AUTHENTICATION]: (): TwitchState => ({
+      ...state,
+      tokens: state.tokens.map((s: any): TwitchSetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
     }),
   };
 

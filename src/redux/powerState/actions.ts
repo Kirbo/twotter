@@ -3,7 +3,7 @@ import { ReduxActionUpdate, ScopedActions } from 'twotter';
 import { scopeActions } from '../helper';
 import { status } from '.';
 
-const SCOPE = 'powerState';
+export const SCOPE = 'powerState';
 
 const ACTIONS = {
   POWER_STATE: 'POWER-STATE',

@@ -1,8 +1,10 @@
+import { take, call } from 'redux-saga/effects';
+
 import { Actions, ScopedActions } from 'twotter';
 
 import axios, { AxiosResponse, AxiosError } from 'axios';
 
-const SCOPE_DELIMITER = '/';
+export const SCOPE_DELIMITER = '/';
 
 export const scopeActions = (scope: string, actions: Actions): ScopedActions => (
   Object.keys(actions).reduce((scopedActions: ScopedActions, key: string) => {
@@ -16,3 +18,20 @@ export const callApi = (endpoint: string) => (
     .then((response: AxiosResponse) => response)
     .catch((error: AxiosError) => error)
 );
+
+
+function* takexSaga(scope: string) {
+  let action;
+  const pattern = new RegExp(scope, 'gi')
+  while (true) {
+    action = yield take('*');
+    if (pattern.test(action.type)) {
+      break;
+    }
+  }
+  return action;
+}
+
+export function takex(pattern: string) {
+  return call(takexSaga, pattern);
+}

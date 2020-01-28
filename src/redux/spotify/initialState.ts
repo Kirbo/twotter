@@ -1,5 +1,13 @@
 import { SpotifyState } from '.';
 
-export default {
-  spotify: []
-} as SpotifyState;
+import Storage from '../../main/src/Storage';
+
+const initial = {
+  tokens: [],
+};
+const initialState = {
+  ...initial,
+  ...Storage.get('spotify', initial),
+}
+
+export default initialState as SpotifyState;

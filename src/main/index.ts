@@ -1,7 +1,7 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import 'source-map-support/register';
 
-import log from '../logger';
+import log from './src/Logger';
 
 import { createMainWindow, allowQuit } from './src/BrowserWindow';
 import MenuBuilder from './src/MenuBuilder';
@@ -70,11 +70,9 @@ const showOrCreateWindow = () => {
 }
 
 const onOpenUrl = (uri: string) => {
-  log.info('got uri', uri);
-  handleOpenUrl(uri)
+  handleOpenUrl(store, uri)
     .then(response => {
       if (response) {
-        log.log('uri response', response);
         showOrCreateWindow();
       }
     })

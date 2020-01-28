@@ -2,12 +2,12 @@ import { ScopedActions } from 'twotter';
 
 import { scopeActions } from '../helper';
 
-const SCOPE = 'settings';
+export const SCOPE = 'settings';
 
 const ACTIONS = {
   SAVE_SERVER: 'SAVE_SERVER',
-  CREATE_SETTING: 'CREATE_SETTING',
-  DELETE_SETTING: 'DELETE_SETTING',
+  ADD_SETTING: 'ADD-SETTING',
+  REMOVE_SETTING: 'REMOVE-SETTING',
 };
 
 export default scopeActions(SCOPE, ACTIONS) as ScopedActions;

@@ -2,11 +2,12 @@ import { ScopedActions } from 'twotter';
 
 import { scopeActions } from '../helper';
 
-const SCOPE = 'spotify';
+export const SCOPE = 'spotify';
 
 const ACTIONS = {
-  CREATE_SETTING: 'CREATE_SETTING',
-  DELETE_SETTING: 'DELETE_SETTING',
+  ADD_AUTHENTICATION: 'ADD-AUTHENTICATION',
+  REMOVE_AUTHENTICATION: 'REMOVE-AUTHENTICATION',
+  RENAME_AUTHENTICATION: 'RENAME-AUTHENTICATION',
 };
 
 export default scopeActions(SCOPE, ACTIONS) as ScopedActions;

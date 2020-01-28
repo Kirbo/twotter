@@ -2,7 +2,7 @@ import { put, select } from 'redux-saga/effects';
 
 import OBSWebSocket from 'obs-websocket-js';
 
-import log from '../../logger';
+import log from '../../main/src/Logger';
 
 import * as connection from './actions/connection';
 import * as status from './actions/status';

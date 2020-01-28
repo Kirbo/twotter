@@ -2,19 +2,23 @@ import { ReduxActionUpdate } from 'twotter';
 
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
-import { DiscordState } from '.';
+import { DiscordState, DiscordSetting } from '.';
 
 export default (state: DiscordState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
 
   const types = {
-    [ACTION_TYPES.CREATE_SETTING]: (): DiscordState => ({
+    [ACTION_TYPES.ADD_AUTHENTICATION]: (): DiscordState => ({
       ...state,
-      discord: [ ...state.discord, payload.discord ],
+      tokens: [...state.tokens, payload.token],
     }),
-    [ACTION_TYPES.DELETE_SETTING]: (): DiscordState => ({
+    [ACTION_TYPES.REMOVE_AUTHENTICATION]: (): DiscordState => ({
       ...state,
-      discord: state.discord.filter((s: any) => s.id !== payload.settingId),
+      tokens: state.tokens.filter((s: any) => s.id !== payload.id),
+    }),
+    [ACTION_TYPES.RENAME_AUTHENTICATION]: (): DiscordState => ({
+      ...state,
+      tokens: state.tokens.map((s: any): DiscordSetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
     }),
   };
 

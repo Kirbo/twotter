@@ -1,13 +1,19 @@
 import { ReduxActionUpdate } from 'twotter';
 
 import ACTION_TYPES from './actionTypes';
+import { TwitchSetting } from '.';
 
-export const createSetting = (twitch: object = {}): ReduxActionUpdate => ({
-  type: ACTION_TYPES.CREATE_SETTING,
-  payload: { twitch },
+export const addAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.ADD_AUTHENTICATION,
+  payload: { token },
 });
 
-export const deleteSetting = (twitch: object = {}): ReduxActionUpdate => ({
-  type: ACTION_TYPES.DELETE_SETTING,
-  payload: { twitch },
+export const removeAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REMOVE_AUTHENTICATION,
+  payload: { token },
+});
+
+export const renameAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.RENAME_AUTHENTICATION,
+  payload: { token },
 });

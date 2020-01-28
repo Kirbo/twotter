@@ -1,24 +1,54 @@
-import storage from 'electron-json-storage';
+import storage from 'electron-json-storage-sync';
 import log from 'electron-log';
 
-export default {
-  get: async (key: string) => new Promise((resolve, reject) => {
-    storage.get(key, (error: any, data: any) => {
-      if (error) {
-        log.error(`get ${key}`, error);
-        reject(error);
+class Storage {
+  async getAsync(key: string, fallback: any = undefined) {
+    return new Promise((resolve, reject) => {
+      const result = storage.get(key);
+      if (result.status) {
+        resolve(result.data);
+      } else if (fallback) {
+        resolve(fallback);
+      } else {
+        log.error(`get ${key}`, result.error);
+        reject(result.error);
       }
-      resolve(data);
-    });
-  }),
+    })
+  }
 
-  set: async (key: string, value: any) => new Promise((resolve, reject) => {
-    storage.set(key, value, async (error: any) => {
-      if (error) {
-        log.error(`set ${key}`, error);
-        reject(error);
+  get(key: string, fallback: any = undefined) {
+    const result = storage.get(key);
+    if (result.status) {
+      return result.data;
+    } else if (fallback) {
+      return fallback;
+    } else {
+      log.error(`get ${key}`, result.error);
+      return result.error;
+    }
+  }
+
+  async setAsync(key: string, value: any) {
+    return new Promise((resolve, reject) => {
+      const result = storage.set(key, value);
+      if (result.status) {
+        resolve(result.data);
+      } else {
+        log.error(`get ${key}`, result.error);
+        reject(result.error);
       }
-      resolve(value);
     });
-  }),
-};
+  }
+
+  set(key: string, value: any) {
+    const result = storage.set(key, value);
+    if (result.status) {
+      return result.data;
+    } else {
+      log.error(`get ${key}`, result.error);
+      return result.error;
+    }
+  }
+}
+
+export default new Storage()
