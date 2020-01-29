@@ -65,7 +65,10 @@ const App: React.FunctionComponent<IProps> = ({
     })
   };
 
-  const { nowPlaying } = spotify.tokens[0];
+  let nowPlaying: any;
+  if (spotify.tokens[0]) {
+    nowPlaying = spotify.tokens[0].nowPlaying;
+  }
 
   return (
     <React.Fragment>

@@ -16,42 +16,31 @@ const tokenApi = 'https://accounts.spotify.com/api/token';
 export const handleSpotifyAuth = (uri: string) => (
   new Promise((resolve, reject) => {
     try {
-      const access_token = getParameterByName(uri, 'access_token');
-      if (!access_token) {
-        const code = getParameterByName(uri, 'code');
-        if (code) {
-          const url = `${tokenApi}?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&client_secret=${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}`;
-          axios
-            .post(url)
-            .then(response => {
-              const { data } = response;
-              const { access_token, refresh_token, expires_in } = data;
-              const token = {
-                id: uuid(),
-                expiresIn: expires_in,
-                expires: moment().add(expires_in, 'seconds').format(),
-                accessToken: access_token,
-                refreshToken: refresh_token,
-                name: '',
-              };
-              store.dispatch(addAuthentication(token));
-              resolve(response);
-            })
-            .catch(error => {
-              log.error(error);
-              reject(error);
-            });
-        } else {
-          log.error(`no code "${code}"`);
-        }
+      const code = getParameterByName(uri, 'code');
+      if (code) {
+        const url = `${tokenApi}?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&client_secret=${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}`;
+        axios
+          .post(url)
+          .then(response => {
+            const { data } = response;
+            const { access_token, refresh_token, expires_in } = data;
+            const token = {
+              id: uuid(),
+              expiresIn: expires_in,
+              expires: moment().add(expires_in, 'seconds').format(),
+              accessToken: access_token,
+              refreshToken: refresh_token,
+              name: '',
+            };
+            store.dispatch(addAuthentication(token));
+            resolve(response);
+          })
+          .catch(error => {
+            log.error(error);
+            reject(error);
+          });
       } else {
-        const token = {
-          id: uuid(),
-          accessToken: access_token,
-          name: '',
-        };
-        store.dispatch(addAuthentication(token));
-        resolve(access_token);
+        log.error(`no code "${code}"`);
       }
     } catch (error) {
       log.error('handleSpotifyAuth', error);

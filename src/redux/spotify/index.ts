@@ -22,12 +22,12 @@ export interface SpotifySetting {
   expiresIn: number,
   expires: string,
   name: string,
-  nowPlaying: NowPlayingState,
+  nowPlaying?: NowPlayingState,
 }
 
 export interface SpotifyRefreshToken {
   id: uuid,
-  refreshToken: string,
+  accessToken: string,
   expiresIn: number,
   expires: string,
 }

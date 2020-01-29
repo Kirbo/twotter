@@ -17,7 +17,7 @@ export interface TwitchSetting {
 
 export interface TwitchRefreshToken {
   id: uuid,
-  refreshToken: string,
+  accessToken: string,
   expiresIn: number,
   expires: string,
 }

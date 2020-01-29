@@ -14,19 +14,19 @@ export default (state: SpotifyState = initialState, action: ReduxActionUpdate) =
     }),
     [ACTION_TYPES.REMOVE_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
-      tokens: state.tokens.filter((s: any) => s.id !== payload.id),
+      tokens: state.tokens.filter((s: SpotifySetting) => s.id !== payload.id),
     }),
     [ACTION_TYPES.RENAME_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
-      tokens: state.tokens.map((s: any): SpotifySetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
+      tokens: state.tokens.map((s: SpotifySetting): SpotifySetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
     }),
     [ACTION_TYPES.REFRESH_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
-      tokens: state.tokens.map((s: any): SpotifyRefreshToken => (s.id === payload.token.id ? { ...s, ...payload.token } : s)),
+      tokens: state.tokens.map((s: SpotifyRefreshToken): SpotifySetting => (s.id === payload.token.id ? { ...s, ...payload.token } : s)),
     }),
     [ACTION_TYPES.NOW_PLAYING]: (): SpotifyState => ({
       ...state,
-      tokens: state.tokens.map((s: any): SpotifySetting => (s.id === payload.token.id ? payload.token : s)),
+      tokens: state.tokens.map((s: SpotifySetting): SpotifySetting => (s.id === payload.token.id ? payload.token : s)),
     }),
   };
 

@@ -4,7 +4,7 @@ import { SCOPE_DELIMITER, takex } from '../helper';
 import { SCOPE } from './actionTypes';
 import { storageSave, updateNowPlaying } from './sagas';
 import { requestSpotifyRefreshToken } from '../../main/src/Auth/Spotify';
-import { connectionStatus } from '../obs';
+// import { connectionStatus } from '../obs';
 
 export function* watchSettings() {
   while (true) {
@@ -18,13 +18,13 @@ export function* refreshTokenInterval() {
   while (true) {
     const { spotify } = yield select();
     spotify.tokens.forEach(requestSpotifyRefreshToken);
-    yield delay(30 * 60 * 1000);
+    yield delay(10 * 60 * 1000);
   }
 }
 
 export function* watchNowPlaying() {
   while (true) {
-    const { spotify, obs } = yield select();
+    const { spotify /*, obs*/ } = yield select();
     // if (obs.connection.status === connectionStatus.CONNECTED) {
       spotify.tokens.forEach(updateNowPlaying);
     // }

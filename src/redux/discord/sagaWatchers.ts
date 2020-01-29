@@ -17,6 +17,6 @@ export function* refreshTokenInterval() {
   while (true) {
     const { discord } = yield select();
     discord.tokens.forEach(requestDiscordRefreshToken);
-    yield delay(30 * 60 * 1000);
+    yield delay(10 * 60 * 1000);
   }
 }

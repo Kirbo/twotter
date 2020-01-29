@@ -17,7 +17,7 @@ export interface DiscordSetting {
 
 export interface DiscordRefreshToken {
   id: uuid,
-  refreshToken: string,
+  accessToken: string,
   expiresIn: number,
   expires: string,
 }
