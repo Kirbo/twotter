@@ -2,14 +2,14 @@ import { select } from 'redux-saga/effects';
 import axios, { AxiosRequestConfig } from 'axios';
 
 import store from '../storeMain';
-import Storage from '../../main/src/Storage';
+import storage from '../../main/src/Storage';
 import { SCOPE } from './actionTypes';
 import { nowPlaying } from './actions';
 import { SpotifySetting } from '.';
 
 export function* storageSave() {
   const store = yield select();
-  Storage.set(SCOPE, store[SCOPE]);
+  storage.set(SCOPE, store[SCOPE]);
 }
 
 export function updateNowPlaying(instance: SpotifySetting) {

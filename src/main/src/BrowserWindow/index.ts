@@ -17,11 +17,11 @@ const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG
 const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) => () => {
   clearTimeout(saveWindowSettingsTimeout);
   saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = await storage.getAsync(key) as any;
+    const windowSettings = storage.get(key) || {} as any;
     const position = win.getPosition();
     const size = win.getSize();
 
-    await storage.setAsync(key, {
+    storage.set(key, {
       ...windowSettings,
       position,
       size,
@@ -29,11 +29,15 @@ const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) 
   }, 250);
 };
 
-export const createMainWindow = async (app: any) => {
-  const windowSettings = await storage.getAsync('windowSettings') as any;
+export const createMainWindow = () => {
+  const defaultWindowSettings = {
+    position: [constants.position.default.x, constants.position.default.y],
+    size: [constants.sizes.default.width, constants.sizes.default.height],
+  };
+  const windowSettings = storage.get('windowSettings', defaultWindowSettings) as any;
 
-  const [x, y] = windowSettings.position || [constants.position.default.x, constants.position.default.y];
-  const [width, height] = windowSettings.size || [constants.sizes.default.width, constants.sizes.default.height];
+  const [x, y] = windowSettings.position;
+  const [width, height] = windowSettings.size;
 
   window = new BrowserWindow({
     minWidth: constants.sizes.minimum.width,

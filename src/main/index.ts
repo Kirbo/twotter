@@ -24,7 +24,7 @@ const showDock = () => {
 };
 
 const createWindow = async () => {
-  mainWindow = await createMainWindow(app);
+  mainWindow = createMainWindow();
   // if (isDevelopment) {
   mainWindow.webContents.openDevTools();
   // }
@@ -87,6 +87,19 @@ if (!gotTheLock) {
   app.quit()
 } else {
   app
+    .on('activate', () => {
+      log.info('active');
+      showDock();
+      if (mainWindow === null) {
+        handleCreateWindow();
+      } else {
+        mainWindow.show();
+      }
+    })
+    .on('ready', () => {
+      log.info('ready');
+      handleCreateWindow();
+    })
     .on('second-instance', async (event, argv, cwd) => {
       event.preventDefault();
       // log.info('second-instance: event', event);
@@ -94,42 +107,27 @@ if (!gotTheLock) {
       log.info('second-instance: cwd', cwd);
       onOpenUrl(argv.slice(-1)[0]);
     })
-}
-
-app
-  .on('activate', () => {
-    log.info('active');
-    showDock();
-    if (mainWindow === null) {
-      handleCreateWindow();
-    } else {
-      mainWindow.show();
-    }
-  })
-  .on('ready', () => {
-    log.info('ready');
-    handleCreateWindow();
-  })
-  .on('open-url', async (event, uri) => {
-    event.preventDefault();
-    // log.info('open-url event', event);
-    log.info('open-url uri', uri);
-    onOpenUrl(uri);
-  })
-  .on('open-file', (event, uri) => {
-    event.preventDefault();
-    log.info('open-file event', event);
-    log.info('open-file uri', uri);
-  })
-  .on('will-quit', (event) => {
-    if (!quit) {
+    .on('open-url', async (event, uri) => {
       event.preventDefault();
+      // log.info('open-url event', event);
+      log.info('open-url uri', uri);
+      onOpenUrl(uri);
+    })
+    .on('open-file', (event, uri) => {
+      event.preventDefault();
+      log.info('open-file event', event);
+      log.info('open-file uri', uri);
+    })
+    .on('will-quit', (event) => {
+      if (!quit) {
+        event.preventDefault();
 
-      if (mainWindow) {
-        mainWindow.hide();
+        if (mainWindow) {
+          mainWindow.hide();
+        }
       }
-    }
-  });
+    });
+}
 
 ipcMain.on('renderer-reload', (event: any) => {
   delete require.cache[require.resolve('../redux/rootReducer')];

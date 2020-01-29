@@ -14,7 +14,7 @@
     "Protocol": "twotter",
     "CrashReportUrl": ""
   },
-  "author": "Kirbo (https://gitlab.com/kirbo)",
+  "author": "Kirbo <kirbo@kirbo-designs.com> (https://gitlab.com/kirbo)",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -23,6 +23,9 @@
     "lint": "tslint -c tslint.json 'src/**/*.ts'",
     "dist": "yarn compile && electron-builder",
     "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
+    "dist:mac": "yarn compile && cross-env NODE_ENV=production electron-builder -m",
+    "dist:win": "yarn compile && cross-env NODE_ENV=production electron-builder -w",
+    "dist:linux": "yarn compile && cross-env NODE_ENV=production electron-builder -l",
     "dist:dir": "yarn dist --dir -c.compression=store -c.mac.identity=null"
   },
   "build": {
@@ -31,6 +34,13 @@
     "files": [
       "build"
     ],
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "include": "build/script.nsh",
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true
+    },
     "mac": {
       "category": "public.app-category.utilities",
       "icon": "build/icons/fill/logo.icns"
@@ -45,7 +55,9 @@
       "target": [
         "AppImage",
         "snap",
-        "zip"
+        "tar.gz",
+        "deb",
+        "apk"
       ],
       "icon": "build/icons/fill/logo.icns"
     },

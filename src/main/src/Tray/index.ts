@@ -29,7 +29,15 @@ export const createTray = async (mainWindow: any, handleOpen: () => void, handle
     },
   ]);
 
+  const trayToggle = () => {
+   if (mainWindow) {
+     mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show();
+   } else {
+     handleOpen();
+   }
+  }
+
   tray.setToolTip(packageJson.productName);
   tray.setContextMenu(contextMenu);
-  tray.on('click', () => (mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show()));
+  tray.on('click', trayToggle);
 };

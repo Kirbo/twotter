@@ -9,9 +9,11 @@ class Storage {
         resolve(result.data);
       } else if (fallback) {
         resolve(fallback);
-      } else {
+      } else if (result.error.code !== 'ENOENT') {
         log.error(`get ${key}`, result.error);
         reject(result.error);
+      } else {
+        resolve(undefined);
       }
     })
   }
@@ -22,9 +24,11 @@ class Storage {
       return result.data;
     } else if (fallback) {
       return fallback;
-    } else {
+    } else if (result.error.code !== 'ENOENT') {
       log.error(`get ${key}`, result.error);
       return result.error;
+    } else {
+      return undefined;
     }
   }
 

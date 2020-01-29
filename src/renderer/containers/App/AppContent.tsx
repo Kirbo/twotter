@@ -163,14 +163,16 @@ const App: React.FunctionComponent<IProps> = ({
         >
           Authorize Spotify APP
         </Button>
-        <div>
-          <Icon type={nowPlaying.isPlaying ? 'play-circle' : 'pause-circle'} /> {nowPlaying.artist} - {nowPlaying.song}
-          </div>
-        <Progress
-          percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
-          status={nowPlaying.isPlaying ? 'active' : 'normal'}
-          showInfo={false}
-        />
+        {nowPlaying && (<React.Fragment>
+            <div>
+              <Icon type={nowPlaying.isPlaying ? 'play-circle' : 'pause-circle'} /> {nowPlaying.artist} - {nowPlaying.song}
+            </div>
+            <Progress
+              percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
+              status={nowPlaying.isPlaying ? 'active' : 'normal'}
+              showInfo={false}
+            />
+        </React.Fragment>)}
         <pre>{JSON.stringify(spotify, null, 2)}</pre>
       </div>
     </React.Fragment>
