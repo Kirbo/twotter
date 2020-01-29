@@ -1,6 +1,12 @@
 const Dotenv = require('dotenv-webpack');
 
 module.exports = {
+  resolve: {
+    alias: {
+      'react-dom$': 'react-dom/profiling',
+      'scheduler/tracing': 'scheduler/tracing-profiling',
+    },
+  },
   module: {
     rules: [
       {

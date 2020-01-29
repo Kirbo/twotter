@@ -74,9 +74,7 @@ export const createMainWindow = () => {
       if (!quit) {
         event.preventDefault();
         window.hide();
-        // if (isDevelopment) {
-          window.webContents.closeDevTools();
-        // }
+        window.webContents.closeDevTools();
       }
     })
     .on('closed', (event: Event) => {
@@ -91,7 +89,7 @@ export const createMainWindow = () => {
     });
   });
 
-  // if (isDevelopment) {
+  if (isDevelopment) {
     require('devtron').install();
 
     window.webContents.on('did-finish-load', () => {
@@ -110,11 +108,10 @@ export const createMainWindow = () => {
         APOLLO_DEVELOPER_TOOLS,
       ].forEach((extension) => {
         installExtension(extension)
-          // .then((name: string) => log.info('Added Extension: ', name))
           .catch((err: Error) => log.error('An error occurred: ', err));
       });
     });
-  // }
+  }
 
   return window;
 };

@@ -11,11 +11,14 @@ import { handleOpenUrl } from './src/OpenUrl';
 
 import store from '../redux/storeMain';
 import rootSaga from '../redux/rootSaga';
+import { openOBS } from './src/OBS';
 
 store.runSaga(rootSaga);
 
 let mainWindow: BrowserWindow;
 let quit = false;
+
+const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
 
 const showDock = () => {
   if (app.dock) {
@@ -25,9 +28,9 @@ const showDock = () => {
 
 const createWindow = async () => {
   mainWindow = createMainWindow();
-  // if (isDevelopment) {
-  mainWindow.webContents.openDevTools();
-  // }
+  if (isDevelopment) {
+    mainWindow.webContents.openDevTools();
+  }
 };
 
 const handleOpen = () => {
@@ -102,20 +105,14 @@ if (!gotTheLock) {
     })
     .on('second-instance', async (event, argv, cwd) => {
       event.preventDefault();
-      // log.info('second-instance: event', event);
-      log.info('second-instance: argv', argv);
-      log.info('second-instance: cwd', cwd);
       onOpenUrl(argv.slice(-1)[0]);
     })
     .on('open-url', async (event, uri) => {
       event.preventDefault();
-      // log.info('open-url event', event);
-      log.info('open-url uri', uri);
       onOpenUrl(uri);
     })
     .on('open-file', (event, uri) => {
       event.preventDefault();
-      log.info('open-file event', event);
       log.info('open-file uri', uri);
     })
     .on('will-quit', (event) => {
@@ -129,12 +126,16 @@ if (!gotTheLock) {
     });
 }
 
-ipcMain.on('renderer-reload', (event: any) => {
-  delete require.cache[require.resolve('../redux/rootReducer')];
-  store.replaceReducer(require('../redux/rootReducer'));
+ipcMain
+  .on('renderer-reload', (event: any) => {
+    delete require.cache[require.resolve('../redux/rootReducer')];
+    store.replaceReducer(require('../redux/rootReducer'));
 
-  delete require.cache[require.resolve('../redux/rootSaga')];
-  store.runSaga(require('../redux/rootSaga'));
+    delete require.cache[require.resolve('../redux/rootSaga')];
+    store.runSaga(require('../redux/rootSaga'));
 
-  event.returnValue = true;
-});
+    event.returnValue = true;
+  })
+  .on('open-obs', (event: any) => {
+    openOBS();
+  });

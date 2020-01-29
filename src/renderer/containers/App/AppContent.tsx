@@ -3,6 +3,7 @@ import { RootState } from 'twotter';
 import * as React from 'react';
 import { Button, Table, Input, Progress, Icon } from 'antd';
 import { ConnectedComponent, connect } from 'react-redux';
+import { ipcRenderer } from 'electron';
 
 import { Current } from './Styled';
 import { OBSState, connectionStatus } from '../../../redux/obs';
@@ -95,6 +96,7 @@ const App: React.FunctionComponent<IProps> = ({
           Password: <Input placeholder='Password' allowClear onChange={setServer('password')} value={settings.server.password} />
         </div>
       </div>
+      <Button onClick={() => ipcRenderer.send('open-obs')}>Open OBS</Button>
       {obs.connection.status !== connectionStatus.CONNECTED ? <Button onClick={() => callConnect()}>Connect</Button> : null}
       {obs.connection.status === connectionStatus.CONNECTED
         ? (
