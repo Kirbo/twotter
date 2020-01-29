@@ -1,6 +1,6 @@
 import { ReduxActionUpdate } from 'twotter';
 
-import { ACTION_TYPES } from './actions';
+import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 import { PowerState } from '.';
 

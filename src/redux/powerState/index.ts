@@ -18,4 +18,10 @@ export const preventInterval = [
   status.LOCK_SCREEN,
 ];
 
+export const updateEvents = [
+  status.RESUME,
+  status.UNLOCK_SCREEN,
+];
+
 export const preventedPowerStates = (powerState: PowerState) => preventInterval.includes(powerState);
+export const updatePowerStates = (powerState: PowerState) => updateEvents.includes(powerState);

@@ -8,6 +8,8 @@ import {
   watchRequestStreamingStatus,
 } from './obs/sagaWatchers';
 
+import { watchPowerState } from './powerState/sagaWatchers';
+
 import {
   watchSettings as watchDiscordSettings,
   // refreshTokenInterval as refreshTokenIntervalDiscord,
@@ -38,6 +40,8 @@ export default function* root() {
     watchDiscordSettings(),
     watchSpotifySettings(),
     watchTwitchSettings(),
+
+    watchPowerState(),
 
     // refreshTokenIntervalDiscord(),
     refreshTokenIntervalSpotify(),

@@ -1,10 +1,10 @@
-import { TwotterStore } from 'twotter';
 import { powerMonitor } from 'electron';
 
+import store from '../../../redux/storeMain';
 import { startTimers, stopTimers } from '../timers';
 import { status, PowerState, updatePowerState, preventedPowerStates } from '../../../redux/powerState';
 
-export const watchPowerStates = (store: TwotterStore) => {
+export const watchPowerStates = () => {
   const updatePower = (newStatus: PowerState) => () => {
     store.dispatch(updatePowerState(newStatus));
     if (preventedPowerStates(newStatus)) {
