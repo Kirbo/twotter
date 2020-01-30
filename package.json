@@ -20,6 +20,7 @@
   "scripts": {
     "dev": "electron-webpack dev",
     "compile": "electron-webpack",
+    "compile:overlay": "electron-webpack config/webpack/overlay.js",
     "lint": "tslint -c tslint.json 'src/**/*.ts'",
     "dist": "yarn compile && electron-builder",
     "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
@@ -74,9 +75,12 @@
   "homepage": "./",
   "devDependencies": {
     "@babel/core": "7.8.3",
+    "@babel/plugin-proposal-class-properties": "7.8.3",
+    "@babel/plugin-proposal-object-rest-spread": "7.8.3",
     "@babel/plugin-syntax-dynamic-import": "7.8.3",
-    "@babel/preset-env": "7.8.3",
+    "@babel/preset-env": "7.8.4",
     "@babel/preset-react": "7.8.3",
+    "@babel/preset-stage-2": "7.8.3",
     "@babel/preset-typescript": "7.8.3",
     "@redux-saga/simple-saga-monitor": "1.1.2",
     "@types/electron-json-storage": "4.0.0",
@@ -121,6 +125,7 @@
     "electron-log": "4.0.4",
     "moment": "2.24.0",
     "obs-websocket-js": "4.0.0",
+    "socket.io": "2.3.0",
     "source-map-support": "0.5.16",
     "tmi.js": "1.5.0"
   }

@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain } from 'electron';
 import 'source-map-support/register';
 
 import log from './src/Logger';
+import io from 'socket.io';
 
 import { createMainWindow, allowQuit } from './src/BrowserWindow';
 import MenuBuilder from './src/MenuBuilder';
@@ -12,6 +13,18 @@ import { handleOpenUrl } from './src/OpenUrl';
 import store from '../redux/storeMain';
 import rootSaga from '../redux/rootSaga';
 import { openOBS } from './src/OBS';
+
+
+const server = io({
+  path: '/test',
+  serveClient: false,
+});
+
+server.attach(80, {
+  pingInterval: 10000,
+  pingTimeout: 5000,
+  cookie: false
+});
 
 store.runSaga(rootSaga);
 
@@ -91,7 +104,6 @@ if (!gotTheLock) {
 } else {
   app
     .on('activate', () => {
-      log.info('active');
       showDock();
       if (mainWindow === null) {
         handleCreateWindow();
@@ -100,7 +112,6 @@ if (!gotTheLock) {
       }
     })
     .on('ready', () => {
-      log.info('ready');
       handleCreateWindow();
     })
     .on('second-instance', async (event, argv, cwd) => {

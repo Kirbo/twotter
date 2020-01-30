@@ -32,6 +32,10 @@ export default (state: SpotifyState = initialState, action: ReduxActionUpdate) =
         nowPlaying: [...nowPlaying, payload.updateNowPlaying],
       }
     },
+    [ACTION_TYPES.SET_INTERVAL]: (): SpotifyState => ({
+      ...state,
+      interval: payload.interval,
+    }),
   };
 
   return (types[type] ? types[type]() : state) as SpotifyState;

@@ -1,11 +1,10 @@
 import React from 'react';
 import { render as ReactDOMRender } from 'react-dom';
-import electron from 'electron';
 
 import store, { history } from '../redux/storeRenderer';
 import App from './containers/App';
 
-const { ipcRenderer } = electron;
+const { ipcRenderer } = window.require('electron');
 
 // The mountpoint for this React application.
 const mount = document.getElementById('app');

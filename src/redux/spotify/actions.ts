@@ -27,3 +27,8 @@ export const nowPlaying = (updateNowPlaying: NowPlayingState): ReduxActionUpdate
   type: ACTION_TYPES.NOW_PLAYING,
   payload: { updateNowPlaying },
 });
+
+export const updateInterval = (interval: number): ReduxActionUpdate => ({
+  type: ACTION_TYPES.SET_INTERVAL,
+  payload: { interval },
+});

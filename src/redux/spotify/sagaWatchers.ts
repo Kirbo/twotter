@@ -31,6 +31,6 @@ export function* watchNowPlaying() {
       spotify.tokens.forEach(updateNowPlaying);
       // }
     }
-    yield delay(1000);
+    yield delay(spotify.interval * 1000);
   }
 }

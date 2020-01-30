@@ -13,6 +13,7 @@ export type NowPlayingState = {
 export interface ISpotifyState {
   tokens: SpotifySetting[];
   nowPlaying: NowPlayingState[];
+  interval: number;
 }
 
 export type SpotifyState = ISpotifyState;
