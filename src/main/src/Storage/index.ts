@@ -2,7 +2,7 @@ import storage from 'electron-json-storage-sync';
 import log from 'electron-log';
 
 class Storage {
-  async getAsync(key: string, fallback: any) {
+  async getAsync(key: string, fallback?: any) {
     return new Promise((resolve, reject) => {
       const result = storage.get(key);
       if (result.status) {
@@ -18,7 +18,7 @@ class Storage {
     })
   }
 
-  get(key: string, fallback: any) {
+  get(key: string, fallback?: any) {
     const result = storage.get(key);
     if (result.status) {
       return result.data;
