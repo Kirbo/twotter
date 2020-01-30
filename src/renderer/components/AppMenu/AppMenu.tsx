@@ -7,15 +7,18 @@ import store from '../../../redux/storeRenderer';
 import rootMenu from '../../rootMenu';
 
 const handleClick = (event: any) => {
-  const { path } = rootMenu.find((s: any) => s.key === event.key) || { path: '/' };
-  store.dispatch(push(path))
+  const { key } = rootMenu.find((s: any) => s.key === event.key) || { key: '' };
+  store.dispatch(push(`/${key}`));
 }
+
+const hashKey = window.location.hash.replace('#/', '');
+const initial = hashKey && rootMenu.find((m: any) => m.key === hashKey) || rootMenu.find((m: any) => m.initial) || { key: '' };
 
 export const AppMenu = () => (
   <Menu
     theme='dark'
     mode='horizontal'
-    defaultSelectedKeys={[rootMenu[0].key]}
+    defaultSelectedKeys={[initial.key]}
     onClick={handleClick}
     style={{ lineHeight: '64px' }}
   >

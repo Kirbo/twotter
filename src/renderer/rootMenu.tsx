@@ -5,20 +5,17 @@ import PageSpotify from './containers/PageSpotify/PageSpotify';
 export const rootMenu = [
   {
     key: 'obs',
-    path: '/',
     name: 'OBS',
     component: PageOBS,
-    exact: true,
+    initial: true,
   },
   {
     key: 'twitch',
-    path: '/twitch',
     name: 'Twitch',
     component: PageTwitch,
   },
   {
     key: 'spotify',
-    path: '/spotify',
     name: 'Spotify',
     component: PageSpotify,
   },

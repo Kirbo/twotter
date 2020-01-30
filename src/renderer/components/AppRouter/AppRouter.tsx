@@ -1,11 +1,19 @@
 import React from 'react';
-import { Route } from 'react-router';
+import { Route, Switch } from 'react-router';
 
 import rootMenu from '../../rootMenu';
 
+const hashKey = window.location.hash.replace('#/', '');
+const initial = hashKey && rootMenu.find((m: any) => m.key === hashKey) || rootMenu.find((m: any) => m.initial) || { component: '' };
+
 export const AppRouter = () => (
   <>
-    {rootMenu.map((section: any) => <Route key={`route-${section.key}`} path={section.path} exact={section.exact} component={section.component} />)}
+    <Switch>
+      {rootMenu.map((section: any) => (
+        <Route key={`route-${section.key}`} path={`/${section.key}`} exact={section.exact} component={section.component} />
+      ))}
+      <Route render={() => <initial.component />} />
+    </Switch>
   </>
 )
 

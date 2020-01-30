@@ -3,11 +3,9 @@ import { RootState } from 'twotter';
 import React from 'react';
 import { Layout, Menu, Breadcrumb, Icon, Button, Progress } from 'antd';
 
-import moment from 'moment';
-
 import packageJson from '../../../../package.json';
 import { SpotifyState, SpotifySetting } from '../../../redux/spotify';
-import { openExternal } from '../../lib/utils';
+import { openExternal, lengthFormat } from '../../lib/utils';
 import { connect, ConnectedComponent } from 'react-redux';
 const protocol = packageJson.product.Protocol;
 
@@ -18,11 +16,7 @@ interface IProps {
 const { SubMenu } = Menu;
 const { Content, Sider } = Layout;
 
-const lengthFormat = (duration: number) => (
-  duration >= 3600000
-    ? moment(duration).format('hh:mm:ss')
-    : moment(duration).format('mm:ss')
-)
+
 
 export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
   <>

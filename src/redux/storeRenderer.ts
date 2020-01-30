@@ -1,6 +1,6 @@
 import { ReduxActionUpdate } from 'twotter';
 
-import { createBrowserHistory } from 'history';
+import { createHashHistory } from 'history';
 import { applyMiddleware, compose, createStore } from 'redux';
 import { routerMiddleware } from 'connected-react-router';
 import thunk from 'redux-thunk';
@@ -8,7 +8,7 @@ import { electronEnhancer } from 'redux-electron-store';
 
 import { rootReducerRenderer } from './rootReducer';
 
-export const history: any = createBrowserHistory();
+export const history: any = createHashHistory({ hashType: 'slash' });
 
 declare global {
   // tslint:disable-next-line:interface-name
