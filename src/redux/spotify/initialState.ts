@@ -4,6 +4,7 @@ import storage from '../../main/src/Storage';
 
 const initial = {
   tokens: [],
+  nowPlaying: [],
 };
 const initialState = {
   ...initial,

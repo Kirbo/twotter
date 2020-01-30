@@ -17,7 +17,7 @@ const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG
 const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) => () => {
   clearTimeout(saveWindowSettingsTimeout);
   saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = storage.get(key) || {} as any;
+    const windowSettings = storage.get(key) || {} as any;
     const position = win.getPosition();
     const size = win.getSize();
 

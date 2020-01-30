@@ -1,11 +1,11 @@
 export enum status {
-  SUSPEND         = 'suspend',
-  RESUME          = 'resume',
-  ON_AC           = 'on-ac',
-  ON_BATTERY      = 'on-battery',
-  SHUTDOWN        = 'shutdown',
-  LOCK_SCREEN     = 'lock-screen',
-  UNLOCK_SCREEN   = 'unlock-screen',
+  SUSPEND = 'suspend',
+  RESUME = 'resume',
+  ON_AC = 'on-ac',
+  ON_BATTERY = 'on-battery',
+  SHUTDOWN = 'shutdown',
+  LOCK_SCREEN = 'lock-screen',
+  UNLOCK_SCREEN = 'unlock-screen',
 }
 
 export type PowerState = status;
@@ -20,6 +20,8 @@ export const preventInterval = [
 
 export const updateEvents = [
   status.RESUME,
+  status.ON_AC,
+  status.ON_BATTERY,
   status.UNLOCK_SCREEN,
 ];
 

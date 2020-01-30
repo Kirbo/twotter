@@ -28,6 +28,7 @@ const configureStore = (initialState: object = {}) => {
     ),
     electronEnhancer({
       dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
+      actionFilter: (action: any) => action.type !== '@@router/LOCATION_CHANGE',
     }),
   );
 

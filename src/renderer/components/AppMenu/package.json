@@ -1,0 +1,6 @@
+{
+  "name": "AppMenu",
+  "version": "1.0.0",
+  "main": "AppMenu.tsx",
+  "license": "MIT"
+}

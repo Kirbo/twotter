@@ -1,0 +1,6 @@
+{
+  "name": "AppRouter",
+  "version": "1.0.0",
+  "main": "AppRouter.tsx",
+  "license": "MIT"
+}

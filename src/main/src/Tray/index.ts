@@ -30,11 +30,11 @@ export const createTray = async (mainWindow: any, handleOpen: () => void, handle
   ]);
 
   const trayToggle = () => {
-   if (mainWindow) {
-     mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show();
-   } else {
-     handleOpen();
-   }
+    if (mainWindow) {
+      mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show();
+    } else {
+      handleOpen();
+    }
   }
 
   tray.setToolTip(packageJson.productName);

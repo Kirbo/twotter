@@ -8,8 +8,10 @@ import { nowPlaying } from './actions';
 import { SpotifySetting } from '.';
 
 export function* storageSave() {
-  const store = yield select();
-  storage.set(SCOPE, store[SCOPE]);
+  const state = yield select();
+  const save = state[SCOPE];
+  delete save.nowPlaying;
+  storage.set(SCOPE, save);
 }
 
 export function updateNowPlaying(instance: SpotifySetting) {
@@ -28,29 +30,25 @@ export function updateNowPlaying(instance: SpotifySetting) {
 
       if (item && (item.artists && item.album.name && item.name)) {
         const currentlyPlaying = {
-          ...instance,
-          nowPlaying: {
-            artist: item.artists[0].name,
-            album: item.album.name,
-            song: item.name,
-            isPlaying: data.is_playing,
-            progressMs: data.progress_ms,
-            durationMs: item.duration_ms,
-          },
+          tokenId: instance.id,
+          artist: item.artists[0].name,
+          album: item.album.name,
+          song: item.name,
+          isPlaying: data.is_playing,
+          progressMs: data.progress_ms,
+          durationMs: item.duration_ms,
         }
 
         store.dispatch(nowPlaying(currentlyPlaying))
       } else if (!data.is_playing) {
         const currentlyPlaying = {
-          ...instance,
-          nowPlaying: {
-            artist: '',
-            album: '',
-            song: '',
-            isPlaying: data.is_playing,
-            progressMs: 0,
-            durationMs: 0,
-          },
+          tokenId: instance.id,
+          artist: '',
+          album: '',
+          song: '',
+          isPlaying: data.is_playing,
+          progressMs: 0,
+          durationMs: 0,
         }
 
         store.dispatch(nowPlaying(currentlyPlaying))

@@ -1,6 +1,7 @@
 import { uuid } from 'twotter';
 
 export type NowPlayingState = {
+  tokenId: uuid;
   artist: string;
   album: string;
   song: string;
@@ -11,6 +12,7 @@ export type NowPlayingState = {
 
 export interface ISpotifyState {
   tokens: SpotifySetting[];
+  nowPlaying: NowPlayingState[];
 }
 
 export type SpotifyState = ISpotifyState;
@@ -22,7 +24,8 @@ export interface SpotifySetting {
   expiresIn: number,
   expires: string,
   name: string,
-  nowPlaying?: NowPlayingState,
+  userId: string,
+  images: any,
 }
 
 export interface SpotifyRefreshToken {

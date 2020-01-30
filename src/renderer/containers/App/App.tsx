@@ -4,12 +4,12 @@ import { ConnectedRouter } from 'connected-react-router';
 
 import '../../antd.less';
 
-import AppContent from './AppContent';
+import AppLayout from '../../components/AppLayout';
 
-const App: React.FunctionComponent<{store: any, history: any}> = ({ store, history }): JSX.Element => (
+const App: React.FunctionComponent<{ store: any, history: any }> = ({ store, history }): JSX.Element => (
   <Provider store={store}>
     <ConnectedRouter history={history}>
-      <AppContent />
+      <AppLayout />
     </ConnectedRouter>
   </Provider>
 );

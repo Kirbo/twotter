@@ -9,10 +9,14 @@ export type TwitchState = ITwitchState;
 export interface TwitchSetting {
   id: uuid,
   accessToken: string,
-  refreshToken?: string,
-  expiresIn?: number,
-  expires?: string,
-  name?: string,
+  refreshToken: string,
+  expiresIn: number,
+  expires: string,
+  name: string,
+  userId: any,
+  logo: any,
+  bio: any,
+  partnered: any,
 }
 
 export interface TwitchRefreshToken {

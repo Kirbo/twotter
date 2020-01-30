@@ -14,7 +14,7 @@ export default (state: SettingsState = initialState, action: ReduxActionUpdate) 
     }),
     [ACTION_TYPES.ADD_SETTING]: (): SettingsState => ({
       ...state,
-      scenes: [ ...state.scenes, payload.setting ],
+      scenes: [...state.scenes, payload.setting],
     }),
     [ACTION_TYPES.REMOVE_SETTING]: (): SettingsState => ({
       ...state,

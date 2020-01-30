@@ -1,0 +1,6 @@
+{
+  "name": "PageSpotify",
+  "version": "1.0.0",
+  "main": "PageSpotify.tsx",
+  "license": "MIT"
+}

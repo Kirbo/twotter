@@ -1,7 +1,7 @@
 import { ReduxActionUpdate } from 'twotter';
 
 import ACTION_TYPES from './actionTypes';
-import { SpotifySetting, SpotifyRefreshToken } from '.';
+import { SpotifySetting, SpotifyRefreshToken, NowPlayingState } from '.';
 
 export const addAuthentication = (token: SpotifySetting): ReduxActionUpdate => ({
   type: ACTION_TYPES.ADD_AUTHENTICATION,
@@ -23,7 +23,7 @@ export const refreshAuthentication = (token: SpotifyRefreshToken): ReduxActionUp
   payload: { token },
 });
 
-export const nowPlaying = (token: SpotifySetting): ReduxActionUpdate => ({
+export const nowPlaying = (updateNowPlaying: NowPlayingState): ReduxActionUpdate => ({
   type: ACTION_TYPES.NOW_PLAYING,
-  payload: { token },
+  payload: { updateNowPlaying },
 });

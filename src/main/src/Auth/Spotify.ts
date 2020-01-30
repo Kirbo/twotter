@@ -12,6 +12,14 @@ import { SpotifySetting } from '../../../redux/spotify';
 const protocol = packageJson.product.Protocol;
 
 const tokenApi = 'https://accounts.spotify.com/api/token';
+const api = 'https://api.spotify.com/v1';
+
+export const generateConfig = (accessToken: string) => ({
+  headers: {
+    'Content-Type': 'application/x-www-form-urlencoded',
+    Authorization: `Bearer ${accessToken}`,
+  },
+})
 
 export const handleSpotifyAuth = (uri: string) => (
   new Promise((resolve, reject) => {
@@ -21,16 +29,22 @@ export const handleSpotifyAuth = (uri: string) => (
         const url = `${tokenApi}?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&client_secret=${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}`;
         axios
           .post(url)
-          .then(response => {
+          .then(async response => {
             const { data } = response;
             const { access_token, refresh_token, expires_in } = data;
+
+            const me = await axios.get(`${api}/me`, generateConfig(access_token));
+            const { display_name, id, images } = me.data;
+
             const token = {
               id: uuid(),
               expiresIn: expires_in,
               expires: moment().add(expires_in, 'seconds').format(),
               accessToken: access_token,
               refreshToken: refresh_token,
-              name: '',
+              name: display_name,
+              userId: id,
+              images,
             };
             store.dispatch(addAuthentication(token));
             resolve(response);
@@ -53,7 +67,7 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
   new Promise((resolve, reject) => {
     try {
       const url = tokenApi;
-      const data = `grant_type=refresh_token&refresh_token=${instance.refreshToken}`;
+      const requestData = `grant_type=refresh_token&refresh_token=${instance.refreshToken}`;
       const config = {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -61,7 +75,7 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
         }
       }
       axios
-        .post(url, data, config)
+        .post(url, requestData, config)
         .then(response => {
           const { data } = response;
           const { access_token, expires_in } = data;

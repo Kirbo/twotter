@@ -1,0 +1,6 @@
+{
+  "name": "AppHeader",
+  "version": "1.0.0",
+  "main": "AppHeader.tsx",
+  "license": "MIT"
+}
