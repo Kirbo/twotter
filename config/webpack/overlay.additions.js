@@ -22,7 +22,7 @@ module.exports = (context) => {
     template: path.resolve(__dirname, '..', '..', 'src', 'renderer', 'overlay.html'),
     chunks: ['renderer2'],
     inject: 'body',
-    filename: 'index.html'
+    filename: 'overlay.html'
   }))
 
   context.output.filename = 'overlay.js';
