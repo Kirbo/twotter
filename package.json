@@ -20,7 +20,6 @@
   "scripts": {
     "dev": "electron-webpack dev",
     "compile": "electron-webpack",
-    "compile:overlay": "electron-webpack config/webpack/overlay.js",
     "lint": "tslint -c tslint.json 'src/**/*.ts'",
     "dist": "yarn compile && electron-builder",
     "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
@@ -31,7 +30,7 @@
   },
   "build": {
     "appId": "com.electron.kirbo.twotter",
-    "asar": true,
+    "asar": false,
     "files": [
       "build"
     ],

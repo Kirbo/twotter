@@ -1,5 +1,6 @@
 import { select } from 'redux-saga/effects';
 import axios, { AxiosRequestConfig } from 'axios';
+import moment from 'moment';
 
 import store from '../storeMain';
 import storage from '../../main/src/Storage';
@@ -15,12 +16,16 @@ export function* storageSave() {
 }
 
 export function updateNowPlaying(instance: SpotifySetting) {
-  const { accessToken } = instance;
+  const { accessToken, expires } = instance;
   const config = {
     headers: {
       Authorization: `Bearer ${accessToken}`,
     }
   } as AxiosRequestConfig;
+
+  if (moment(expires) < moment()) {
+    return
+  }
 
   axios
     .get('https://api.spotify.com/v1/me/player/currently-playing', config)

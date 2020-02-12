@@ -1,4 +1,3 @@
-const webpackRenderer = require('electron-webpack/webpack.renderer.config')
 const merge = require('webpack-merge')
 
 const path = require('path');
@@ -262,3 +261,18 @@ const configurations = {
 module.exports = async env => {
   return merge(await webpackRenderer(env), configurations)
 }
+
+
+[
+  new TerserPlugin({
+    "extractComments": false,
+    "sourceMap": false,
+    "cache": false,
+    "parallel": true,
+    "terserOptions": {
+      "output": {
+        "comments": {}
+      }
+    }
+  }),
+]
