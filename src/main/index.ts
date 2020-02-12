@@ -1,8 +1,11 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import 'source-map-support/register';
+import * as ioSetup from 'socket.io';
+import express from 'express';
+import { Server } from 'http';
+import path from 'path';
 
 import log from './src/Logger';
-import io from 'socket.io';
 
 import { createMainWindow, allowQuit } from './src/BrowserWindow';
 import MenuBuilder from './src/MenuBuilder';
@@ -14,16 +17,23 @@ import store from '../redux/storeMain';
 import rootSaga from '../redux/rootSaga';
 import { openOBS } from './src/OBS';
 
+const expressApp = express();
+const server = new Server(expressApp);
 
-const server = io({
-  path: '/test',
-  serveClient: false,
+const io = ioSetup(server);
+
+server.listen(80);
+
+expressApp.get('/overlay', (req: any, res: any) => {
+  res.send(`jep: ${path.resolve(__dirname, '../renderer', 'overlay.html')}`);
+  // res.sendFile(path.resolve(__dirname, '../renderer', 'overlay.html'));
 });
 
-server.attach(3415, {
-  pingInterval: 10000,
-  pingTimeout: 5000,
-  cookie: false
+io.on('connection', (socket: any) => {
+  socket.emit('news', { hello: 'world' });
+  socket.on('my other event', (data: any) => {
+    console.log(data);
+  });
 });
 
 store.runSaga(rootSaga);

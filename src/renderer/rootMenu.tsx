@@ -1,5 +1,5 @@
 import PageOBS from './containers/PageOBS/PageOBS';
-// import PageDiscord from './containers/PageDiscord/PageDiscord';
+import PageDiscord from './containers/PageDiscord/PageDiscord';
 import PageTwitch from './containers/PageTwitch/PageTwitch';
 import PageSpotify from './containers/PageSpotify/PageSpotify';
 
@@ -10,11 +10,11 @@ export const rootMenu = [
     component: PageOBS,
     initial: true,
   },
-  // {
-  //   key: 'discord',
-  //   name: 'Discord',
-  //   component: PageDiscord,
-  // },
+  {
+    key: 'discord',
+    name: 'Discord',
+    component: PageDiscord,
+  },
   {
     key: 'twitch',
     name: 'Twitch',

@@ -3,11 +3,11 @@ import { RootState } from 'twotter';
 import React from 'react';
 import { Layout, Menu, Breadcrumb, Icon, Button } from 'antd';
 
-import packageJson from '../../../../package.json';
+// import packageJson from '../../../../package.json';
 import { DiscordState } from '../../../redux/discord';
 import { openExternal } from '../../lib/utils';
 import { connect, ConnectedComponent } from 'react-redux';
-const protocol = packageJson.product.Protocol;
+// const protocol = packageJson.product.Protocol;
 
 interface IProps {
   discord: DiscordState;
@@ -88,7 +88,7 @@ export const PageDiscord: React.FunctionComponent<IProps> = ({ discord }) => (
           onClick={() => {
             // const url = `https://discordapp.com/api/oauth2/authorize?client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&response_type=token&scope=${process.env.DISCORD_OAUTH_SCOPES}`;
             // const url = `https://discordapp.com/api/oauth2/authorize?client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&response_type=code&scope=${process.env.DISCORD_OAUTH_SCOPES}`;
-            const url = `https://discordapp.com/api/oauth2/authorize?response_type=code&client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&scope=${process.env.DISCORD_OAUTH_SCOPES}&redirect_uri=${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}&prompt=none`;
+            const url = `https://discordapp.com/api/oauth2/authorize?response_type=code&client_id=${process.env.DISCORD_OAUTH_CLIENT_ID}&scope=${process.env.DISCORD_OAUTH_SCOPES}&redirect_uri=${process.env.DISCORD_OAUTH_CALLBACK_TEMPORARY}&prompt=none`;
             openExternal(url);
           }}
         >

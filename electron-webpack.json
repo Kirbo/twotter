@@ -9,5 +9,10 @@
     "sourceDirectory": "src/renderer",
     "template": "src/renderer/index.html",
     "webpackConfig": "config/webpack/renderer.additions.js"
+  },
+  "renderer2": {
+    "sourceDirectory": "src/renderer",
+    "template": "src/renderer/overlay.html",
+    "webpackConfig": "config/webpack/overlay.additions.js"
   }
 }

@@ -1,8 +1,0 @@
-{
-  "title": true,
-  "renderer": {
-    "sourceDirectory": "src/renderer",
-    "template": "src/renderer/overlay.html",
-    "webpackConfig": "config/webpack/overlay.js"
-  }
-}
