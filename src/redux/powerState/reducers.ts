@@ -8,6 +8,7 @@ export default (state: PowerState = initialState, action: ReduxActionUpdate) => 
   const { type, payload } = action;
 
   const types = {
+    [ACTION_TYPES.INITIAL]: (): PowerState => payload.newStatus,
     [ACTION_TYPES.POWER_STATE]: (): PowerState => payload.newStatus,
   };
 

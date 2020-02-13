@@ -28,11 +28,21 @@
     "dist:linux": "yarn compile && cross-env NODE_ENV=production electron-builder -l",
     "dist:dir": "yarn dist --dir -c.compression=store -c.mac.identity=null"
   },
+  "main": "main.js",
   "build": {
     "appId": "com.electron.kirbo.twotter",
     "asar": false,
     "files": [
-      "build"
+      "build",
+      {
+        "from": "dist/main"
+      },
+      {
+        "from": "dist/renderer"
+      },
+      {
+        "from": "dist/overlay"
+      }
     ],
     "nsis": {
       "oneClick": false,
@@ -97,7 +107,7 @@
     "electron-builder": "22.2.0",
     "electron-webpack-ts": "3.2.0",
     "history": "4.10.1",
-    "kirbo-electron-webpack": "2.7.25",
+    "kirbo-electron-webpack": "2.7.34",
     "less": "3.10.3",
     "less-loader": "5.0.0",
     "less-vars-to-js": "1.3.0",
@@ -118,6 +128,8 @@
     "webpack": "4.41.5"
   },
   "dependencies": {
+    "@types/socket.io": "2.1.4",
+    "@types/socket.io-client": "1.4.32",
     "axios": "0.19.2",
     "devtron": "1.4.0",
     "electron-devtools-installer": "2.2.4",

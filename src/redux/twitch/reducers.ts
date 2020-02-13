@@ -8,6 +8,9 @@ export default (state: TwitchState = initialState, action: ReduxActionUpdate) =>
   const { type, payload } = action;
 
   const types = {
+    [ACTION_TYPES.INITIAL]: (): TwitchState => ({
+      ...payload.state,
+    }),
     [ACTION_TYPES.ADD_AUTHENTICATION]: (): TwitchState => ({
       ...state,
       tokens: [...state.tokens, payload.token],

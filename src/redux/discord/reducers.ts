@@ -8,6 +8,9 @@ export default (state: DiscordState = initialState, action: ReduxActionUpdate) =
   const { type, payload } = action;
 
   const types = {
+    [ACTION_TYPES.INITIAL]: (): DiscordState => ({
+      ...payload.state,
+    }),
     [ACTION_TYPES.ADD_AUTHENTICATION]: (): DiscordState => ({
       ...state,
       tokens: [...state.tokens, payload.token],

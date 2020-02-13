@@ -4,10 +4,11 @@ import React from 'react';
 import { Progress } from 'antd';
 import { connect, ConnectedComponent } from 'react-redux';
 
-import store from '../../../redux/storeRenderer';
-import { updateInterval } from '../../../redux/spotify/actions';
-import { SpotifyState, NowPlayingState } from '../../../redux/spotify';
-import { lengthFormat } from '../../lib/utils';
+import { Wrapper } from './Styled';
+import store from '../../../../redux/storeOverlay';
+import { updateInterval } from '../../../../redux/spotify/actions';
+import { SpotifyState, NowPlayingState } from '../../../../redux/spotify';
+import { lengthFormat } from '../../../lib/utils';
 
 interface IProps {
   router: any;
@@ -26,7 +27,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ router, spotify })
       ? (
         <Progress
           percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
-          status={nowPlaying.isPlaying ? 'active' : 'normal'}
+          status={nowPlaying.isPlaying ? 'active' : 'exception'}
           showInfo={false}
         />
       )
@@ -40,10 +41,10 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ router, spotify })
     display = params.tracking && JSON.parse(params.tracking) ? `${display} ${tracking}` : display;
 
     return (
-      <div className='now-playing'>
+      <Wrapper className='now-playing' isPlaying={nowPlaying.isPlaying}>
         {display}
         {progress}
-      </div>
+      </Wrapper>
     )
   }
 

@@ -1,6 +1,9 @@
 import moment from 'moment';
 
-const { shell } = window.require('electron');
+let shell: any;
+if (window.require) {
+  shell = window.require('electron').shell;
+}
 
 export const openExternal = (url: string) => {
   if (shell) {

@@ -9,6 +9,7 @@ import scenes from './scenes';
 export const SCOPE = 'obs';
 
 const ACTIONS = {
+  INITIAL: 'INITIAL',
   ...connection,
   ...status,
   ...scenes,

@@ -8,6 +8,9 @@ export default (state: SettingsState = initialState, action: ReduxActionUpdate) 
   const { type, payload } = action;
 
   const types = {
+    [ACTION_TYPES.INITIAL]: (): SettingsState => ({
+      ...payload.state,
+    }),
     [ACTION_TYPES.SAVE_SERVER]: (): SettingsState => ({
       ...state,
       server: payload.server,

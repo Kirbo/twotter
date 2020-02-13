@@ -3,6 +3,11 @@ import { ReduxActionUpdate } from 'twotter';
 import ACTION_TYPES from './actionTypes';
 import { TwitchSetting, TwitchRefreshToken } from '.';
 
+export const initial = (state: TwitchSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.INITIAL,
+  payload: { state },
+});
+
 export const addAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
   type: ACTION_TYPES.ADD_AUTHENTICATION,
   payload: { token },

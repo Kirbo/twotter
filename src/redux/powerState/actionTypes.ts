@@ -5,6 +5,7 @@ import { scopeActions } from '../helper';
 export const SCOPE = 'powerState';
 
 const ACTIONS = {
+  INITIAL: 'INITIAL',
   POWER_STATE: 'POWER-STATE',
 };
 

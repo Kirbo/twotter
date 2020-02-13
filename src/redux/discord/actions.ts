@@ -3,6 +3,11 @@ import { ReduxActionUpdate } from 'twotter';
 import ACTION_TYPES from './actionTypes';
 import { DiscordSetting, DiscordRefreshToken } from '.';
 
+export const initial = (state: DiscordSetting): ReduxActionUpdate => ({
+  type: ACTION_TYPES.INITIAL,
+  payload: { state },
+});
+
 export const addAuthentication = (token: DiscordSetting): ReduxActionUpdate => ({
   type: ACTION_TYPES.ADD_AUTHENTICATION,
   payload: { token },

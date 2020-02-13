@@ -1,13 +1,13 @@
 import { DiscordState } from '.';
 
-import storage from '../../main/src/Storage';
+// import storage from '../../main/src/Storage';
 
 const initial = {
   tokens: [],
 };
-const initialState = {
-  ...initial,
-  ...storage.get('discord', initial),
-}
+// const initialState = {
+//   ...initial,
+//   ...storage.get('discord', initial),
+// }
 
-export default initialState as DiscordState;
+export default initial as DiscordState;

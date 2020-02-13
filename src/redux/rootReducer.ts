@@ -25,3 +25,8 @@ export const rootReducerRenderer = (history: any) => combineReducers({
 export const rootReducerMain = combineReducers({
   ...rootReducer,
 });
+
+export const rootReducerOverlay = (history: any) => combineReducers({
+  router: connectRouter(history),
+  ...rootReducer,
+});

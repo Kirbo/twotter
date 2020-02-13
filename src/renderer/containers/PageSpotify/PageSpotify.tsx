@@ -107,8 +107,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
                   status={nowPlaying.isPlaying ? 'active' : 'normal'}
                   showInfo={false}
                 />
-                url: {window.location.origin}{window.location.pathname}
-                #/overlay/now-playing?tokenId={nowPlaying.tokenId}&name=true&tracking=true&progress=true&interval=1
+                url: http://localhost/overlay#/now-playing?tokenId={nowPlaying.tokenId}&name=true&tracking=true&progress=true&interval=1
               </div>
             )
           })}

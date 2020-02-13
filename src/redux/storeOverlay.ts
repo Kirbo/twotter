@@ -1,0 +1,65 @@
+import { createHashHistory } from 'history';
+import { applyMiddleware, compose, createStore } from 'redux';
+import { routerMiddleware } from 'connected-react-router';
+import thunk from 'redux-thunk';
+import io from 'socket.io-client';
+
+import { rootReducerOverlay } from './rootReducer';
+
+import { initial as initialDiscord } from './discord/actions';
+// import { initial as initialObs } from './obs/actions';
+import { initial as initialPowerState } from './powerState/actions';
+import { initial as initialSettings } from './settings/actions';
+import { initial as initialSpotify } from './spotify/actions';
+import { initial as initialTwitch } from './twitch/actions';
+
+export const history: any = createHashHistory({ hashType: 'slash' });
+
+declare global {
+  // tslint:disable-next-line:interface-name
+  interface Window {
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+  }
+}
+
+const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+// const composeEnhancer = compose;
+
+const configureStore = (initialState: object = {}) => {
+  const enhancer: any = composeEnhancer(
+    applyMiddleware(
+      routerMiddleware(history),
+      thunk,
+    ),
+  );
+
+  const store = createStore(
+    rootReducerOverlay(history),
+    initialState,
+    enhancer,
+  );
+
+  const socket = io.connect('http://localhost');
+  socket
+    .on('connected', (state: any) => {
+      store.dispatch(initialDiscord(state.discord));
+      // store.dispatch(initialObs(state.obs));
+      store.dispatch(initialPowerState(state.powerState));
+      store.dispatch(initialSettings(state.settings));
+      store.dispatch(initialSpotify(state.spotify));
+      store.dispatch(initialTwitch(state.twitch));
+    })
+    .on('action', (data: any) => {
+      store.dispatch(data);
+    })
+
+  if (module.hot) {
+    module.hot.accept('./rootReducer.ts', () => {
+      store.replaceReducer(rootReducerOverlay(history));
+    });
+  }
+
+  return store;
+};
+
+export default configureStore();

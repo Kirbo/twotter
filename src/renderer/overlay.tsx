@@ -1,14 +1,15 @@
 import React from 'react';
 import { render as ReactDOMRender } from 'react-dom';
 
+import store, { history } from '../redux/storeOverlay';
 import Overlay from './containers/Overlay';
 
 // The mountpoint for this React application.
 const mount = document.getElementById('app');
 
 // Renders the entry component into the mountpoint.
-const render = (Component: React.StatelessComponent<{}>) => {
-  ReactDOMRender(<Component />, mount);
+const render = (Component: React.StatelessComponent<{ store: {}, history: {} }>) => {
+  ReactDOMRender(<Component store={store} history={history} />, mount);
 };
 
 // Enable Hot Module Reload.

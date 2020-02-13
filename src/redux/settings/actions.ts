@@ -3,6 +3,11 @@ import { ReduxActionUpdate } from 'twotter';
 import ACTION_TYPES from './actionTypes';
 import { ServerState } from '.';
 
+export const initial = (state: ServerState): ReduxActionUpdate => ({
+  type: ACTION_TYPES.INITIAL,
+  payload: { state },
+});
+
 export const saveServer = (server: ServerState): ReduxActionUpdate => ({
   type: ACTION_TYPES.SAVE_SERVER,
   payload: { server },

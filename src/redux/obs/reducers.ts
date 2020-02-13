@@ -8,6 +8,10 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;
 
   const types = {
+    // Initial
+    [ACTION_TYPES.INITIAL]: (): OBSState => ({
+      ...payload.state,
+    }),
     // Connection reducers
     [ACTION_TYPES.REQUEST_CONNECT]: (): OBSState => ({
       ...state,

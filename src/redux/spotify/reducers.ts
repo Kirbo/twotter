@@ -8,6 +8,9 @@ export default (state: SpotifyState = initialState, action: ReduxActionUpdate) =
   const { type, payload } = action;
 
   const types = {
+    [ACTION_TYPES.INITIAL]: (): SpotifyState => ({
+      ...payload.state,
+    }),
     [ACTION_TYPES.ADD_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
       tokens: [...state.tokens, payload.token],

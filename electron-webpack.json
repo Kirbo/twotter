@@ -1,6 +1,7 @@
 {
   "title": true,
   "commonSourceDirectory": "src/common",
+  "commonDistDirectory": "dist",
   "main": {
     "sourceDirectory": "src/main",
     "webpackConfig": "config/webpack/main.additions.js"
