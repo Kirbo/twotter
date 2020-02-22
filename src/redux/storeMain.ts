@@ -25,7 +25,6 @@ import { initial as initialSettings } from './settings/actions';
 import { initial as initialSpotify } from './spotify/actions';
 import { initial as initialTwitch } from './twitch/actions';
 
-
 const expressApp = express();
 const server = new Server(expressApp);
 
@@ -72,9 +71,7 @@ const configureStore = (initialState: any = {}) => {
     electronEnhancer({
       dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
       postDispatchCallback: (action: ReduxActionUpdate) => {
-        if (io) {
-          io.emit('action', action);
-        }
+        io.emit('action', action);
       }
     }),
   );

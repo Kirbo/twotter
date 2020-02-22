@@ -16,7 +16,7 @@ export const Wrapper = styled.div`
   }
 
   ${({ isPlaying }: { isPlaying: boolean }) => !isPlaying && css`
-    transition-delay: 10s;
+    transition-delay: 5s;
     top: 50px;
   `}
 
@@ -24,3 +24,24 @@ export const Wrapper = styled.div`
     line-height: 1;
   }
 `;
+
+export const Text = styled.div`
+  height: 14px;
+  overflow: hidden;
+  position: relative;
+
+  & span {
+    position: absolute;
+    white-space: nowrap;
+    transition: transform 4s ease;
+    transform: translateX(0);
+  }
+
+  &.scrolling span {
+    transform: translateX(calc(100vw - 100% - 20px));
+  }
+  &.newTrack span {
+    transition: transform 0s !important;
+    transform: translateX(0);
+  }
+`
