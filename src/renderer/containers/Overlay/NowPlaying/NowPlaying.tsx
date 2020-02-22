@@ -40,7 +40,7 @@ interface NowPlayingWrapperState {
     album: string,
     song: string,
   },
-  className: string,
+  classname: string,
   [key: string]: any,
 }
 
@@ -71,7 +71,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params,
 
     return (
       <Wrapper className='now-playing' isPlaying={nowPlaying.isPlaying} ref={refWrapper}>
-        {display && (<Text className={classname}><span ref={refText}>{display}</span></Text>)}
+        {display && (<Text className={`info ${classname}`}><span ref={refText}>{display}</span></Text>)}
         {progress}
       </Wrapper>
     )
@@ -84,7 +84,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params,
 class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayingWrapperState> {
   longerInterval: number;
   scrollingInterval: number;
-  readonly state: Readonly<NowPlayingWrapperState>;
+  state: Readonly<NowPlayingWrapperState>;
 
   constructor(props: NowPlayingWrapperProps) {
     super(props);
@@ -93,7 +93,7 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
       scrolling: false,
       params: props.router.location.query,
       nowPlaying: props.spotify.nowPlaying.find((t: NowPlayingState) => t.tokenId === props.router.location.query.tokenId),
-      className: '',
+      classname: '',
     };
 
     this.longerInterval = 0;
@@ -142,7 +142,7 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
   }
 
   render() {
-    return <NowPlaying classname={this.state.className} nowPlaying={this.state.nowPlaying} params={this.state.params} spotify={this.props.spotify} />;
+    return <NowPlaying classname={this.state.classname} nowPlaying={this.state.nowPlaying} params={this.state.params} spotify={this.props.spotify} />;
   }
 }
 
