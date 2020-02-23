@@ -1,7 +1,7 @@
 import { uuid } from 'twotter';
 
 export interface ITwitchState {
-  tokens: object[];
+  tokens: TwitchSetting[];
 }
 
 export type TwitchState = ITwitchState;

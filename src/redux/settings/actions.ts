@@ -22,3 +22,8 @@ export const removeSetting = (setting: object = {}): ReduxActionUpdate => ({
   type: ACTION_TYPES.REMOVE_SETTING,
   payload: { setting },
 });
+
+export const saveSetting = (setting: object = {}): ReduxActionUpdate => ({
+  type: ACTION_TYPES.SAVE_SETTING,
+  payload: { setting },
+});

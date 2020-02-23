@@ -1,5 +1,10 @@
 import styled, { css } from 'styled-components';
 
+interface WrapperProps {
+  isPlaying: boolean
+  hideEffect: string
+}
+
 export const Wrapper = styled.div`
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
@@ -8,16 +13,28 @@ export const Wrapper = styled.div`
   width: 100vw !important;
   line-height: 1;
   position: absolute;
-  top: 0;
-  transition: top 0.5s ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.5s ease;
+  height: 60px;
 
-  & .ant-progress-status-exception .ant-progress-bg {
+  & .ant-progress-bg {
     transition: background-color: 0.5s ease;
   }
 
-  ${({ isPlaying }: { isPlaying: boolean }) => !isPlaying && css`
+  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'slideDown' && css`
     transition-delay: 5s;
-    top: 50px;
+    transform: translateY(60px);
+  `}
+
+  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'slideUp' && css`
+    transition-delay: 5s;
+    transform: translateY(-60px);
+  `}
+
+  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'fadeOut' && css`
+    transition-delay: 5s;
+    opacity: 0;
   `}
 
   & * {
@@ -30,10 +47,14 @@ export const Text = styled.div`
   overflow: hidden;
   position: relative;
 
+  &.info {
+    height: 20px;
+  }
+
   & span {
     position: absolute;
     white-space: nowrap;
-    transition: transform 4s ease;
+    transition: all 4s ease;
     transform: translateX(0);
   }
 

@@ -11,22 +11,22 @@ import { NowPlayingState } from '../../../../redux/spotify';
 import { lengthFormat } from '../../../lib/utils';
 
 interface IProps {
-  classname: string;
-  params: any;
-  nowPlaying: any;
-  spotify: any;
+  classname: string
+  params: any
+  nowPlaying: any
+  spotify: any
 }
 
 interface NowPlayingWrapperProps {
-  classname: string;
-  nowPlaying: any;
-  spotify: any;
-  router: any;
+  classname: string
+  nowPlaying: any
+  spotify: any
+  router: any
 }
 
 interface NowPlayingWrapperState {
-  isLonger: boolean,
-  scrolling: boolean,
+  isLonger: boolean
+  scrolling: boolean
   params: {
     router: {
       location: {
@@ -36,12 +36,12 @@ interface NowPlayingWrapperState {
     tokenId: string
   },
   nowPlaying: {
-    artist: string,
-    album: string,
-    song: string,
+    artist: string
+    album: string
+    song: string
   },
   classname: string,
-  [key: string]: any,
+  [key: string]: any
 }
 
 const refWrapper: any = React.createRef();
@@ -51,6 +51,12 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params,
   if (nowPlaying) {
     let display = '';
     const tracking = `(${lengthFormat(nowPlaying.progressMs)} / ${lengthFormat(nowPlaying.durationMs)})`;
+
+    let hideEffect = 'slideDown';
+
+    if (params.hideEffect) {
+      hideEffect = params.hideEffect;
+    }
 
     const progress = params.progress && JSON.parse(params.progress)
       ? (
@@ -70,7 +76,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params,
     display = params.tracking && JSON.parse(params.tracking) ? `${display} ${tracking}` : display;
 
     return (
-      <Wrapper className='now-playing' isPlaying={nowPlaying.isPlaying} ref={refWrapper}>
+      <Wrapper className='now-playing' isPlaying={nowPlaying.isPlaying} ref={refWrapper} hideEffect={hideEffect}>
         {display && (<Text className={`info ${classname}`}><span ref={refText}>{display}</span></Text>)}
         {progress}
       </Wrapper>
@@ -142,7 +148,14 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
   }
 
   render() {
-    return <NowPlaying classname={this.state.classname} nowPlaying={this.state.nowPlaying} params={this.state.params} spotify={this.props.spotify} />;
+    return (
+      <NowPlaying
+        classname={this.state.classname}
+        nowPlaying={this.state.nowPlaying}
+        params={this.state.params}
+        spotify={this.props.spotify}
+      />
+    );
   }
 }
 

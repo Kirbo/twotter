@@ -1,7 +1,5 @@
 import { SettingsState, ServerState } from '.';
 
-// import storage from '../../main/src/Storage';
-
 const initial = {
   server: {
     host: 'localhost',
@@ -11,9 +9,5 @@ const initial = {
   } as ServerState,
   scenes: [] as any,
 };
-// const initialState = {
-//   ...initial,
-//   ...storage.get('settings', initial),
-// };
 
 export default initial as SettingsState;

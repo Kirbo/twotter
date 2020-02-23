@@ -24,6 +24,7 @@ import {
 import {
   watchSettings as watchTwitchSettings,
   refreshTokenInterval as refreshTokenIntervalTwitch,
+  watchSceneChanges,
 } from './twitch/sagaWatchers';
 
 import { watchSettings } from './settings/sagaWatchers';
@@ -46,6 +47,8 @@ export default function* root() {
     // refreshTokenIntervalDiscord(),
     refreshTokenIntervalSpotify(),
     refreshTokenIntervalTwitch(),
+
+    watchSceneChanges(),
 
     watchNowPlaying(),
   ]);

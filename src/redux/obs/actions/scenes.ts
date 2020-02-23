@@ -16,7 +16,7 @@ export const updateCurrentScene = (currentScene: string = ''): ReduxActionUpdate
 });
 
 
-export const switchScene = (sceneName: string = ''): ReduxActionUpdate => ({
+export const switchScene = (currentScene: string = ''): ReduxActionUpdate => ({
   type: ACTION_TYPES.SWITCH_SCENE,
-  payload: { sceneName },
+  payload: { currentScene },
 });

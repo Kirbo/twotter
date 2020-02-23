@@ -71,7 +71,7 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
     }),
     [ACTION_TYPES.SWITCH_SCENE]: (): OBSState => ({
       ...state,
-      currentScene: payload.sceneName,
+      currentScene: payload.currentScene,
     }),
   };
 

@@ -1,8 +1,9 @@
-import { call, delay, select } from 'redux-saga/effects';
+import { call, delay, select, take } from 'redux-saga/effects';
 
 import { SCOPE_DELIMITER, takex } from '../helper';
+import ACTION_TYPES from '../obs/actionTypes/index';
 import { SCOPE } from './actionTypes';
-import { storageSave } from './sagas';
+import { storageSave, requestUpdateCategory } from './sagas';
 import { requestTwitchRefreshToken } from '../../main/src/Auth/Twitch';
 
 export function* watchSettings() {
@@ -18,5 +19,13 @@ export function* refreshTokenInterval() {
     const { twitch } = yield select();
     twitch.tokens.forEach(requestTwitchRefreshToken);
     yield delay(10 * 60 * 1000);
+  }
+}
+
+export function* watchSceneChanges() {
+  while (true) {
+    const { payload } = yield take([ACTION_TYPES.CURRENT_SCENE]);
+    yield delay(100);
+    yield call(requestUpdateCategory, payload.currentScene);
   }
 }
