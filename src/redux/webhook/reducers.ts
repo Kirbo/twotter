@@ -21,11 +21,11 @@ export default (
       ...state,
       webhooks: state.webhooks.filter((s: any) => s.id !== payload.id),
     }),
-    [ACTION_TYPES.RENAME_WEBHOOK]: (): WebhookState => ({
+    [ACTION_TYPES.UPDATE_WEBHOOK]: (): WebhookState => ({
       ...state,
       webhooks: state.webhooks.map(
         (s: any): WebhookSetting =>
-          s.id === payload.id ? { ...s, name: payload.name } : s
+          s.id === payload.id ? { ...s, ...payload } : s
       ),
     }),
   };

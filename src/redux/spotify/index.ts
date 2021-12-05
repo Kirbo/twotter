@@ -8,7 +8,8 @@ export type NowPlayingState = {
   progressMs: number;
   durationMs: number;
   isPlaying: boolean;
-}
+  spotifyUrl: string;
+};
 
 export interface ISpotifyState {
   tokens: SpotifySetting[];
@@ -19,21 +20,26 @@ export interface ISpotifyState {
 export type SpotifyState = ISpotifyState;
 
 export interface SpotifySetting {
-  id: uuid,
-  accessToken: string,
-  refreshToken: string,
-  expiresIn: number,
-  expires: string,
-  name: string,
-  userId: string,
-  images: any,
+  id: uuid;
+  accessToken: string;
+  refreshToken: string;
+  expiresIn: number;
+  expires: string;
+  name: string;
+  userId: string;
+  images: any;
+  webhook?: uuid;
 }
 
 export interface SpotifyRefreshToken {
-  id: uuid,
-  accessToken: string,
-  expiresIn: number,
-  expires: string,
+  id: uuid;
+  accessToken: string;
+  expiresIn: number;
+  expires: string;
+}
+
+export interface SpotifyArtist {
+  name: string;
 }
 
 export * from './actions';

@@ -1,35 +1,58 @@
 import { ReduxActionUpdate } from 'twotter';
-
+import { NowPlayingState, SpotifyRefreshToken, SpotifySetting } from '.';
 import ACTION_TYPES from './actionTypes';
-import { SpotifySetting, SpotifyRefreshToken, NowPlayingState } from '.';
 
 export const initial = (state: SpotifySetting): ReduxActionUpdate => ({
   type: ACTION_TYPES.INITIAL,
   payload: { state },
 });
 
-export const addAuthentication = (token: SpotifySetting): ReduxActionUpdate => ({
+export const addAuthentication = (
+  token: SpotifySetting
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.ADD_AUTHENTICATION,
   payload: { token },
 });
 
-export const removeAuthentication = (token: SpotifySetting): ReduxActionUpdate => ({
+export const removeAuthentication = (
+  token: SpotifySetting
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.REMOVE_AUTHENTICATION,
   payload: { token },
 });
 
-export const renameAuthentication = (token: SpotifySetting): ReduxActionUpdate => ({
+export const updateAuthentication = (
+  token: SpotifySetting
+): ReduxActionUpdate => ({
+  type: ACTION_TYPES.UPDATE_AUTHENTICATION,
+  payload: { token },
+});
+
+export const renameAuthentication = (
+  token: SpotifySetting
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.RENAME_AUTHENTICATION,
   payload: { token },
 });
 
-export const refreshAuthentication = (token: SpotifyRefreshToken): ReduxActionUpdate => ({
+export const refreshAuthentication = (
+  token: SpotifyRefreshToken
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.REFRESH_AUTHENTICATION,
   payload: { token },
 });
 
-export const nowPlaying = (updateNowPlaying: NowPlayingState): ReduxActionUpdate => ({
+export const nowPlaying = (
+  updateNowPlaying: NowPlayingState
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.NOW_PLAYING,
+  payload: { updateNowPlaying },
+});
+
+export const songChanged = (
+  updateNowPlaying: NowPlayingState
+): ReduxActionUpdate => ({
+  type: ACTION_TYPES.SONG_CHANGED,
   payload: { updateNowPlaying },
 });
 

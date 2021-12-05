@@ -13,6 +13,7 @@ import {
   refreshTokenInterval as refreshTokenIntervalSpotify,
   watchNowPlaying,
   watchSettings as watchSpotifySettings,
+  watchSongChanged,
 } from './spotify/sagaWatchers';
 import {
   refreshTokenInterval as refreshTokenIntervalTwitch,
@@ -44,5 +45,6 @@ export default function* root() {
     watchSceneChanges(),
 
     watchNowPlaying(),
+    watchSongChanged(),
   ]);
 }

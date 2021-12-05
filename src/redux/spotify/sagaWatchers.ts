@@ -1,17 +1,24 @@
 import { call, delay, select } from 'redux-saga/effects';
-
-import { SCOPE_DELIMITER, takex } from '../helper';
-import { SCOPE } from './actionTypes';
-import { storageSave, updateNowPlaying } from './sagas';
 import { requestSpotifyRefreshToken } from '../../main/src/Auth/Spotify';
+import { SCOPE_DELIMITER, takex } from '../helper';
+import { connectionStatus } from '../obs';
 import { updatePowerStates } from '../powerState';
-// import { connectionStatus } from '../obs';
+import { SCOPE } from './actionTypes';
+import { songChangedWebhook, storageSave, updateNowPlaying } from './sagas';
 
 export function* watchSettings() {
   while (true) {
-    const scope = `${SCOPE}${SCOPE_DELIMITER}`
+    const scope = `${SCOPE}${SCOPE_DELIMITER}`;
     yield takex(`^${scope}.*-AUTHENTICATION`);
     yield call(storageSave);
+  }
+}
+
+export function* watchSongChanged() {
+  while (true) {
+    const scope = `${SCOPE}${SCOPE_DELIMITER}`;
+    yield takex(`^${scope}SONG-CHANGED`);
+    yield call(songChangedWebhook);
   }
 }
 
@@ -25,11 +32,11 @@ export function* refreshTokenInterval() {
 
 export function* watchNowPlaying() {
   while (true) {
-    const { powerState, spotify /*, obs*/ } = yield select();
+    const { powerState, spotify, obs } = yield select();
     if (updatePowerStates(powerState)) {
-      // if (obs.connection.status === connectionStatus.CONNECTED) {
       spotify.tokens.forEach(updateNowPlaying);
-      // }
+      if (obs.connection.status === connectionStatus.CONNECTED) {
+      }
     }
     yield delay(spotify.interval * 1000);
   }

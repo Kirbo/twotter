@@ -1,13 +1,15 @@
 import axios from 'axios';
-import { v4 as uuid } from 'uuid';
 import moment from 'moment';
-
-import { getParameterByName } from '../Utils';
-import log from '../Logger';
-import store from '../../../redux/storeMain';
+import { v4 as uuid } from 'uuid';
 import packageJson from '../../../../package.json';
-import { addAuthentication, refreshAuthentication } from '../../../redux/spotify/actions';
 import { SpotifySetting } from '../../../redux/spotify';
+import {
+  addAuthentication,
+  refreshAuthentication,
+} from '../../../redux/spotify/actions';
+import store from '../../../redux/storeMain';
+import log from '../Logger';
+import { getParameterByName } from '../Utils';
 
 const protocol = packageJson.product.Protocol;
 
@@ -19,9 +21,9 @@ export const generateConfig = (accessToken: string) => ({
     'Content-Type': 'application/x-www-form-urlencoded',
     Authorization: `Bearer ${accessToken}`,
   },
-})
+});
 
-export const handleSpotifyAuth = (uri: string) => (
+export const handleSpotifyAuth = (uri: string) =>
   new Promise((resolve, reject) => {
     try {
       const code = getParameterByName(uri, 'code');
@@ -29,11 +31,14 @@ export const handleSpotifyAuth = (uri: string) => (
         const url = `${tokenApi}?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&client_secret=${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}`;
         axios
           .post(url)
-          .then(async response => {
+          .then(async (response) => {
             const { data } = response;
             const { access_token, refresh_token, expires_in } = data;
 
-            const me = await axios.get(`${api}/me`, generateConfig(access_token));
+            const me = await axios.get(
+              `${api}/me`,
+              generateConfig(access_token)
+            );
             const { display_name, id, images } = me.data;
 
             const token = {
@@ -49,7 +54,7 @@ export const handleSpotifyAuth = (uri: string) => (
             store.dispatch(addAuthentication(token));
             resolve(response);
           })
-          .catch(error => {
+          .catch((error) => {
             log.error(error);
             reject(error);
           });
@@ -60,10 +65,9 @@ export const handleSpotifyAuth = (uri: string) => (
       log.error('handleSpotifyAuth', error);
       reject(error);
     }
-  })
-)
+  });
 
-export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
+export const requestSpotifyRefreshToken = (instance: SpotifySetting) =>
   new Promise((resolve, reject) => {
     try {
       const url = tokenApi;
@@ -71,12 +75,14 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
       const config = {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
-          Authorization: `Basic ${Buffer.from(`${process.env.SPOTIFY_OAUTH_CLIENT_ID}:${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}`).toString('base64')}`
-        }
-      }
+          Authorization: `Basic ${Buffer.from(
+            `${process.env.SPOTIFY_OAUTH_CLIENT_ID}:${process.env.SPOTIFY_OAUTH_CLIENT_SECRET}`
+          ).toString('base64')}`,
+        },
+      };
       axios
         .post(url, requestData, config)
-        .then(response => {
+        .then((response) => {
           const { data } = response;
           const { access_token, expires_in } = data;
           const token = {
@@ -88,7 +94,7 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
           store.dispatch(refreshAuthentication(token));
           resolve(response);
         })
-        .catch(error => {
+        .catch((error) => {
           log.error(error);
           reject(error);
         });
@@ -96,5 +102,4 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) => (
       log.error('handleSpotifyAuth', error);
       reject(error);
     }
-  })
-)
+  });
