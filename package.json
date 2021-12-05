@@ -45,6 +45,7 @@
       }
     ],
     "nsis": {
+      "guid": "TWOTTER",
       "oneClick": false,
       "allowElevation": true,
       "include": "build/script.nsh",

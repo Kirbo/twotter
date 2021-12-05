@@ -1,6 +1,7 @@
 !macro customInstall
   DetailPrint "Register twotter URI Handler"
   DeleteRegKey HKCR "twotter"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\TWOTTER"
   WriteRegStr HKCR "twotter" "" "URL: Twotter Handler"
   WriteRegStr HKCR "twotter" "URL Protocol" ""
   WriteRegStr HKCR "twotter\DefaultIcon" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}"'
