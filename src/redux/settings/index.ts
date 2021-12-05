@@ -10,11 +10,10 @@ export type ServerState = IServerState;
 
 export interface ISettingsState {
   server: ServerState;
-  scenes: object[];
+  scenes: SceneSetting[];
 }
 
 export type SettingsState = ISettingsState;
-
 
 export interface ISceneSetting {
   twitchId: uuid;
@@ -23,6 +22,5 @@ export interface ISceneSetting {
 }
 
 export type SceneSetting = ISceneSetting;
-
 
 export * from './actions';

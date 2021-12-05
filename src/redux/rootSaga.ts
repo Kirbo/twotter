@@ -1,10 +1,12 @@
 import { all } from 'redux-saga/effects';
 import { watchSettings as watchDiscordSettings } from './discord/sagaWatchers';
+import { requestConnect } from './obs/sagas';
 import {
   watchConnect,
   watchDisconnect,
   watchRequestScenes,
   watchRequestStreamingStatus,
+  watchStreaming,
   watchSwitchScene,
 } from './obs/sagaWatchers';
 import { watchPowerState } from './powerState/sagaWatchers';
@@ -46,5 +48,9 @@ export default function* root() {
 
     watchNowPlaying(),
     watchSongChanged(),
+
+    watchStreaming(),
+
+    requestConnect(),
   ]);
 }

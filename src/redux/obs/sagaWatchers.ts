@@ -1,16 +1,15 @@
-import { take, call, delay, select } from 'redux-saga/effects';
-
-import ACTION_TYPES from './actionTypes/index';
+import { call, delay, select, take } from 'redux-saga/effects';
 import { connectionStatus } from '.';
-
+import ACTION_TYPES from './actionTypes/index';
 import {
   requestConnect,
   requestDisconnect,
   requestScenes,
-  requestSwitchScene,
   requestStreamingStatus,
+  requestSwitchScene,
+  streamingStatusWebhook,
+  switchingSceneWebhook,
 } from './sagas';
-
 
 export function* watchConnect() {
   while (true) {
@@ -25,6 +24,13 @@ export function* watchDisconnect() {
     yield take(ACTION_TYPES.REQUEST_DISCONNECT);
     yield delay(100);
     yield call(requestDisconnect);
+  }
+}
+
+export function* watchStreaming() {
+  while (true) {
+    yield take(ACTION_TYPES.STREAMING);
+    yield call(streamingStatusWebhook);
   }
 }
 
@@ -52,5 +58,6 @@ export function* watchSwitchScene() {
     const sceneName = payload.updated.obs.currentScene;
     yield delay(100);
     yield call(requestSwitchScene, sceneName);
+    yield call(switchingSceneWebhook);
   }
 }
