@@ -1,7 +1,8 @@
-import PageOBS from './containers/PageOBS/PageOBS';
 import PageDiscord from './containers/PageDiscord/PageDiscord';
-import PageTwitch from './containers/PageTwitch/PageTwitch';
+import PageOBS from './containers/PageOBS/PageOBS';
 import PageSpotify from './containers/PageSpotify/PageSpotify';
+import PageTwitch from './containers/PageTwitch/PageTwitch';
+import PageWebhooks from './containers/PageWebhooks/PageWebhooks';
 
 export const rootMenu = [
   {
@@ -24,6 +25,11 @@ export const rootMenu = [
     key: 'spotify',
     name: 'Spotify',
     component: PageSpotify,
+  },
+  {
+    key: 'webhooks',
+    name: 'Webhooks',
+    component: PageWebhooks,
   },
 ];
 

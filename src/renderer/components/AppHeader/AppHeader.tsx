@@ -1,15 +1,17 @@
-import React from 'react';
 import { Layout } from 'antd';
+import React from 'react';
+import AppMenu from '../AppMenu';
 
 const { Header } = Layout;
 
-import AppMenu from '../AppMenu';
-
 export const AppHeader = () => (
-  <Header className='header'>
-    <div className='logo' />
+  <Header
+    className="header"
+    style={{ position: 'fixed', zIndex: 1, width: '100%' }}
+  >
+    <div className="logo" />
     <AppMenu />
   </Header>
-)
+);
 
 export default AppHeader;

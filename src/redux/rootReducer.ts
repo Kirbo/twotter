@@ -1,12 +1,12 @@
-import { combineReducers } from 'redux';
 import { connectRouter } from 'connected-react-router';
-
-import powerState from './powerState/reducers';
-import obs from './obs/reducers';
-import settings from './settings/reducers';
-import twitch from './twitch/reducers';
+import { combineReducers } from 'redux';
 import discord from './discord/reducers';
+import obs from './obs/reducers';
+import powerState from './powerState/reducers';
+import settings from './settings/reducers';
 import spotify from './spotify/reducers';
+import twitch from './twitch/reducers';
+import webhook from './webhook/reducers';
 
 const rootReducer = {
   powerState,
@@ -15,18 +15,21 @@ const rootReducer = {
   twitch,
   discord,
   spotify,
+  webhook,
 };
 
-export const rootReducerRenderer = (history: any) => combineReducers({
-  router: connectRouter(history),
-  ...rootReducer,
-});
+export const rootReducerRenderer = (history: any) =>
+  combineReducers({
+    router: connectRouter(history),
+    ...rootReducer,
+  });
 
 export const rootReducerMain = combineReducers({
   ...rootReducer,
 });
 
-export const rootReducerOverlay = (history: any) => combineReducers({
-  router: connectRouter(history),
-  ...rootReducer,
-});
+export const rootReducerOverlay = (history: any) =>
+  combineReducers({
+    router: connectRouter(history),
+    ...rootReducer,
+  });

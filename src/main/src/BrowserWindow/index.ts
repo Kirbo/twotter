@@ -12,12 +12,16 @@ let saveWindowSettingsTimeout: any = null;
 let window: any = null;
 let quit: boolean = false;
 
-const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
+const isDevelopment =
+  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
 
-const saveWindowSettings = (key: string = 'windowSettings', win: BrowserWindow) => () => {
+const saveWindowSettings = (
+  key: string = 'windowSettings',
+  win: BrowserWindow
+) => () => {
   clearTimeout(saveWindowSettingsTimeout);
   saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = storage.get(key) || {} as any;
+    const windowSettings = storage.get(key) || ({} as any);
     const position = win.getPosition();
     const size = win.getSize();
 
@@ -34,7 +38,10 @@ export const createMainWindow = () => {
     position: [constants.position.default.x, constants.position.default.y],
     size: [constants.sizes.default.width, constants.sizes.default.height],
   };
-  const windowSettings = storage.get('windowSettings', defaultWindowSettings) as any;
+  const windowSettings = storage.get(
+    'windowSettings',
+    defaultWindowSettings
+  ) as any;
 
   const [x, y] = windowSettings.position;
   const [width, height] = windowSettings.size;
@@ -50,18 +57,20 @@ export const createMainWindow = () => {
     x,
     y,
     webPreferences: {
-      nodeIntegration: true
+      nodeIntegration: true,
     },
   });
 
   if (isDevelopment) {
     window.loadURL(`http://localhost:${process.env.ELECTRON_WEBPACK_WDS_PORT}`);
   } else {
-    window.loadURL(formatUrl({
-      pathname: path.join(__dirname, 'index.html'),
-      protocol: 'file',
-      slashes: true,
-    }));
+    window.loadURL(
+      formatUrl({
+        pathname: path.join(__dirname, 'index.html'),
+        protocol: 'file',
+        slashes: true,
+      })
+    );
   }
 
   window
@@ -107,15 +116,15 @@ export const createMainWindow = () => {
         REACT_PERF,
         APOLLO_DEVELOPER_TOOLS,
       ].forEach((extension) => {
-        installExtension(extension)
-          .catch((err: Error) => log.error('An error occurred: ', err));
+        installExtension(extension).catch((err: Error) =>
+          log.error('An error occurred: ', err)
+        );
       });
     });
   }
 
   return window;
 };
-
 
 export const allowQuit = (allowed: boolean = false) => {
   quit = allowed;

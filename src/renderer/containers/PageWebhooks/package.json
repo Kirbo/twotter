@@ -1,0 +1,6 @@
+{
+  "name": "PageWebhooks",
+  "version": "1.0.0",
+  "main": "PageWebhooks.tsx",
+  "license": "MIT"
+}

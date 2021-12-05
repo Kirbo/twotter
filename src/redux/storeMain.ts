@@ -1,29 +1,26 @@
-import { ReduxActionUpdate, TwotterStore } from 'twotter';
-
-import { applyMiddleware, compose, createStore } from 'redux';
-import createSagaMiddleware, { END } from 'redux-saga';
 import sagaMonitor from '@redux-saga/simple-saga-monitor';
-import thunk from 'redux-thunk';
-import { electronEnhancer } from 'redux-electron-store';
-import * as ioSetup from 'socket.io';
+import axios from 'axios';
 import express from 'express';
 import { Server } from 'http';
 import path from 'path';
-import axios from 'axios';
-
-import { rootReducerMain } from './rootReducer';
-
+import { applyMiddleware, compose, createStore } from 'redux';
+import { electronEnhancer } from 'redux-electron-store';
+import createSagaMiddleware, { END } from 'redux-saga';
+import thunk from 'redux-thunk';
+import * as ioSetup from 'socket.io';
+import { ReduxActionUpdate, TwotterStore } from 'twotter';
 import storage from '../main/src/Storage';
-
-import discord from './discord/initialState';
-import settings from './settings/initialState';
-import spotify from './spotify/initialState';
-import twitch from './twitch/initialState';
-
 import { initial as initialDiscord } from './discord/actions';
+import discord from './discord/initialState';
+import { rootReducerMain } from './rootReducer';
 import { initial as initialSettings } from './settings/actions';
+import settings from './settings/initialState';
 import { initial as initialSpotify } from './spotify/actions';
+import spotify from './spotify/initialState';
 import { initial as initialTwitch } from './twitch/actions';
+import twitch from './twitch/initialState';
+import { initial as initialWebhook } from './webhook/actions';
+import webhook from './webhook/initialState';
 
 const expressApp = express();
 const server = new Server(expressApp);
@@ -42,21 +39,19 @@ if (process.env.NODE_ENV === 'production') {
     axios({
       method: 'get',
       url: 'http://localhost:9081/overlay.html',
-      responseType: 'stream'
-    })
-    .then(response => {
-      response.data.pipe(res)
-    })
+      responseType: 'stream',
+    }).then((response) => {
+      response.data.pipe(res);
+    });
   });
   expressApp.get('*', (req: any, res: any) => {
     axios({
       method: 'get',
       url: `http://localhost:9081${req.originalUrl}`,
-      responseType: 'stream'
-    })
-    .then(response => {
-      response.data.pipe(res)
-    })
+      responseType: 'stream',
+    }).then((response) => {
+      response.data.pipe(res);
+    });
   });
 }
 
@@ -64,22 +59,19 @@ const configureStore = (initialState: any = {}) => {
   const sagaMiddleware = createSagaMiddleware({ sagaMonitor });
 
   const enhancer: any = compose(
-    applyMiddleware(
-      sagaMiddleware,
-      thunk,
-    ),
+    applyMiddleware(sagaMiddleware, thunk),
     electronEnhancer({
       dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
       postDispatchCallback: (action: ReduxActionUpdate) => {
         io.emit('action', action);
-      }
-    }),
+      },
+    })
   );
 
   const store = createStore(
     rootReducerMain,
     initialState,
-    enhancer,
+    enhancer
   ) as TwotterStore;
 
   io.on('connection', (socket: any) => {
@@ -90,6 +82,7 @@ const configureStore = (initialState: any = {}) => {
   store.dispatch(initialSettings(storage.get('settings', settings)));
   store.dispatch(initialSpotify(storage.get('spotify', spotify)));
   store.dispatch(initialTwitch(storage.get('twitch', twitch)));
+  store.dispatch(initialWebhook(storage.get('webhook', webhook)));
 
   if (module.hot) {
     module.hot.accept();
