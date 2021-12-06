@@ -1,0 +1,77 @@
+## https://docs.gitlab.com/ce/ci/yaml/README.html
+
+###### GENERAL ################################################################
+image: node:14.18
+
+cache:
+  paths:
+  - node_modules/
+
+###### TEMPLATES ##############################################################
+.general: &general
+  tags:
+    - gitlab-org
+  variables:
+    GIT_STRATEGY: fetch
+  only:
+    - branches
+  except:
+    - /^v.*$/
+
+.release-common: &release-common
+  <<: *general
+  stage: release
+  cache:
+    policy: pull
+    paths: []
+  dependencies:
+    - dependencies
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - dist
+  only:
+    - release
+  retry:
+    max: 2
+    when: always
+
+###### STAGES #################################################################
+stages:
+  - install
+  - release
+
+###### JOBS ###################################################################
+dependencies:
+  <<: *general
+  stage: install
+  cache:
+    policy: pull-push
+    paths:
+      - node_modules
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - node_modules
+  script:
+    - yarn install
+
+# mac:
+#   <<: *release-common
+#   tags:
+#     - macos
+#   script:
+#     - yarn
+#     - yarn dist -m --publish always
+
+# linux:
+#   <<: *release-common
+#   image: kirbownz/electron-builder-node:latest
+#   script:
+#     - yarn
+#     - yarn dist -l --publish always
+
+# windows:
+  <<: *release-common
+  script:
+    - yarn dist:win
