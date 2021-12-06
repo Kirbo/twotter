@@ -71,7 +71,7 @@ dependencies:
 #     - yarn
 #     - yarn dist -l --publish always
 
-# windows:
+windows:
   <<: *release-common
   script:
     - yarn dist:win
