@@ -1,7 +1,6 @@
 import { call, delay, select } from 'redux-saga/effects';
 import { requestSpotifyRefreshToken } from '../../main/src/Auth/Spotify';
 import { SCOPE_DELIMITER, takex } from '../helper';
-import { connectionStatus } from '../obs';
 import { updatePowerStates } from '../powerState';
 import { SCOPE } from './actionTypes';
 import { songChangedWebhook, storageSave, updateNowPlaying } from './sagas';
@@ -32,11 +31,9 @@ export function* refreshTokenInterval() {
 
 export function* watchNowPlaying() {
   while (true) {
-    const { powerState, spotify, obs } = yield select();
+    const { powerState, spotify } = yield select();
     if (updatePowerStates(powerState)) {
       spotify.tokens.forEach(updateNowPlaying);
-      if (obs.connection.status === connectionStatus.CONNECTED) {
-      }
     }
     yield delay(spotify.interval * 1000);
   }

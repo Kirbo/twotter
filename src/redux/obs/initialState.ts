@@ -1,4 +1,9 @@
-import { OBSState, connectionStatus, streamingStatus, recordingStatus } from '.';
+import {
+  connectionStatus,
+  OBSState,
+  recordingStatus,
+  streamingStatus,
+} from '.';
 
 export default {
   connection: {

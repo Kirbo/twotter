@@ -1,5 +1,5 @@
 import { ReduxActionUpdate } from 'twotter';
-import { WebhookSetting, WebhookState } from '.';
+import { WebhookState } from '.';
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 
@@ -10,22 +10,21 @@ export default (
   const { type, payload } = action;
 
   const types = {
-    [ACTION_TYPES.INITIAL]: (): WebhookState => ({
+    [ACTION_TYPES.INITIAL]: () => ({
       ...payload.state,
     }),
-    [ACTION_TYPES.ADD_WEBHOOK]: (): WebhookState => ({
+    [ACTION_TYPES.ADD_WEBHOOK]: () => ({
       ...state,
       webhooks: [...state.webhooks, payload.webhook],
     }),
-    [ACTION_TYPES.REMOVE_WEBHOOK]: (): WebhookState => ({
+    [ACTION_TYPES.REMOVE_WEBHOOK]: () => ({
       ...state,
-      webhooks: state.webhooks.filter((s: any) => s.id !== payload.id),
+      webhooks: state.webhooks.filter((s) => s.id !== payload.webhook.id),
     }),
-    [ACTION_TYPES.UPDATE_WEBHOOK]: (): WebhookState => ({
+    [ACTION_TYPES.UPDATE_WEBHOOK]: () => ({
       ...state,
-      webhooks: state.webhooks.map(
-        (s: any): WebhookSetting =>
-          s.id === payload.id ? { ...s, ...payload } : s
+      webhooks: state.webhooks.map((s) =>
+        s.id === payload.webhook.id ? payload.webhook : s
       ),
     }),
   };

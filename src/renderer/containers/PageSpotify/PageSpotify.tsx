@@ -1,76 +1,21 @@
-import {
-  Breadcrumb,
-  Button,
-  Icon,
-  Layout,
-  Menu,
-  Progress,
-  Select,
-  Table,
-} from 'antd';
+import { Breadcrumb, Button, Icon, Layout, Menu, Progress } from 'antd';
 import React from 'react';
 import { connect, ConnectedComponent } from 'react-redux';
-import { ReduxActionUpdate, RootState } from 'twotter';
+import { RootState } from 'twotter';
 import packageJson from '../../../../package.json';
-import {
-  SpotifySetting,
-  SpotifyState,
-  updateAuthentication,
-} from '../../../redux/spotify';
-import { WebhookSetting, WebhookState } from '../../../redux/webhook';
+import { SpotifySetting, SpotifyState } from '../../../redux/spotify';
 import { lengthFormat, openExternal } from '../../lib/utils';
 
 const protocol = packageJson.product.Protocol;
 
 interface IProps {
   spotify: SpotifyState;
-  webhook: WebhookState;
-  handleUpdateAuthentication: (value: SpotifySetting) => ReduxActionUpdate;
 }
 
 const { SubMenu } = Menu;
 const { Content, Sider } = Layout;
-const { Option } = Select;
 
-const columns = (
-  updateAuthentication: (value: SpotifySetting) => ReduxActionUpdate,
-  webhooks: WebhookSetting[]
-) => [
-  {
-    title: 'Name',
-    dataIndex: 'name',
-    render: (text: string) => <a>{text}</a>,
-  },
-  {
-    title: 'Webhook',
-    dataIndex: 'webhook',
-    render: (text: string, record: SpotifySetting) => (
-      <Select
-        style={{ width: 200 }}
-        defaultValue={text}
-        onChange={(value: string) => {
-          updateAuthentication({
-            ...record,
-            webhook: value,
-          });
-        }}
-      >
-        <Option value={undefined}>- None -</Option>
-        {webhooks.map((webhook: WebhookSetting) => (
-          <Option value={webhook.id} key={webhook.id}>
-            {webhook.name}
-          </Option>
-        ))}
-      </Select>
-    ),
-  },
-];
-
-export const PageOBS: React.FunctionComponent<IProps> = ({
-  spotify,
-  webhook,
-  handleUpdateAuthentication,
-}) => (
+export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
   <>
     <Sider width={200} style={{ background: '#fff' }}>
       <Menu
@@ -147,7 +92,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
           Authorize Spotify APP
         </Button>
         <div>
-          {spotify.nowPlaying.map((nowPlaying) => {
+          {spotify?.nowPlaying?.map((nowPlaying) => {
             const token = spotify.tokens.find(
               (t: SpotifySetting) => t.id === nowPlaying.tokenId
             ) || { id: '', name: '' };
@@ -174,15 +119,11 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
             );
           })}
           <pre>
-            spotify.nowPlaying: {JSON.stringify(spotify.nowPlaying, null, 2)}
+            spotify.nowPlaying:{' '}
+            {JSON.stringify(spotify?.nowPlaying || [], null, 2)}
           </pre>
           <pre>spotify.tokens: {JSON.stringify(spotify.tokens, null, 2)}</pre>
         </div>
-        <Table
-          columns={columns(handleUpdateAuthentication, webhook.webhooks)}
-          rowKey="id"
-          dataSource={spotify.tokens}
-        />
       </Content>
     </Layout>
   </>
@@ -190,10 +131,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
 
 const smart = connect(
   ({ spotify, webhook }: RootState) => ({ spotify, webhook }),
-  (dispatch) => ({
-    handleUpdateAuthentication: (payload: SpotifySetting) =>
-      dispatch(updateAuthentication(payload)),
-  })
+  (dispatch) => ({})
 );
 
 export default smart(PageOBS) as ConnectedComponent<any, any>;

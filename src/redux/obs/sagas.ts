@@ -5,6 +5,7 @@ import { RootState } from 'twotter';
 import { connectionStatus, recordingStatus, streamingStatus } from '.';
 import log from '../../main/src/Logger';
 import store from '../storeMain';
+import { WebhookHooks } from '../webhook';
 import * as connection from './actions/connection';
 import * as scenes from './actions/scenes';
 import * as status from './actions/status';
@@ -168,6 +169,30 @@ export function requestScenes() {
   });
 }
 
+export function requestAddNowPlayingToObs() {
+  const payload = {
+    source: 'Now Playinggg',
+    url: 'http://localhost/overlay#/now-playing?tokenId=574ea386-0250-45e2-83a2-94963ae604b7&name=true&tracking=true&progress=true&interval=1',
+    css: 'body { background-color: transparent; margin: 0px auto; overflow: hidden; }',
+    width: 500,
+    height: 56,
+    render: true,
+  };
+
+  obs.sendCallback(
+    'SetBrowserSourceProperties',
+    payload,
+    (error, data: any) => {
+      if (error) {
+        log.error('error', error);
+        return;
+      }
+
+      console.log('data', data);
+    }
+  );
+}
+
 export function requestStreamingStatus() {
   obs.sendCallback('GetStreamingStatus', (error, data: any) => {
     if (error) {
@@ -221,15 +246,6 @@ export function requestSwitchScene(sceneName: string) {
   );
 }
 
-const getWebhooks = (name: string) =>
-  ['KO - Streamspam', 'SLAN - Riimukiima'].includes(name);
-
-// const getWebhooks = (name: string) =>
-//   [
-//     'KO - Streamspam',
-//     // 'SLAN - Riimukiima'
-//   ].includes(name);
-
 export function* streamingStatusWebhook() {
   const state: RootState = yield select();
   const { webhook: webhooksData, obs, settings } = state;
@@ -242,7 +258,7 @@ export function* streamingStatusWebhook() {
     [streamingStatus.STARTING].includes(streaming.status)
   ) {
     webhooks.forEach((webhook) => {
-      if (getWebhooks(webhook.name)) {
+      if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
         const scene = scenes.find(
           ({ sceneName }) => sceneName === currentScene
         );
@@ -263,17 +279,24 @@ export function* switchingSceneWebhook() {
   const { webhook: webhooksData, obs, settings } = state;
   const { webhooks } = webhooksData;
   const { scenes } = settings;
-  const { currentScene } = obs;
+  const { connection, currentScene, streaming } = obs;
 
-  webhooks.forEach((webhook) => {
-    if (getWebhooks(webhook.name)) {
-      const scene = scenes.find(({ sceneName }) => sceneName === currentScene);
+  if (
+    connection.status === connectionStatus.CONNECTED &&
+    [streamingStatus.STARTED].includes(streaming.status)
+  ) {
+    webhooks.forEach((webhook) => {
+      if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
+        const scene = scenes.find(
+          ({ sceneName }) => sceneName === currentScene
+        );
 
-      if (scene) {
-        axios.post(webhook.url, {
-          content: `Going to play ${scene.category} <https://twitch.tv/kirbowned>`,
-        });
+        if (scene) {
+          axios.post(webhook.url, {
+            content: `Going to play ${scene.category} <https://twitch.tv/kirbowned>`,
+          });
+        }
       }
-    }
-  });
+    });
+  }
 }

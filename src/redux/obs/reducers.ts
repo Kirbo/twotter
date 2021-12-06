@@ -1,8 +1,7 @@
 import { ReduxActionUpdate } from 'twotter';
-
+import { OBSState } from '.';
 import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
-import { OBSState } from '.';
 
 export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
   const { type, payload } = action;

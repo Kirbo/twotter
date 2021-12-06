@@ -6,6 +6,7 @@ import {
   Layout,
   Menu,
   Radio,
+  Select,
   Table,
 } from 'antd';
 import React, { useState } from 'react';
@@ -13,6 +14,9 @@ import { connect, ConnectedComponent } from 'react-redux';
 import { ReduxActionUpdate, RootState } from 'twotter';
 import {
   addWebhook,
+  removeWebhook,
+  updateWebhook,
+  WebhookHooks,
   WebhookParams,
   WebhookSetting,
   WebhookState,
@@ -21,47 +25,71 @@ import {
 interface IProps {
   webhook: WebhookState;
   handleAddWebhook: (webhook: WebhookParams) => ReduxActionUpdate;
+  handleUpdateWebhook: (webhook: WebhookSetting) => ReduxActionUpdate;
+  handleRemoveWebhook: (webhook: WebhookSetting) => ReduxActionUpdate;
 }
 
 const { SubMenu } = Menu;
 const { Content, Sider } = Layout;
+const { Option } = Select;
 
-const columns = [
+const columns = (
+  updateWebhook: (value: WebhookSetting) => ReduxActionUpdate,
+  removeWebhook: (value: WebhookSetting) => ReduxActionUpdate
+) => [
   {
     title: 'Name',
     dataIndex: 'name',
-    render: (text: string) => <a>{text}</a>,
+  },
+  {
+    title: 'Hooks',
+    dataIndex: 'hooks',
+    render: (text: string[], record: WebhookSetting) => (
+      <Select
+        style={{ width: 200 }}
+        defaultValue={text}
+        mode="multiple"
+        allowClear
+        onChange={(value: string[]) => {
+          updateWebhook({
+            ...record,
+            hooks: value,
+          });
+        }}
+      >
+        {Object.entries(WebhookHooks).map(([key, hook]) => (
+          <Option value={key} key={`${record.id}-${key}`}>
+            {hook}
+          </Option>
+        ))}
+      </Select>
+    ),
   },
   {
     title: 'URL',
     dataIndex: 'url',
+    render: (text: string) => <a>{text}</a>,
+  },
+  {
+    title: 'Actions',
+    dataIndex: 'id',
+    render: (text: string, record: WebhookSetting) => (
+      <Button onClick={() => removeWebhook(record)}>
+        <Icon type="delete" />
+      </Button>
+    ),
   },
 ];
 
 export const PageWebhooks: React.FunctionComponent<IProps> = ({
   webhook,
   handleAddWebhook,
+  handleUpdateWebhook,
+  handleRemoveWebhook,
 }) => {
   const [name, setName] = useState<string>('');
   const [url, setUrl] = useState<string>('');
   const [enabled, setEnabled] = useState<boolean>(true);
-
-  const rowSelection = {
-    onChange: (
-      selectedRowKeys: React.Key[],
-      selectedRows: WebhookSetting[]
-    ) => {
-      console.log(
-        `selectedRowKeys: ${selectedRowKeys}`,
-        'selectedRows: ',
-        selectedRows
-      );
-    },
-    getCheckboxProps: (record: WebhookSetting) => ({
-      disabled: !record.enabled,
-      name: record.name,
-    }),
-  };
 
   return (
     <>
@@ -165,8 +193,7 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
               </Button>
             </div>
             <Table
-              rowSelection={rowSelection}
-              columns={columns}
+              columns={columns(handleUpdateWebhook, handleRemoveWebhook)}
               rowKey="id"
               dataSource={webhook.webhooks}
             />
@@ -181,6 +208,10 @@ const smart = connect(
   ({ webhook }: RootState) => ({ webhook }),
   (dispatch) => ({
     handleAddWebhook: (webhook: WebhookParams) => dispatch(addWebhook(webhook)),
+    handleUpdateWebhook: (webhook: WebhookSetting) =>
+      dispatch(updateWebhook(webhook)),
+    handleRemoveWebhook: (webhook: WebhookSetting) =>
+      dispatch(removeWebhook(webhook)),
   })
 );
 
