@@ -34,8 +34,8 @@ const { Content, Sider } = Layout;
 const { Option } = Select;
 
 const columns = (
-  updateWebhook: (value: WebhookSetting) => ReduxActionUpdate,
-  removeWebhook: (value: WebhookSetting) => ReduxActionUpdate
+  handleUpdateWebhook: (value: WebhookSetting) => ReduxActionUpdate,
+  handleRemoveWebhook: (value: WebhookSetting) => ReduxActionUpdate
 ) => [
   {
     title: 'Name',
@@ -51,7 +51,7 @@ const columns = (
         mode="multiple"
         allowClear
         onChange={(value: string[]) => {
-          updateWebhook({
+          handleUpdateWebhook({
             ...record,
             hooks: value,
           });
@@ -74,7 +74,7 @@ const columns = (
     title: 'Actions',
     dataIndex: 'id',
     render: (text: string, record: WebhookSetting) => (
-      <Button onClick={() => removeWebhook(record)}>
+      <Button onClick={() => handleRemoveWebhook(record)}>
         <Icon type="delete" />
       </Button>
     ),

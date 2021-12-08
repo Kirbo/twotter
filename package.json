@@ -20,7 +20,8 @@
   "scripts": {
     "dev": "kirbo-electron-webpack dev",
     "compile": "kirbo-electron-webpack",
-    "lint": "tslint -c tslint.json 'src/**/*.ts'",
+    "lint": "tslint -c tslint.json 'src/**/*.{ts,tsx}'",
+    "prettier": "prettier --write '**/*.{ts,tsx}'",
     "dist": "yarn compile && electron-builder",
     "dist:all": "yarn compile && cross-env NODE_ENV=production electron-builder -mwl",
     "dist:mac": "yarn compile && cross-env NODE_ENV=production electron-builder -m",
@@ -112,6 +113,7 @@
     "less": "3.10.3",
     "less-loader": "5.0.0",
     "less-vars-to-js": "1.3.0",
+    "prettier": "2.5.1",
     "prop-types": "15.7.2",
     "react": "16.12.0",
     "react-dom": "16.12.0",

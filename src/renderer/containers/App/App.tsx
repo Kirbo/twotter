@@ -7,7 +7,10 @@ import '../../antd.less';
 
 import AppLayout from '../../components/AppLayout';
 
-const App: React.FunctionComponent<{ store: any, history: any }> = ({ store, history }): JSX.Element => (
+const App: React.FunctionComponent<{ store: any; history: any }> = ({
+  store,
+  history,
+}): JSX.Element => (
   <Provider store={store}>
     <ConnectedRouter history={history}>
       <Switch>

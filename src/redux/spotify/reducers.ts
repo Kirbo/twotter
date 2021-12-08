@@ -24,32 +24,46 @@ export default (
     }),
     [ACTION_TYPES.REMOVE_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
-      tokens: state.tokens.filter((s: SpotifySetting) => s.id !== payload.id),
+      tokens: state.tokens.filter(
+        (token: SpotifySetting) => token.id !== payload.id
+      ),
     }),
     [ACTION_TYPES.RENAME_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
       tokens: state.tokens.map(
-        (s: SpotifySetting): SpotifySetting =>
-          s.id === payload.id ? { ...s, name: payload.name } : s
+        (token: SpotifySetting): SpotifySetting =>
+          token.id === payload.id ? { ...token, name: payload.name } : token
       ),
     }),
     [ACTION_TYPES.UPDATE_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
       tokens: state.tokens.map(
-        (s: SpotifySetting): SpotifySetting =>
-          s.id === payload.token.id ? { ...s, ...payload.token } : s
+        (token: SpotifySetting): SpotifySetting =>
+          token.id === payload.token.id ? { ...token, ...payload.token } : token
       ),
     }),
     [ACTION_TYPES.REFRESH_AUTHENTICATION]: (): SpotifyState => ({
       ...state,
       tokens: state.tokens.map(
-        (s: SpotifyRefreshToken): SpotifySetting =>
-          s.id === payload.token.id ? { ...s, ...payload.token } : s
+        (token: SpotifyRefreshToken): SpotifySetting =>
+          token.id === payload.token.id
+            ? { ...token, ...payload.token, status: 'fetched' }
+            : token
+      ),
+    }),
+    [ACTION_TYPES.REFRESH_AUTHENTICATION_UPDATE]: (): SpotifyState => ({
+      ...state,
+      tokens: state.tokens.map(
+        (token: SpotifySetting): SpotifySetting =>
+          token.id === payload.instance.id
+            ? { ...token, status: 'fetching' }
+            : token
       ),
     }),
     [ACTION_TYPES.NOW_PLAYING]: (): SpotifyState => {
       const nowPlaying = (state.nowPlaying || []).filter(
-        (s: NowPlayingState) => s.tokenId !== payload.updateNowPlaying.tokenId
+        (token: NowPlayingState) =>
+          token.tokenId !== payload.updateNowPlaying.tokenId
       );
 
       return {
@@ -59,7 +73,8 @@ export default (
     },
     [ACTION_TYPES.SONG_CHANGED]: (): SpotifyState => {
       const nowPlaying = (state.nowPlaying || []).filter(
-        (s: NowPlayingState) => s.tokenId !== payload.updateNowPlaying.tokenId
+        (token: NowPlayingState) =>
+          token.tokenId !== payload.updateNowPlaying.tokenId
       );
 
       return {

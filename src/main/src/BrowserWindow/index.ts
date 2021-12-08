@@ -1,12 +1,10 @@
 import { BrowserWindow } from 'electron';
 import * as path from 'path';
 import { format as formatUrl } from 'url';
-
-import log from '../Logger';
-
 import packageJson from '../../../../package.json';
-import storage from '../Storage';
 import constants from '../../constants';
+import log from '../Logger';
+import storage from '../Storage';
 
 let saveWindowSettingsTimeout: any = null;
 let window: any = null;
@@ -15,23 +13,22 @@ let quit: boolean = false;
 const isDevelopment =
   process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
 
-const saveWindowSettings = (
-  key: string = 'windowSettings',
-  win: BrowserWindow
-) => () => {
-  clearTimeout(saveWindowSettingsTimeout);
-  saveWindowSettingsTimeout = setTimeout(async () => {
-    const windowSettings = storage.get(key) || ({} as any);
-    const position = win.getPosition();
-    const size = win.getSize();
+const saveWindowSettings =
+  (key: string = 'windowSettings', win: BrowserWindow) =>
+  () => {
+    clearTimeout(saveWindowSettingsTimeout);
+    saveWindowSettingsTimeout = setTimeout(async () => {
+      const windowSettings = storage.get(key) || ({} as any);
+      const position = win.getPosition();
+      const size = win.getSize();
 
-    storage.set(key, {
-      ...windowSettings,
-      position,
-      size,
-    });
-  }, 250);
-};
+      storage.set(key, {
+        ...windowSettings,
+        position,
+        size,
+      });
+    }, 250);
+  };
 
 export const createMainWindow = () => {
   const defaultWindowSettings = {
@@ -98,30 +95,30 @@ export const createMainWindow = () => {
     });
   });
 
-  if (isDevelopment) {
-    require('devtron').install();
+  // if (isDevelopment) {
+  require('devtron').install();
 
-    window.webContents.on('did-finish-load', () => {
-      const {
-        default: installExtension,
-        REACT_DEVELOPER_TOOLS,
-        REDUX_DEVTOOLS,
-        REACT_PERF,
-        APOLLO_DEVELOPER_TOOLS,
-      } = require('electron-devtools-installer');
+  window.webContents.on('did-finish-load', () => {
+    const {
+      default: installExtension,
+      REACT_DEVELOPER_TOOLS,
+      REDUX_DEVTOOLS,
+      REACT_PERF,
+      APOLLO_DEVELOPER_TOOLS,
+    } = require('electron-devtools-installer');
 
-      [
-        REACT_DEVELOPER_TOOLS,
-        REDUX_DEVTOOLS,
-        REACT_PERF,
-        APOLLO_DEVELOPER_TOOLS,
-      ].forEach((extension) => {
-        installExtension(extension).catch((err: Error) =>
-          log.error('An error occurred: ', err)
-        );
-      });
+    [
+      REACT_DEVELOPER_TOOLS,
+      REDUX_DEVTOOLS,
+      REACT_PERF,
+      APOLLO_DEVELOPER_TOOLS,
+    ].forEach((extension) => {
+      installExtension(extension).catch((err: Error) =>
+        log.error('An error occurred: ', err)
+      );
     });
-  }
+  });
+  // }
 
   return window;
 };

@@ -2,7 +2,12 @@ import { powerMonitor } from 'electron';
 
 import store from '../../../redux/storeMain';
 import { startTimers, stopTimers } from '../timers';
-import { status, PowerState, updatePowerState, preventedPowerStates } from '../../../redux/powerState';
+import {
+  status,
+  PowerState,
+  updatePowerState,
+  preventedPowerStates,
+} from '../../../redux/powerState';
 
 export const watchPowerStates = () => {
   const updatePower = (newStatus: PowerState) => () => {

@@ -13,17 +13,23 @@ export const addAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
   payload: { token },
 });
 
-export const removeAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
+export const removeAuthentication = (
+  token: TwitchSetting
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.REMOVE_AUTHENTICATION,
   payload: { token },
 });
 
-export const renameAuthentication = (token: TwitchSetting): ReduxActionUpdate => ({
+export const renameAuthentication = (
+  token: TwitchSetting
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.RENAME_AUTHENTICATION,
   payload: { token },
 });
 
-export const refreshAuthentication = (token: TwitchRefreshToken): ReduxActionUpdate => ({
+export const refreshAuthentication = (
+  token: TwitchRefreshToken
+): ReduxActionUpdate => ({
   type: ACTION_TYPES.REFRESH_AUTHENTICATION,
   payload: { token },
 });

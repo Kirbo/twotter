@@ -8,7 +8,9 @@ import Overlay from './containers/Overlay';
 const mount = document.getElementById('app');
 
 // Renders the entry component into the mountpoint.
-const render = (Component: React.StatelessComponent<{ store: {}, history: {} }>) => {
+const render = (
+  Component: React.StatelessComponent<{ store: {}; history: {} }>
+) => {
   ReactDOMRender(<Component store={store} history={history} />, mount);
 };
 

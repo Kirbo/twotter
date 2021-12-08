@@ -8,7 +8,7 @@ import { requestTwitchRefreshToken } from '../../main/src/Auth/Twitch';
 
 export function* watchSettings() {
   while (true) {
-    const scope = `${SCOPE}${SCOPE_DELIMITER}`
+    const scope = `${SCOPE}${SCOPE_DELIMITER}`;
     yield takex(`^${scope}.*-AUTHENTICATION`);
     yield call(storageSave);
   }

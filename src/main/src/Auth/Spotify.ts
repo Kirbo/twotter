@@ -6,6 +6,7 @@ import { SpotifySetting } from '../../../redux/spotify';
 import {
   addAuthentication,
   refreshAuthentication,
+  refreshAuthenticationStatus,
 } from '../../../redux/spotify/actions';
 import store from '../../../redux/storeMain';
 import log from '../Logger';
@@ -41,7 +42,7 @@ export const handleSpotifyAuth = (uri: string) =>
             );
             const { display_name, id, images } = me.data;
 
-            const token = {
+            const token: SpotifySetting = {
               id: uuid(),
               expiresIn: expires_in,
               expires: moment().add(expires_in, 'seconds').format(),
@@ -50,6 +51,7 @@ export const handleSpotifyAuth = (uri: string) =>
               name: display_name,
               userId: id,
               images,
+              status: 'fetched',
             };
             store.dispatch(addAuthentication(token));
             resolve(response);
@@ -70,6 +72,13 @@ export const handleSpotifyAuth = (uri: string) =>
 export const requestSpotifyRefreshToken = (instance: SpotifySetting) =>
   new Promise((resolve, reject) => {
     try {
+      store.dispatch(
+        refreshAuthenticationStatus({
+          ...instance,
+          status: 'fetching',
+        })
+      );
+
       const url = tokenApi;
       const requestData = `grant_type=refresh_token&refresh_token=${instance.refreshToken}`;
       const config = {
@@ -90,6 +99,7 @@ export const requestSpotifyRefreshToken = (instance: SpotifySetting) =>
             expiresIn: expires_in,
             expires: moment().add(expires_in, 'seconds').format(),
             accessToken: access_token,
+            status: 'fetched',
           };
           store.dispatch(refreshAuthentication(token));
           resolve(response);

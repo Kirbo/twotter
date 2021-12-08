@@ -13,8 +13,7 @@ export const openExternal = (url: string) => {
   }
 };
 
-export const lengthFormat = (duration: number) => (
+export const lengthFormat = (duration: number) =>
   duration >= 3600000
     ? moment(duration).format('hh:mm:ss')
-    : moment(duration).format('mm:ss')
-);
+    : moment(duration).format('mm:ss');

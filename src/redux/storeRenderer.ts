@@ -22,20 +22,17 @@ const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
 const configureStore = (initialState: object = {}) => {
   const enhancer: any = composeEnhancer(
-    applyMiddleware(
-      routerMiddleware(history),
-      thunk,
-    ),
+    applyMiddleware(routerMiddleware(history), thunk),
     electronEnhancer({
       dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
       actionFilter: (action: any) => action.type !== '@@router/LOCATION_CHANGE',
-    }),
+    })
   );
 
   const store = createStore(
     rootReducerRenderer(history),
     initialState,
-    enhancer,
+    enhancer
   );
 
   if (module.hot) {

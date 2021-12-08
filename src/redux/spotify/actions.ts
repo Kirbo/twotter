@@ -42,6 +42,13 @@ export const refreshAuthentication = (
   payload: { token },
 });
 
+export const refreshAuthenticationStatus = (
+  instance: SpotifySetting
+): ReduxActionUpdate => ({
+  type: ACTION_TYPES.REFRESH_AUTHENTICATION_UPDATE,
+  payload: { instance },
+});
+
 export const nowPlaying = (
   updateNowPlaying: NowPlayingState
 ): ReduxActionUpdate => ({

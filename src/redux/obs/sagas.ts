@@ -248,18 +248,17 @@ export function requestSwitchScene(sceneName: string) {
 
 export function* streamingStatusWebhook() {
   const state: RootState = yield select();
-  const { webhook: webhooksData, obs, settings } = state;
+  const { webhook: webhooksData, settings } = state;
   const { webhooks } = webhooksData;
-  const { scenes } = settings;
-  const { connection, currentScene, streaming } = obs;
+  const { currentScene, streaming } = state.obs;
 
   if (
-    connection.status === connectionStatus.CONNECTED &&
+    state.obs.connection.status === connectionStatus.CONNECTED &&
     [streamingStatus.STARTING].includes(streaming.status)
   ) {
     webhooks.forEach((webhook) => {
       if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
-        const scene = scenes.find(
+        const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
         );
 
@@ -276,18 +275,17 @@ export function* streamingStatusWebhook() {
 
 export function* switchingSceneWebhook() {
   const state: RootState = yield select();
-  const { webhook: webhooksData, obs, settings } = state;
+  const { webhook: webhooksData, settings } = state;
   const { webhooks } = webhooksData;
-  const { scenes } = settings;
-  const { connection, currentScene, streaming } = obs;
+  const { currentScene, streaming } = state.obs;
 
   if (
-    connection.status === connectionStatus.CONNECTED &&
+    state.obs.connection.status === connectionStatus.CONNECTED &&
     [streamingStatus.STARTED].includes(streaming.status)
   ) {
     webhooks.forEach((webhook) => {
       if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
-        const scene = scenes.find(
+        const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
         );
 

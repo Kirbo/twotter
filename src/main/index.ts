@@ -18,7 +18,8 @@ store.runSaga(rootSaga);
 let mainWindow: BrowserWindow;
 let quit = false;
 
-const isDevelopment = process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
+const isDevelopment =
+  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
 
 const showDock = () => {
   if (app.dock) {
@@ -70,24 +71,24 @@ const showOrCreateWindow = () => {
   } else {
     createWindow();
   }
-}
+};
 
 const onOpenUrl = (uri: string) => {
   handleOpenUrl(uri)
-    .then(response => {
+    .then((response) => {
       if (response) {
         showOrCreateWindow();
       }
     })
-    .catch(error => {
-      log.error(error)
+    .catch((error) => {
+      log.error(error);
     });
-}
+};
 
 const gotTheLock = app.requestSingleInstanceLock();
 
 if (!gotTheLock) {
-  app.quit()
+  app.quit();
 } else {
   app
     .on('activate', () => {

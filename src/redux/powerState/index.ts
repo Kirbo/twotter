@@ -25,5 +25,7 @@ export const updateEvents = [
   status.UNLOCK_SCREEN,
 ];
 
-export const preventedPowerStates = (powerState: PowerState) => preventInterval.includes(powerState);
-export const updatePowerStates = (powerState: PowerState) => updateEvents.includes(powerState);
+export const preventedPowerStates = (powerState: PowerState) =>
+  preventInterval.includes(powerState);
+export const updatePowerStates = (powerState: PowerState) =>
+  updateEvents.includes(powerState);

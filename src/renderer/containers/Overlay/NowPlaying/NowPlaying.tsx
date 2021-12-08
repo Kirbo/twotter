@@ -11,46 +11,53 @@ import { NowPlayingState } from '../../../../redux/spotify';
 import { lengthFormat } from '../../../lib/utils';
 
 interface IProps {
-  classname: string
-  params: any
-  nowPlaying: any
-  spotify: any
+  classname: string;
+  params: any;
+  nowPlaying: any;
+  spotify: any;
 }
 
 interface NowPlayingWrapperProps {
-  classname: string
-  nowPlaying: any
-  spotify: any
-  router: any
+  classname: string;
+  nowPlaying: any;
+  spotify: any;
+  router: any;
 }
 
 interface NowPlayingWrapperState {
-  isLonger: boolean
-  scrolling: boolean
+  isLonger: boolean;
+  scrolling: boolean;
   params: {
     router: {
       location: {
-        query: object
-      }
-    },
-    tokenId: string
-  },
+        query: object;
+      };
+    };
+    tokenId: string;
+  };
   nowPlaying: {
-    artist: string
-    album: string
-    song: string
-  },
-  classname: string,
-  [key: string]: any
+    artist: string;
+    album: string;
+    song: string;
+  };
+  classname: string;
+  [key: string]: any;
 }
 
 const refWrapper: any = React.createRef();
 const refText: any = React.createRef();
 
-export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params, nowPlaying, spotify }) => {
+export const NowPlaying: React.FunctionComponent<IProps> = ({
+  classname,
+  params,
+  nowPlaying,
+  spotify,
+}) => {
   if (nowPlaying) {
     let display = '';
-    const tracking = `(${lengthFormat(nowPlaying.progressMs)} / ${lengthFormat(nowPlaying.durationMs)})`;
+    const tracking = `(${lengthFormat(nowPlaying.progressMs)} / ${lengthFormat(
+      nowPlaying.durationMs
+    )})`;
 
     let hideEffect = 'slideDown';
 
@@ -58,36 +65,56 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({ classname, params,
       hideEffect = params.hideEffect;
     }
 
-    const progress = params.progress && JSON.parse(params.progress)
-      ? (
+    const progress =
+      params.progress && JSON.parse(params.progress) ? (
         <Progress
           percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
           status={nowPlaying.isPlaying ? 'active' : 'exception'}
           showInfo={false}
         />
-      )
-      : null;
+      ) : null;
 
-    if (params.interval && JSON.parse(params.interval) && JSON.parse(params.interval) !== spotify.interval) {
+    if (
+      params.interval &&
+      JSON.parse(params.interval) &&
+      JSON.parse(params.interval) !== spotify.interval
+    ) {
       store.dispatch(updateInterval(JSON.parse(params.interval)));
     }
 
-    display = params.name && JSON.parse(params.name) ? `${nowPlaying.artist} - ${nowPlaying.song}` : display;
-    display = params.tracking && JSON.parse(params.tracking) ? `${display} ${tracking}` : display;
+    display =
+      params.name && JSON.parse(params.name)
+        ? `${nowPlaying.artist} - ${nowPlaying.song}`
+        : display;
+    display =
+      params.tracking && JSON.parse(params.tracking)
+        ? `${display} ${tracking}`
+        : display;
 
     return (
-      <Wrapper className='now-playing' isPlaying={nowPlaying.isPlaying} ref={refWrapper} hideEffect={hideEffect}>
-        {display && (<Text className={`info ${classname}`}><span ref={refText}>{display}</span></Text>)}
+      <Wrapper
+        className="now-playing"
+        isPlaying={nowPlaying.isPlaying}
+        ref={refWrapper}
+        hideEffect={hideEffect}
+      >
+        {display && (
+          <Text className={`info ${classname}`}>
+            <span ref={refText}>{display}</span>
+          </Text>
+        )}
         {progress}
       </Wrapper>
-    )
+    );
   }
 
   return null;
-}
+};
 
-
-class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayingWrapperState> {
+class NowPlayingWrapper extends React.Component<
+  NowPlayingWrapperProps,
+  NowPlayingWrapperState
+> {
   longerInterval: number;
   scrollingInterval: number;
   state: Readonly<NowPlayingWrapperState>;
@@ -98,7 +125,10 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
       isLonger: false,
       scrolling: false,
       params: props.router.location.query,
-      nowPlaying: props.spotify.nowPlaying.find((t: NowPlayingState) => t.tokenId === props.router.location.query.tokenId),
+      nowPlaying: props.spotify.nowPlaying.find(
+        (t: NowPlayingState) =>
+          t.tokenId === props.router.location.query.tokenId
+      ),
       classname: '',
     };
 
@@ -110,12 +140,20 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
   }
 
   componentWillReceiveProps(props: NowPlayingWrapperProps) {
-    const newNowPlaying = props.spotify.nowPlaying.find((t: NowPlayingState) => t.tokenId === this.state.params.tokenId);
-    const newTrack = newNowPlaying && newNowPlaying.artist ? `${newNowPlaying.artist} - ${newNowPlaying.album} - ${newNowPlaying.song}` : '';
+    const newNowPlaying = props.spotify.nowPlaying.find(
+      (t: NowPlayingState) => t.tokenId === this.state.params.tokenId
+    );
+    const newTrack =
+      newNowPlaying && newNowPlaying.artist
+        ? `${newNowPlaying.artist} - ${newNowPlaying.album} - ${newNowPlaying.song}`
+        : '';
     const oldNowPlaying = this.state.nowPlaying;
-    const oldTrack = oldNowPlaying && oldNowPlaying.artist ? `${oldNowPlaying.artist} - ${oldNowPlaying.album} - ${oldNowPlaying.song}` : '';
+    const oldTrack =
+      oldNowPlaying && oldNowPlaying.artist
+        ? `${oldNowPlaying.artist} - ${oldNowPlaying.album} - ${oldNowPlaying.song}`
+        : '';
 
-    this.setState({ nowPlaying: newNowPlaying })
+    this.setState({ nowPlaying: newNowPlaying });
 
     if (newTrack !== oldTrack) {
       this.setState({ scrolling: false });
@@ -128,10 +166,11 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
     clearInterval(this.longerInterval);
     this.longerInterval = window.setInterval(() => {
       if (refText.current && refWrapper.current) {
-        const isLonger = (refText.current.offsetWidth + 20) > refWrapper.current.offsetWidth;
+        const isLonger =
+          refText.current.offsetWidth + 20 > refWrapper.current.offsetWidth;
         this.setState({ isLonger });
       }
-    }, 1000)
+    }, 1000);
   }
 
   startScrollingInterval() {
@@ -144,7 +183,7 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
         classname: scrolling ? 'scrolling' : '',
         scrolling,
       }));
-    }, 5000)
+    }, 5000);
   }
 
   render() {
@@ -159,10 +198,9 @@ class NowPlayingWrapper extends React.Component<NowPlayingWrapperProps, NowPlayi
   }
 }
 
-
 const smart = connect(
   ({ router, spotify }: RootState) => ({ router, spotify }),
-  (dispatch) => ({}),
+  (dispatch) => ({})
 );
 
 export default smart(NowPlayingWrapper) as ConnectedComponent<any, any>;

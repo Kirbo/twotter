@@ -19,6 +19,9 @@ export interface ISpotifyState {
 
 export type SpotifyState = ISpotifyState;
 
+export const SpotifyTokenStatuses = ['initial', 'fetching', 'fetched'] as const;
+export type SpotifyTokenStatus = typeof SpotifyTokenStatuses[number];
+
 export interface SpotifySetting {
   id: uuid;
   accessToken: string;
@@ -28,6 +31,7 @@ export interface SpotifySetting {
   name: string;
   userId: string;
   images: any;
+  status: SpotifyTokenStatus;
   webhook?: uuid;
 }
 

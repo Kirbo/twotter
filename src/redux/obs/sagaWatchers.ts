@@ -30,6 +30,7 @@ export function* watchDisconnect() {
 export function* watchStreaming() {
   while (true) {
     yield take(ACTION_TYPES.STREAMING);
+    yield delay(100);
     yield call(streamingStatusWebhook);
   }
 }

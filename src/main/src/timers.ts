@@ -20,12 +20,13 @@ const timers: Intervals = {
 //   }, timers[name].time);
 // };
 
-
-export const startTimers = async (store: TwotterStore, callNow: boolean = true) => {
+export const startTimers = async (
+  store: TwotterStore,
+  callNow: boolean = true
+) => {
   await stopTimers();
   // startInterval('scenes', () => store.dispatch(requestScenes()), callNow);
 };
-
 
 export const stopTimers = async () => {
   return Object.keys(timers).forEach(async (name) => {

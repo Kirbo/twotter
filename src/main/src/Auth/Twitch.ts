@@ -6,7 +6,10 @@ import { getParameterByName } from '../Utils';
 import log from '../Logger';
 import store from '../../../redux/storeMain';
 import packageJson from '../../../../package.json';
-import { addAuthentication, refreshAuthentication } from '../../../redux/twitch/actions';
+import {
+  addAuthentication,
+  refreshAuthentication,
+} from '../../../redux/twitch/actions';
 import { TwitchSetting } from '../../../redux/twitch';
 
 const protocol = packageJson.product.Protocol;
@@ -20,9 +23,9 @@ export const generateConfig = (accessToken: string) => ({
     Authorization: `OAuth ${accessToken}`,
     Accept: 'application/vnd.twitchtv.v5+json',
   },
-})
+});
 
-export const handleTwitchAuth = (uri: string) => (
+export const handleTwitchAuth = (uri: string) =>
   new Promise((resolve, reject) => {
     try {
       const code = getParameterByName(uri, 'code');
@@ -30,11 +33,14 @@ export const handleTwitchAuth = (uri: string) => (
         const url = `${tokenApi}?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&client_secret=${process.env.TWITCH_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}`;
         axios
           .post(url)
-          .then(async response => {
+          .then(async (response) => {
             const { data } = response;
             const { access_token, refresh_token, expires_in } = data;
 
-            const me = await axios.get(`${api}/user`, generateConfig(access_token));
+            const me = await axios.get(
+              `${api}/user`,
+              generateConfig(access_token)
+            );
             const { _id, display_name, logo, bio, partnered } = me.data;
 
             const token = {
@@ -52,7 +58,7 @@ export const handleTwitchAuth = (uri: string) => (
             store.dispatch(addAuthentication(token));
             resolve(response);
           })
-          .catch(error => {
+          .catch((error) => {
             log.error(error);
             reject(error);
           });
@@ -63,16 +69,15 @@ export const handleTwitchAuth = (uri: string) => (
       log.error('handleTwitchAuth', error);
       reject(error);
     }
-  })
-)
+  });
 
-export const requestTwitchRefreshToken = (instance: TwitchSetting) => (
+export const requestTwitchRefreshToken = (instance: TwitchSetting) =>
   new Promise((resolve, reject) => {
     try {
       const url = `${tokenApi}?grant_type=refresh_token&refresh_token=${instance.refreshToken}&client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&client_secret=${process.env.TWITCH_OAUTH_CLIENT_SECRET}`;
       axios
         .post(url)
-        .then(response => {
+        .then((response) => {
           const { data } = response;
           const { access_token, expires_in } = data;
           const token = {
@@ -84,7 +89,7 @@ export const requestTwitchRefreshToken = (instance: TwitchSetting) => (
           store.dispatch(refreshAuthentication(token));
           resolve(response);
         })
-        .catch(error => {
+        .catch((error) => {
           log.error(error);
           reject(error);
         });
@@ -92,5 +97,4 @@ export const requestTwitchRefreshToken = (instance: TwitchSetting) => (
       log.error('handleSpotifyAuth', error);
       reject(error);
     }
-  })
-)
+  });

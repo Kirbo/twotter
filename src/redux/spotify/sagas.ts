@@ -19,7 +19,7 @@ export function* storageSave() {
 export function* songChangedWebhook() {
   const state: RootState = yield select();
   const { spotify, webhook: webhooksData, obs } = state;
-  const { nowPlaying, tokens } = spotify;
+  const { tokens } = spotify;
   const { webhooks } = webhooksData;
 
   if (
@@ -28,7 +28,7 @@ export function* songChangedWebhook() {
       obs.streaming.status
     )
   ) {
-    nowPlaying.forEach((np) => {
+    spotify.nowPlaying.forEach((np) => {
       const token = tokens.find((t) => t.id === np.tokenId);
       if (token) {
         const webhook = webhooks.find((w) => w.id === token.webhook);
@@ -42,8 +42,8 @@ export function* songChangedWebhook() {
   }
 }
 
-export function compareNowPlaying(current: NowPlayingState) {
-  const { spotify }: RootState = store.getState();
+export function compareNowPlaying(state: RootState, current: NowPlayingState) {
+  const { spotify } = state;
   const { tokens, nowPlaying: nowPlayingData = [] } = spotify;
 
   tokens.forEach((token) => {
@@ -52,12 +52,17 @@ export function compareNowPlaying(current: NowPlayingState) {
     if (
       (old?.isPlaying &&
         current.isPlaying &&
-        (old.artist !== current.artist ||
-          old.song !== current.song ||
-          old.album !== current.album ||
-          old.durationMs !== current.durationMs)) ||
+        (old?.artist !== current.artist ||
+          old?.song !== current.song ||
+          old?.album !== current.album ||
+          old?.durationMs !== current.durationMs)) ||
       (!old?.isPlaying && current.isPlaying)
     ) {
+      console.log(
+        `${current.artist} - ${current.song} (${current.album}) ${
+          current.durationMs / 1000
+        }sec`
+      );
       store.dispatch(songChanged(current));
     } else {
       store.dispatch(nowPlaying(current));
@@ -65,7 +70,7 @@ export function compareNowPlaying(current: NowPlayingState) {
   });
 }
 
-export function updateNowPlaying(instance: SpotifySetting) {
+export function updateNowPlaying(state: RootState, instance: SpotifySetting) {
   const { accessToken, expires } = instance;
   const config = {
     headers: {
@@ -73,7 +78,7 @@ export function updateNowPlaying(instance: SpotifySetting) {
     },
   } as AxiosRequestConfig;
 
-  if (moment(expires) < moment()) {
+  if (moment(expires) < moment() || instance.status === 'fetching') {
     return;
   }
 
@@ -97,7 +102,7 @@ export function updateNowPlaying(instance: SpotifySetting) {
           spotifyUrl: item.external_urls.spotify,
         };
 
-        compareNowPlaying(currentlyPlaying);
+        compareNowPlaying(state, currentlyPlaying);
       } else if (!data.is_playing) {
         const currentlyPlaying = {
           tokenId: instance.id,

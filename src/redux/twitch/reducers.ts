@@ -4,7 +4,10 @@ import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 import { TwitchState, TwitchSetting } from '.';
 
-export default (state: TwitchState = initialState, action: ReduxActionUpdate) => {
+export default (
+  state: TwitchState = initialState,
+  action: ReduxActionUpdate
+) => {
   const { type, payload } = action;
 
   const types = {
@@ -21,11 +24,16 @@ export default (state: TwitchState = initialState, action: ReduxActionUpdate) =>
     }),
     [ACTION_TYPES.RENAME_AUTHENTICATION]: (): TwitchState => ({
       ...state,
-      tokens: state.tokens.map((s: any): TwitchSetting => (s.id === payload.id ? { ...s, name: payload.name, } : s)),
+      tokens: state.tokens.map(
+        (s: any): TwitchSetting =>
+          s.id === payload.id ? { ...s, name: payload.name } : s
+      ),
     }),
     [ACTION_TYPES.REFRESH_AUTHENTICATION]: (): TwitchState => ({
       ...state,
-      tokens: state.tokens.map((s: any) => (s.id === payload.token.id ? { ...s, ...payload.token } : s)),
+      tokens: state.tokens.map((s: any) =>
+        s.id === payload.token.id ? { ...s, ...payload.token } : s
+      ),
     }),
   };
 

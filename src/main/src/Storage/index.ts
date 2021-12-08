@@ -15,7 +15,7 @@ class Storage {
       } else {
         resolve(undefined);
       }
-    })
+    });
   }
 
   get(key: string, fallback?: any) {
@@ -55,4 +55,4 @@ class Storage {
   }
 }
 
-export default new Storage()
+export default new Storage();

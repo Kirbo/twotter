@@ -4,7 +4,10 @@ import ACTION_TYPES from './actionTypes';
 import initialState from './initialState';
 import { SettingsState, SceneSetting } from '.';
 
-export default (state: SettingsState = initialState, action: ReduxActionUpdate) => {
+export default (
+  state: SettingsState = initialState,
+  action: ReduxActionUpdate
+) => {
   const { type, payload } = action;
 
   const types = {
@@ -21,11 +24,16 @@ export default (state: SettingsState = initialState, action: ReduxActionUpdate) 
     }),
     [ACTION_TYPES.REMOVE_SETTING]: (): SettingsState => ({
       ...state,
-      scenes: state.scenes.filter((s: any) => s.sceneName !== payload.setting.sceneName),
+      scenes: state.scenes.filter(
+        (s: any) => s.sceneName !== payload.setting.sceneName
+      ),
     }),
     [ACTION_TYPES.SAVE_SETTING]: (): SettingsState => ({
       ...state,
-      scenes: state.scenes.map((s: any): SceneSetting => s.sceneName === payload.setting.sceneName ? payload.setting : s),
+      scenes: state.scenes.map(
+        (s: any): SceneSetting =>
+          s.sceneName === payload.setting.sceneName ? payload.setting : s
+      ),
     }),
   };
 

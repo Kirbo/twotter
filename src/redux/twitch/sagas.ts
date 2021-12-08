@@ -13,7 +13,7 @@ export const generateConfig = (accessToken: string) => ({
     Authorization: `OAuth ${accessToken}`,
     Accept: 'application/vnd.twitchtv.v5+json',
   },
-})
+});
 
 export function* storageSave() {
   const store = yield select();
@@ -23,21 +23,20 @@ export function* storageSave() {
 export function* requestUpdateCategory(currentScene: string) {
   const { settings, twitch } = yield select();
   if (settings.scenes.find((s: any) => s.sceneName === currentScene)) {
-    const { category, twitchId } = settings.scenes.find((s: any) => s.sceneName === currentScene) || {};
-    const { accessToken, userId } = twitch.tokens.find((t: any) => t.id === twitchId) || {};
+    const { category, twitchId } =
+      settings.scenes.find((s: any) => s.sceneName === currentScene) || {};
+    const { accessToken, userId } =
+      twitch.tokens.find((t: any) => t.id === twitchId) || {};
 
     const payload = {
       channel: {
-        game: category
+        game: category,
       },
     };
 
     const url = `${api}/channels/${userId}`;
-    axios
-      .put(url, payload, generateConfig(accessToken))
-      .catch(error => {
-        log.error(error);
-      });
+    axios.put(url, payload, generateConfig(accessToken)).catch((error) => {
+      log.error(error);
+    });
   }
-
 }

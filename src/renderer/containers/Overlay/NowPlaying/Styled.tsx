@@ -1,8 +1,8 @@
 import styled, { css } from 'styled-components';
 
 interface WrapperProps {
-  isPlaying: boolean
-  hideEffect: string
+  isPlaying: boolean;
+  hideEffect: string;
 }
 
 export const Wrapper = styled.div`
@@ -22,20 +22,29 @@ export const Wrapper = styled.div`
     transition: background-color: 0.5s ease;
   }
 
-  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'slideDown' && css`
-    transition-delay: 5s;
-    transform: translateY(60px);
-  `}
+  ${({ isPlaying, hideEffect }: WrapperProps) =>
+    !isPlaying &&
+    hideEffect === 'slideDown' &&
+    css`
+      transition-delay: 5s;
+      transform: translateY(60px);
+    `}
 
-  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'slideUp' && css`
-    transition-delay: 5s;
-    transform: translateY(-60px);
-  `}
+  ${({ isPlaying, hideEffect }: WrapperProps) =>
+    !isPlaying &&
+    hideEffect === 'slideUp' &&
+    css`
+      transition-delay: 5s;
+      transform: translateY(-60px);
+    `}
 
-  ${({ isPlaying, hideEffect }: WrapperProps) => !isPlaying && hideEffect === 'fadeOut' && css`
-    transition-delay: 5s;
-    opacity: 0;
-  `}
+  ${({ isPlaying, hideEffect }: WrapperProps) =>
+    !isPlaying &&
+    hideEffect === 'fadeOut' &&
+    css`
+      transition-delay: 5s;
+      opacity: 0;
+    `}
 
   & * {
     line-height: 1;
@@ -65,4 +74,4 @@ export const Text = styled.div`
     transition: transform 0s !important;
     transform: translateX(0);
   }
-`
+`;
