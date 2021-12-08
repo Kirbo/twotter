@@ -29,9 +29,7 @@ export function* refreshTokenInterval() {
     const state: RootState = yield select();
     const { spotify } = state;
     spotify.tokens.forEach((instance: SpotifySetting) => {
-      if (
-        moment(instance.expires) < moment().add({ minutes: 59, seconds: 5 })
-      ) {
+      if (moment(instance.expires) < moment().add({ minutes: 5, seconds: 5 })) {
         requestSpotifyRefreshToken(instance);
       }
     });
