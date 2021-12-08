@@ -24,8 +24,8 @@ cache:
   cache:
     policy: pull
     paths: []
-  dependencies:
-    - dependencies
+  # dependencies:
+  #   - dependencies
   artifacts:
     expire_in: 1 week
     paths:
@@ -42,19 +42,19 @@ stages:
   - release
 
 ###### JOBS ###################################################################
-dependencies:
-  <<: *general
-  stage: install
-  cache:
-    policy: pull-push
-    paths:
-      - node_modules
-  artifacts:
-    expire_in: 1 week
-    paths:
-      - node_modules
-  script:
-    - yarn install
+# dependencies:
+#   <<: *general
+#   stage: install
+#   cache:
+#     policy: pull-push
+#     paths:
+#       - node_modules
+#   artifacts:
+#     expire_in: 1 week
+#     paths:
+#       - node_modules
+#   script:
+#     - yarn install
 
 # mac:
 #   <<: *release-common
@@ -74,5 +74,5 @@ dependencies:
 windows:
   <<: *release-common
   script:
-    - rm -rf dist
+    - yarn
     - yarn dist:win
