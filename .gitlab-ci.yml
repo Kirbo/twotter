@@ -74,4 +74,5 @@ dependencies:
 windows:
   <<: *release-common
   script:
+    - rm -rf dist
     - yarn dist:win
