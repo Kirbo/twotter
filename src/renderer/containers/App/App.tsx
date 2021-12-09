@@ -1,11 +1,11 @@
-import React from 'react';
-import { Provider } from 'react-redux';
-import { Switch, Route } from 'react-router';
-import { ConnectedRouter } from 'connected-react-router';
+import React from 'react'
+import { Provider } from 'react-redux'
+import { Switch, Route } from 'react-router'
+import { ConnectedRouter } from 'connected-react-router'
 
-import '../../antd.less';
+import '../../antd.less'
 
-import AppLayout from '../../components/AppLayout';
+import AppLayout from '../../components/AppLayout'
 
 const App: React.FunctionComponent<{ store: any; history: any }> = ({
   store,
@@ -18,6 +18,6 @@ const App: React.FunctionComponent<{ store: any; history: any }> = ({
       </Switch>
     </ConnectedRouter>
   </Provider>
-);
+)
 
-export default App;
+export default App

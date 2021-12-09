@@ -1,14 +1,14 @@
-import { ReduxActionUpdate } from 'twotter';
+import { ReduxActionUpdate } from 'twotter'
 
-import ACTION_TYPES from './actionTypes';
-import initialState from './initialState';
-import { DiscordState, DiscordSetting, DiscordRefreshToken } from '.';
+import ACTION_TYPES from './actionTypes'
+import initialState from './initialState'
+import { DiscordState, DiscordSetting, DiscordRefreshToken } from '.'
 
 export default (
   state: DiscordState = initialState,
   action: ReduxActionUpdate
 ) => {
-  const { type, payload } = action;
+  const { type, payload } = action
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): DiscordState => ({
@@ -36,7 +36,7 @@ export default (
           s.id === payload.token.id ? { ...s, ...payload.token } : s
       ),
     }),
-  };
+  }
 
-  return (types[type] ? types[type]() : state) as DiscordState;
-};
+  return (types[type] ? types[type]() : state) as DiscordState
+}

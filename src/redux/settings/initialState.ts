@@ -1,4 +1,4 @@
-import { SettingsState, ServerState } from '.';
+import { SettingsState, ServerState } from '.'
 
 const initial = {
   server: {
@@ -8,6 +8,6 @@ const initial = {
     password: undefined,
   } as ServerState,
   scenes: [] as any,
-};
+}
 
-export default initial as SettingsState;
+export default initial as SettingsState

@@ -1,16 +1,29 @@
 module.exports = {
   /* your base configuration of choice */
-  extends: 'eslint:recommended',
+  plugins: ['@typescript-eslint'],
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    'prettier',
+  ],
 
-  parser: 'babel-eslint',
+  parser: '@typescript-eslint/parser',
   parserOptions: {
-    sourceType: 'module'
-  },
-  env: {
-    browser: true,
-    node: true
+    ecmaVersion: 12,
+    sourceType: 'module',
   },
   globals: {
-    __static: true
-  }
+    __static: true,
+  },
+  rules: {
+    '@typescript-eslint/no-unused-vars': 'error',
+    // to enforce using type for object type definitions, can be type or interface
+    '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+    quotemark: [true, 'single', 'avoid-escape'],
+  },
+
+  env: {
+    browser: true,
+    es2021: true,
+  },
 }

@@ -1,7 +1,7 @@
-import { Layout } from 'antd';
-import React from 'react';
-import AppHeader from '../AppHeader';
-import AppRouter from '../AppRouter';
+import { Layout } from 'antd'
+import React from 'react'
+import AppHeader from '../AppHeader'
+import AppRouter from '../AppRouter'
 
 export const AppLayout = () => (
   <Layout>
@@ -10,6 +10,6 @@ export const AppLayout = () => (
       <AppRouter />
     </Layout>
   </Layout>
-);
+)
 
-export default AppLayout;
+export default AppLayout

@@ -1,3 +1,3 @@
-import { Middleware } from 'redux';
+import { Middleware } from 'redux'
 
-export function electronEnhancer(overrides: any): Middleware;
+export function electronEnhancer(overrides: any): Middleware

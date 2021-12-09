@@ -1,19 +1,19 @@
-import axios from 'axios';
-import OBSWebSocket from 'obs-websocket-js';
-import { put, select } from 'redux-saga/effects';
-import { RootState } from 'twotter';
-import { connectionStatus, recordingStatus, streamingStatus } from '.';
-import log from '../../main/src/Logger';
-import store from '../storeMain';
-import { WebhookHooks } from '../webhook';
-import * as connection from './actions/connection';
-import * as scenes from './actions/scenes';
-import * as status from './actions/status';
+import axios from 'axios'
+import OBSWebSocket from 'obs-websocket-js'
+import { put, select } from 'redux-saga/effects'
+import { RootState } from 'twotter'
+import { connectionStatus, recordingStatus, streamingStatus } from '.'
+import log from '../../main/src/Logger'
+import store from '../storeMain'
+import { WebhookHooks } from '../webhook'
+import * as connection from './actions/connection'
+import * as scenes from './actions/scenes'
+import * as status from './actions/status'
 
-const obs = new OBSWebSocket();
+const obs = new OBSWebSocket()
 
 export function* requestConnect() {
-  const { settings } = yield select();
+  const { settings } = yield select()
 
   obs
     // Connection events
@@ -46,7 +46,10 @@ export function* requestConnect() {
         status.updateStreaming({ status: streamingStatus.STOPPED })
       )
     )
-    .on('StreamStatus', (data) => updateStream(data))
+    .on('StreamStatus', data => {
+      console.log('data', data)
+      return updateStream(data)
+    })
 
     // Status events - recording
     .on('RecordingStarting', () =>
@@ -86,7 +89,7 @@ export function* requestConnect() {
     .on('SceneCollectionChanged', () => store.dispatch(scenes.requestScenes()))
     .on('SceneCollectionListChanged', () =>
       store.dispatch(scenes.requestScenes())
-    );
+    )
 
   obs
     .connect({
@@ -94,18 +97,18 @@ export function* requestConnect() {
       password: settings.server.password,
     })
     .then(() => {
-      store.dispatch(status.requestStreamingStatus());
+      store.dispatch(status.requestStreamingStatus())
       store.dispatch(
         connection.updateConnectionState({ status: connectionStatus.CONNECTED })
-      );
-      store.dispatch(scenes.requestScenes());
+      )
+      store.dispatch(scenes.requestScenes())
     })
-    .catch((error) => {
-      log.error('error', error);
+    .catch(error => {
+      log.error('error', error)
       store.dispatch(
         connection.updateConnectionState({ status: connectionStatus.ERROR })
-      );
-    });
+      )
+    })
 }
 
 const updateStream = (data: any) => {
@@ -126,7 +129,7 @@ const updateStream = (data: any) => {
     outputTotalFrames,
     renderMissedFrames,
     renderTotalFrames,
-  }: any = data;
+  }: any = data
 
   store.dispatch(
     status.updateStats({
@@ -147,26 +150,26 @@ const updateStream = (data: any) => {
       renderMissedFrames,
       renderTotalFrames,
     })
-  );
-};
+  )
+}
 
 export function* requestDisconnect() {
-  obs.disconnect();
+  obs.disconnect()
   yield put(
     connection.updateConnectionState({ status: connectionStatus.DISCONNECTED })
-  );
+  )
 }
 
 export function requestScenes() {
   obs.sendCallback('GetSceneList', (error, data: any) => {
     if (error) {
-      log.error('error', error);
-      return;
+      log.error('error', error)
+      return
     }
 
-    store.dispatch(scenes.updateCurrentScene(data.currentScene));
-    store.dispatch(scenes.updateScenes(data.scenes));
-  });
+    store.dispatch(scenes.updateCurrentScene(data.currentScene))
+    store.dispatch(scenes.updateScenes(data.scenes))
+  })
 }
 
 export function requestAddNowPlayingToObs() {
@@ -177,27 +180,27 @@ export function requestAddNowPlayingToObs() {
     width: 500,
     height: 56,
     render: true,
-  };
+  }
 
   obs.sendCallback(
     'SetBrowserSourceProperties',
     payload,
     (error, data: any) => {
       if (error) {
-        log.error('error', error);
-        return;
+        log.error('error', error)
+        return
       }
 
-      console.log('data', data);
+      console.log('data', data)
     }
-  );
+  )
 }
 
 export function requestStreamingStatus() {
   obs.sendCallback('GetStreamingStatus', (error, data: any) => {
     if (error) {
-      log.error('error', error);
-      return;
+      log.error('error', error)
+      return
     }
 
     const {
@@ -206,31 +209,37 @@ export function requestStreamingStatus() {
       recordingPaused,
       streamTimecode = '00:00:00.000',
       recTimecode = '00:00:00.000',
-    } = data;
+    } = data
 
     const getRecordingStatus = () => {
       if (recordingPaused) {
-        return recordingStatus.PAUSED;
+        return recordingStatus.PAUSED
       } else if (recording) {
-        return recordingStatus.STARTED;
+        return recordingStatus.STARTED
       }
 
-      return recordingStatus.STOPPED;
-    };
+      return recordingStatus.STOPPED
+    }
 
     const newRecordingStatus = {
       status: getRecordingStatus(),
       timecode: recTimecode,
-    };
+    }
 
     const newStreamingStatus = {
       status: streaming ? streamingStatus.STARTED : streamingStatus.STOPPED,
       timecode: streamTimecode,
-    };
+    }
 
-    store.dispatch(status.updateRecording(newRecordingStatus));
-    store.dispatch(status.updateStreaming(newStreamingStatus));
-  });
+    const { obs: oobs }: RootState = store.getState()
+
+    if (JSON.stringify(oobs.recording) !== JSON.stringify(newRecordingStatus)) {
+      store.dispatch(status.updateRecording(newRecordingStatus))
+    }
+    if (JSON.stringify(oobs.streaming) !== JSON.stringify(newStreamingStatus)) {
+      store.dispatch(status.updateStreaming(newStreamingStatus))
+    }
+  })
 }
 
 export function requestSwitchScene(sceneName: string) {
@@ -239,62 +248,69 @@ export function requestSwitchScene(sceneName: string) {
     { 'scene-name': sceneName },
     (error, data: any) => {
       if (error) {
-        log.error('error', error);
-        return;
+        log.error('error', error)
+        return
       }
     }
-  );
+  )
 }
 
 export function* streamingStatusWebhook() {
-  const state: RootState = yield select();
-  const { webhook: webhooksData, settings } = state;
-  const { webhooks } = webhooksData;
-  const { currentScene, streaming } = state.obs;
+  const state: RootState = yield select()
+  const { webhook: webhooksData, settings } = state
+  const { webhooks } = webhooksData
+  const { currentScene, streaming } = state.obs
 
   if (
     state.obs.connection.status === connectionStatus.CONNECTED &&
     [streamingStatus.STARTING].includes(streaming.status)
   ) {
-    webhooks.forEach((webhook) => {
+    webhooks.forEach(webhook => {
       if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
         const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
-        );
+        )
 
         const content = scene
           ? `Stream starting, going to play ${scene.category}\nhttps://twitch.tv/kirbowned`
-          : `Stream starting\nhttps://twitch.tv/kirbowned`;
+          : `Stream starting\nhttps://twitch.tv/kirbowned`
+
         axios.post(webhook.url, {
           content,
-        });
+        })
+
+        // console.log('content', content);
       }
-    });
+    })
   }
 }
 
 export function* switchingSceneWebhook() {
-  const state: RootState = yield select();
-  const { webhook: webhooksData, settings } = state;
-  const { webhooks } = webhooksData;
-  const { currentScene, streaming } = state.obs;
+  const state: RootState = yield select()
+  const { webhook: webhooksData, settings } = state
+  const { webhooks } = webhooksData
+  const { currentScene, streaming } = state.obs
 
   if (
     state.obs.connection.status === connectionStatus.CONNECTED &&
     [streamingStatus.STARTED].includes(streaming.status)
   ) {
-    webhooks.forEach((webhook) => {
+    webhooks.forEach(webhook => {
       if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
         const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
-        );
+        )
 
         if (scene) {
+          const content = `Going to play ${scene.category} <https://twitch.tv/kirbowned>`
+
           axios.post(webhook.url, {
-            content: `Going to play ${scene.category} <https://twitch.tv/kirbowned>`,
-          });
+            content,
+          })
+
+          // console.log('content', content);
         }
       }
-    });
+    })
   }
 }

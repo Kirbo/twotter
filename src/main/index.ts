@@ -1,140 +1,140 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
-import 'source-map-support/register';
+import { app, BrowserWindow, ipcMain } from 'electron'
+import 'source-map-support/register'
 
-import log from './src/Logger';
+import log from './src/Logger'
 
-import { createMainWindow, allowQuit } from './src/BrowserWindow';
-import MenuBuilder from './src/MenuBuilder';
-import { createTray } from './src/Tray';
-import { watchPowerStates } from './src/PowerMonitor';
-import { handleOpenUrl } from './src/OpenUrl';
+import { createMainWindow, allowQuit } from './src/BrowserWindow'
+import MenuBuilder from './src/MenuBuilder'
+import { createTray } from './src/Tray'
+import { watchPowerStates } from './src/PowerMonitor'
+import { handleOpenUrl } from './src/OpenUrl'
 
-import store from '../redux/storeMain';
-import rootSaga from '../redux/rootSaga';
-import { openOBS } from './src/OBS';
+import store from '../redux/storeMain'
+import rootSaga from '../redux/rootSaga'
+import { openOBS } from './src/OBS'
 
-store.runSaga(rootSaga);
+store.runSaga(rootSaga)
 
-let mainWindow: BrowserWindow;
-let quit = false;
+let mainWindow: BrowserWindow
+let quit = false
 
 const isDevelopment =
-  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
+  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true'
 
 const showDock = () => {
   if (app.dock) {
-    app.dock.show();
+    app.dock.show()
   }
-};
+}
 
 const createWindow = async () => {
-  mainWindow = createMainWindow();
+  mainWindow = createMainWindow()
   if (isDevelopment) {
-    mainWindow.webContents.openDevTools();
+    mainWindow.webContents.openDevTools()
   }
-};
+}
 
 const handleOpen = () => {
   if (mainWindow) {
     if (mainWindow.isMinimized()) {
-      mainWindow.restore();
+      mainWindow.restore()
     }
-    mainWindow.show();
-    mainWindow.focus();
+    mainWindow.show()
+    mainWindow.focus()
   } else {
-    createWindow();
+    createWindow()
   }
-};
+}
 
 const handleQuit = () => {
-  quit = true;
-  allowQuit(true);
-  app.quit();
-};
+  quit = true
+  allowQuit(true)
+  app.quit()
+}
 
 const handleCreateWindow = async () => {
-  watchPowerStates();
-  await createTray(mainWindow, handleOpen, handleQuit);
-  showDock();
-  await createWindow();
-  const menuBuilder = new MenuBuilder(mainWindow);
-  menuBuilder.buildMenu();
-};
+  watchPowerStates()
+  await createTray(mainWindow, handleOpen, handleQuit)
+  showDock()
+  await createWindow()
+  const menuBuilder = new MenuBuilder(mainWindow)
+  menuBuilder.buildMenu()
+}
 
 const showOrCreateWindow = () => {
   if (mainWindow) {
     if (mainWindow.isMinimized()) {
-      mainWindow.restore();
+      mainWindow.restore()
     }
-    mainWindow.focus();
-    showDock();
+    mainWindow.focus()
+    showDock()
   } else {
-    createWindow();
+    createWindow()
   }
-};
+}
 
 const onOpenUrl = (uri: string) => {
   handleOpenUrl(uri)
-    .then((response) => {
+    .then(response => {
       if (response) {
-        showOrCreateWindow();
+        showOrCreateWindow()
       }
     })
-    .catch((error) => {
-      log.error(error);
-    });
-};
+    .catch(error => {
+      log.error(error)
+    })
+}
 
-const gotTheLock = app.requestSingleInstanceLock();
+const gotTheLock = app.requestSingleInstanceLock()
 
 if (!gotTheLock) {
-  app.quit();
+  app.quit()
 } else {
   app
     .on('activate', () => {
-      showDock();
+      showDock()
       if (mainWindow === null) {
-        handleCreateWindow();
+        handleCreateWindow()
       } else {
-        mainWindow.show();
+        mainWindow.show()
       }
     })
     .on('ready', () => {
-      handleCreateWindow();
+      handleCreateWindow()
     })
     .on('second-instance', async (event, argv, cwd) => {
-      event.preventDefault();
-      onOpenUrl(argv.slice(-1)[0]);
+      event.preventDefault()
+      onOpenUrl(argv.slice(-1)[0])
     })
     .on('open-url', async (event, uri) => {
-      event.preventDefault();
-      onOpenUrl(uri);
+      event.preventDefault()
+      onOpenUrl(uri)
     })
     .on('open-file', (event, uri) => {
-      event.preventDefault();
-      log.info('open-file uri', uri);
+      event.preventDefault()
+      log.info('open-file uri', uri)
     })
-    .on('will-quit', (event) => {
+    .on('will-quit', event => {
       if (!quit) {
-        event.preventDefault();
+        event.preventDefault()
 
         if (mainWindow) {
-          mainWindow.hide();
+          mainWindow.hide()
         }
       }
-    });
+    })
 }
 
 ipcMain
   .on('renderer-reload', (event: any) => {
-    delete require.cache[require.resolve('../redux/rootReducer')];
-    store.replaceReducer(require('../redux/rootReducer'));
+    delete require.cache[require.resolve('../redux/rootReducer')]
+    store.replaceReducer(require('../redux/rootReducer'))
 
-    delete require.cache[require.resolve('../redux/rootSaga')];
-    store.runSaga(require('../redux/rootSaga'));
+    delete require.cache[require.resolve('../redux/rootSaga')]
+    store.runSaga(require('../redux/rootSaga'))
 
-    event.returnValue = true;
+    event.returnValue = true
   })
   .on('open-obs', (event: any) => {
-    openOBS();
-  });
+    openOBS()
+  })

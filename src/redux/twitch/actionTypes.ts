@@ -1,8 +1,8 @@
-import { ScopedActions } from 'twotter';
+import { ScopedActions } from 'twotter'
 
-import { scopeActions } from '../helper';
+import { scopeActions } from '../helper'
 
-export const SCOPE = 'twitch';
+export const SCOPE = 'twitch'
 
 const ACTIONS = {
   INITIAL: 'INITIAL',
@@ -10,6 +10,6 @@ const ACTIONS = {
   REMOVE_AUTHENTICATION: 'REMOVE-AUTHENTICATION',
   RENAME_AUTHENTICATION: 'RENAME-AUTHENTICATION',
   REFRESH_AUTHENTICATION: 'REFRESH-AUTHENTICATION',
-};
+}
 
-export default scopeActions(SCOPE, ACTIONS) as ScopedActions;
+export default scopeActions(SCOPE, ACTIONS) as ScopedActions

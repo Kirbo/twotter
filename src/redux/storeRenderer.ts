@@ -1,47 +1,55 @@
-import { ReduxActionUpdate } from 'twotter';
+import { routerMiddleware } from 'connected-react-router'
+import {
+  forwardToMainWithParams,
+  getInitialStateRenderer,
+  replayActionRenderer,
+} from 'electron-redux'
+import { createHashHistory } from 'history'
+import { applyMiddleware, compose, createStore } from 'redux'
+import thunk from 'redux-thunk'
+import { RootState } from 'twotter'
+import { rootReducerRenderer } from './rootReducer'
 
-import { createHashHistory } from 'history';
-import { applyMiddleware, compose, createStore } from 'redux';
-import { routerMiddleware } from 'connected-react-router';
-import thunk from 'redux-thunk';
-import { electronEnhancer } from 'redux-electron-store';
-
-import { rootReducerRenderer } from './rootReducer';
-
-export const history: any = createHashHistory({ hashType: 'slash' });
+export const history: any = createHashHistory({ hashType: 'slash' })
 
 declare global {
   // tslint:disable-next-line:interface-name
   interface Window {
-    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose
   }
 }
 
-const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+const initialState: RootState = getInitialStateRenderer()
+
+const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
 // const composeEnhancer = compose;
 
-const configureStore = (initialState: object = {}) => {
+const configureStore = () => {
   const enhancer: any = composeEnhancer(
-    applyMiddleware(routerMiddleware(history), thunk),
-    electronEnhancer({
-      dispatchProxy: (a: ReduxActionUpdate) => store.dispatch(a),
-      actionFilter: (action: any) => action.type !== '@@router/LOCATION_CHANGE',
-    })
-  );
+    applyMiddleware(
+      forwardToMainWithParams({
+        blacklist: [/^@@/],
+      }),
+      routerMiddleware(history),
+      thunk
+    )
+  )
 
   const store = createStore(
     rootReducerRenderer(history),
     initialState,
     enhancer
-  );
+  )
+
+  replayActionRenderer(store)
 
   if (module.hot) {
     module.hot.accept('./rootReducer.ts', () => {
-      store.replaceReducer(rootReducerRenderer(history));
-    });
+      store.replaceReducer(rootReducerRenderer(history))
+    })
   }
 
-  return store;
-};
+  return store
+}
 
-export default configureStore();
+export default configureStore()

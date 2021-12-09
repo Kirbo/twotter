@@ -1,14 +1,14 @@
-import { ReduxActionUpdate } from 'twotter';
+import { ReduxActionUpdate } from 'twotter'
 
-import ACTION_TYPES from './actionTypes';
-import initialState from './initialState';
-import { SettingsState, SceneSetting } from '.';
+import ACTION_TYPES from './actionTypes'
+import initialState from './initialState'
+import { SettingsState, SceneSetting } from '.'
 
 export default (
   state: SettingsState = initialState,
   action: ReduxActionUpdate
 ) => {
-  const { type, payload } = action;
+  const { type, payload } = action
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): SettingsState => ({
@@ -35,7 +35,7 @@ export default (
           s.sceneName === payload.setting.sceneName ? payload.setting : s
       ),
     }),
-  };
+  }
 
-  return (types[type] ? types[type]() : state) as SettingsState;
-};
+  return (types[type] ? types[type]() : state) as SettingsState
+}

@@ -1,26 +1,26 @@
-import { uuid } from 'twotter';
+import { uuid } from 'twotter'
 
 export interface IServerState {
-  host: string;
-  port: number;
-  password?: string;
+  host: string
+  port: number
+  password?: string
 }
 
-export type ServerState = IServerState;
+export type ServerState = IServerState
 
 export interface ISettingsState {
-  server: ServerState;
-  scenes: SceneSetting[];
+  server: ServerState
+  scenes: SceneSetting[]
 }
 
-export type SettingsState = ISettingsState;
+export type SettingsState = ISettingsState
 
 export interface ISceneSetting {
-  twitchId: uuid;
-  sceneName: string;
-  category: string;
+  twitchId: uuid
+  sceneName: string
+  category: string
 }
 
-export type SceneSetting = ISceneSetting;
+export type SceneSetting = ISceneSetting
 
-export * from './actions';
+export * from './actions'

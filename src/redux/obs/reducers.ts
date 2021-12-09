@@ -1,10 +1,10 @@
-import { ReduxActionUpdate } from 'twotter';
-import { OBSState } from '.';
-import ACTION_TYPES from './actionTypes';
-import initialState from './initialState';
+import { ReduxActionUpdate } from 'twotter'
+import { OBSState } from '.'
+import ACTION_TYPES from './actionTypes'
+import initialState from './initialState'
 
 export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
-  const { type, payload } = action;
+  const { type, payload } = action
 
   const types = {
     // Initial
@@ -72,7 +72,7 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
       ...state,
       currentScene: payload.currentScene,
     }),
-  };
+  }
 
-  return (types[type] ? types[type]() : state) as OBSState;
-};
+  return (types[type] ? types[type]() : state) as OBSState
+}

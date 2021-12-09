@@ -1,4 +1,4 @@
-import { TwotterStore, Intervals } from 'twotter';
+import { TwotterStore, Intervals } from 'twotter'
 
 // import constants from '../constants';
 // import { request as requestScenes } from '../../redux/scenes';
@@ -8,7 +8,7 @@ const timers: Intervals = {
   //   event: null,
   //   time: constants.intervals.scenes.default,
   // },
-};
+}
 
 // const startInterval = (name: string, callback: () => void, callNow: boolean = true) => {
 //   if (callNow) {
@@ -24,12 +24,12 @@ export const startTimers = async (
   store: TwotterStore,
   callNow: boolean = true
 ) => {
-  await stopTimers();
+  await stopTimers()
   // startInterval('scenes', () => store.dispatch(requestScenes()), callNow);
-};
+}
 
 export const stopTimers = async () => {
-  return Object.keys(timers).forEach(async (name) => {
-    clearInterval(timers[name].event);
-  });
-};
+  return Object.keys(timers).forEach(async name => {
+    clearInterval(timers[name].event)
+  })
+}

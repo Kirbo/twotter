@@ -1,47 +1,47 @@
-import { BrowserWindow } from 'electron';
-import * as path from 'path';
-import { format as formatUrl } from 'url';
-import packageJson from '../../../../package.json';
-import constants from '../../constants';
-import log from '../Logger';
-import storage from '../Storage';
+import { BrowserWindow } from 'electron'
+import * as path from 'path'
+import { format as formatUrl } from 'url'
+import packageJson from '../../../../package.json'
+import constants from '../../constants'
+import log from '../Logger'
+import storage from '../Storage'
 
-let saveWindowSettingsTimeout: any = null;
-let window: any = null;
-let quit: boolean = false;
+let saveWindowSettingsTimeout: any = null
+let window: any = null
+let quit: boolean = false
 
 const isDevelopment =
-  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true';
+  process.env.NODE_ENV !== 'production' || process.env.DEBUG_PROD === 'true'
 
 const saveWindowSettings =
   (key: string = 'windowSettings', win: BrowserWindow) =>
   () => {
-    clearTimeout(saveWindowSettingsTimeout);
+    clearTimeout(saveWindowSettingsTimeout)
     saveWindowSettingsTimeout = setTimeout(async () => {
-      const windowSettings = storage.get(key) || ({} as any);
-      const position = win.getPosition();
-      const size = win.getSize();
+      const windowSettings = storage.get(key) || ({} as any)
+      const position = win.getPosition()
+      const size = win.getSize()
 
       storage.set(key, {
         ...windowSettings,
         position,
         size,
-      });
-    }, 250);
-  };
+      })
+    }, 250)
+  }
 
 export const createMainWindow = () => {
   const defaultWindowSettings = {
     position: [constants.position.default.x, constants.position.default.y],
     size: [constants.sizes.default.width, constants.sizes.default.height],
-  };
+  }
   const windowSettings = storage.get(
     'windowSettings',
     defaultWindowSettings
-  ) as any;
+  ) as any
 
-  const [x, y] = windowSettings.position;
-  const [width, height] = windowSettings.size;
+  const [x, y] = windowSettings.position
+  const [width, height] = windowSettings.size
 
   window = new BrowserWindow({
     minWidth: constants.sizes.minimum.width,
@@ -56,10 +56,10 @@ export const createMainWindow = () => {
     webPreferences: {
       nodeIntegration: true,
     },
-  });
+  })
 
   if (isDevelopment) {
-    window.loadURL(`http://localhost:${process.env.ELECTRON_WEBPACK_WDS_PORT}`);
+    window.loadURL(`http://localhost:${process.env.ELECTRON_WEBPACK_WDS_PORT}`)
   } else {
     window.loadURL(
       formatUrl({
@@ -67,36 +67,36 @@ export const createMainWindow = () => {
         protocol: 'file',
         slashes: true,
       })
-    );
+    )
   }
 
   window
     .once('ready-to-show', async () => {
-      window.show();
+      window.show()
     })
     .on('move', saveWindowSettings('windowSettings', window))
     .on('resize', saveWindowSettings('windowSettings', window))
     .on('close', (event: Event) => {
       if (!quit) {
-        event.preventDefault();
-        window.hide();
-        window.webContents.closeDevTools();
+        event.preventDefault()
+        window.hide()
+        window.webContents.closeDevTools()
       }
     })
     .on('closed', (event: Event) => {
-      event.preventDefault();
-      return false;
-    });
+      event.preventDefault()
+      return false
+    })
 
   window.webContents.on('devtools-opened', () => {
-    window.focus();
+    window.focus()
     setImmediate(() => {
-      window.focus();
-    });
-  });
+      window.focus()
+    })
+  })
 
   // if (isDevelopment) {
-  require('devtron').install();
+  require('devtron').install()
 
   window.webContents.on('did-finish-load', () => {
     const {
@@ -105,24 +105,24 @@ export const createMainWindow = () => {
       REDUX_DEVTOOLS,
       REACT_PERF,
       APOLLO_DEVELOPER_TOOLS,
-    } = require('electron-devtools-installer');
+    } = require('electron-devtools-installer')
 
-    [
+    ;[
       REACT_DEVELOPER_TOOLS,
       REDUX_DEVTOOLS,
       REACT_PERF,
       APOLLO_DEVELOPER_TOOLS,
-    ].forEach((extension) => {
+    ].forEach(extension => {
       installExtension(extension).catch((err: Error) =>
         log.error('An error occurred: ', err)
-      );
-    });
-  });
+      )
+    })
+  })
   // }
 
-  return window;
-};
+  return window
+}
 
 export const allowQuit = (allowed: boolean = false) => {
-  quit = allowed;
-};
+  quit = allowed
+}

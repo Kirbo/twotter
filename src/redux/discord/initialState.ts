@@ -1,7 +1,7 @@
-import { DiscordState } from '.';
+import { DiscordState } from '.'
 
 const initial = {
   tokens: [],
-};
+}
 
-export default initial as DiscordState;
+export default initial as DiscordState

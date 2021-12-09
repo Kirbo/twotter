@@ -1,7 +1,7 @@
-import { ScopedActions } from 'twotter';
-import { scopeActions } from '../helper';
+import { ScopedActions } from 'twotter'
+import { scopeActions } from '../helper'
 
-export const SCOPE = 'spotify';
+export const SCOPE = 'spotify'
 
 const ACTIONS = {
   INITIAL: 'INITIAL',
@@ -14,6 +14,6 @@ const ACTIONS = {
   NOW_PLAYING: 'NOW-PLAYING',
   SONG_CHANGED: 'SONG-CHANGED',
   SET_INTERVAL: 'SET-INTERVAL',
-};
+}
 
-export default scopeActions(SCOPE, ACTIONS) as ScopedActions;
+export default scopeActions(SCOPE, ACTIONS) as ScopedActions

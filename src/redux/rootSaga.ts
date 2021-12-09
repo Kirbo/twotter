@@ -1,6 +1,6 @@
-import { all } from 'redux-saga/effects';
-import { watchSettings as watchDiscordSettings } from './discord/sagaWatchers';
-import { requestConnect } from './obs/sagas';
+import { all } from 'redux-saga/effects'
+import { watchSettings as watchDiscordSettings } from './discord/sagaWatchers'
+import { requestConnect } from './obs/sagas'
 import {
   watchConnect,
   watchDisconnect,
@@ -8,21 +8,21 @@ import {
   watchRequestStreamingStatus,
   watchStreaming,
   watchSwitchScene,
-} from './obs/sagaWatchers';
-import { watchPowerState } from './powerState/sagaWatchers';
-import { watchSettings } from './settings/sagaWatchers';
+} from './obs/sagaWatchers'
+import { watchPowerState } from './powerState/sagaWatchers'
+import { watchSettings } from './settings/sagaWatchers'
 import {
   refreshTokenInterval as refreshTokenIntervalSpotify,
   watchNowPlaying,
   watchSettings as watchSpotifySettings,
   watchSongChanged,
-} from './spotify/sagaWatchers';
+} from './spotify/sagaWatchers'
 import {
   refreshTokenInterval as refreshTokenIntervalTwitch,
   watchSceneChanges,
   watchSettings as watchTwitchSettings,
-} from './twitch/sagaWatchers';
-import { watchSettings as watchWebhookSettings } from './webhook/sagaWatchers';
+} from './twitch/sagaWatchers'
+import { watchSettings as watchWebhookSettings } from './webhook/sagaWatchers'
 
 export default function* root() {
   yield all([
@@ -52,5 +52,5 @@ export default function* root() {
     watchStreaming(),
 
     requestConnect(),
-  ]);
+  ])
 }

@@ -4,4 +4,4 @@ export default {
   STREAMING: 'STREAMING',
   RECORDING: 'RECORDING',
   UPDATE_STATS: 'UPDATE-STATS',
-};
+}

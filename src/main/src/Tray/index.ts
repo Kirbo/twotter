@@ -1,9 +1,9 @@
-import { Tray, nativeImage, systemPreferences, Menu } from 'electron';
-import path from 'path';
+import { Tray, nativeImage, systemPreferences, Menu } from 'electron'
+import path from 'path'
 
-import packageJson from '../../../../package.json';
+import packageJson from '../../../../package.json'
 
-let tray: any | null = null;
+let tray: any | null = null
 
 export const createTray = async (
   mainWindow: any,
@@ -17,18 +17,18 @@ export const createTray = async (
       'icons',
       'fill',
       'icon_16x16.png'
-    );
+    )
 
   if (process.platform === 'darwin') {
     systemPreferences.subscribeNotification(
       'AppleInterfaceThemeChangedNotification',
       () => {
-        tray.setImage(getIcon());
+        tray.setImage(getIcon())
       }
-    );
+    )
   }
 
-  tray = new Tray(nativeImage.createFromPath(getIcon()));
+  tray = new Tray(nativeImage.createFromPath(getIcon()))
 
   const contextMenu = Menu.buildFromTemplate([
     {
@@ -39,17 +39,17 @@ export const createTray = async (
       label: 'Quit',
       click: () => handleQuit(),
     },
-  ]);
+  ])
 
   const trayToggle = () => {
     if (mainWindow) {
-      mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show();
+      mainWindow.isVisible() ? mainWindow.hide() : mainWindow.show()
     } else {
-      handleOpen();
+      handleOpen()
     }
-  };
+  }
 
-  tray.setToolTip(packageJson.productName);
-  tray.setContextMenu(contextMenu);
-  tray.on('click', trayToggle);
-};
+  tray.setToolTip(packageJson.productName)
+  tray.setContextMenu(contextMenu)
+  tray.on('click', trayToggle)
+}

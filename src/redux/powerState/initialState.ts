@@ -1,3 +1,3 @@
-import { PowerState, status } from '.';
+import { PowerState, status } from '.'
 
-export default status.RESUME as PowerState;
+export default status.RESUME as PowerState

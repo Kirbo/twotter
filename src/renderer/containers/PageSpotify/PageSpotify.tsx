@@ -1,70 +1,70 @@
-import { Breadcrumb, Button, Icon, Layout, Menu, Progress } from 'antd';
-import React from 'react';
-import { connect, ConnectedComponent } from 'react-redux';
-import { RootState } from 'twotter';
-import packageJson from '../../../../package.json';
-import { SpotifySetting, SpotifyState } from '../../../redux/spotify';
-import { lengthFormat, openExternal } from '../../lib/utils';
+import { Breadcrumb, Button, Icon, Layout, Menu, Progress } from 'antd'
+import React from 'react'
+import { connect, ConnectedComponent } from 'react-redux'
+import { RootState } from 'twotter'
+import packageJson from '../../../../package.json'
+import { SpotifySetting, SpotifyState } from '../../../redux/spotify'
+import { lengthFormat, openExternal } from '../../lib/utils'
 
-const protocol = packageJson.product.Protocol;
+const protocol = packageJson.product.Protocol
 
 interface IProps {
-  spotify: SpotifyState;
+  spotify: SpotifyState
 }
 
-const { SubMenu } = Menu;
-const { Content, Sider } = Layout;
+const { SubMenu } = Menu
+const { Content, Sider } = Layout
 
 export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
   <>
     <Sider width={200} style={{ background: '#fff' }}>
       <Menu
-        mode="inline"
+        mode='inline'
         defaultSelectedKeys={['1']}
         defaultOpenKeys={['sub1']}
         style={{ height: '100%', borderRight: 0 }}
       >
         <SubMenu
-          key="sub1"
+          key='sub1'
           title={
             <span>
-              <Icon type="user" />
+              <Icon type='user' />
               subnav 1
             </span>
           }
         >
-          <Menu.Item key="1">option1</Menu.Item>
-          <Menu.Item key="2">option2</Menu.Item>
-          <Menu.Item key="3">option3</Menu.Item>
-          <Menu.Item key="4">option4</Menu.Item>
+          <Menu.Item key='1'>option1</Menu.Item>
+          <Menu.Item key='2'>option2</Menu.Item>
+          <Menu.Item key='3'>option3</Menu.Item>
+          <Menu.Item key='4'>option4</Menu.Item>
         </SubMenu>
         <SubMenu
-          key="sub2"
+          key='sub2'
           title={
             <span>
-              <Icon type="laptop" />
+              <Icon type='laptop' />
               subnav 2
             </span>
           }
         >
-          <Menu.Item key="5">option5</Menu.Item>
-          <Menu.Item key="6">option6</Menu.Item>
-          <Menu.Item key="7">option7</Menu.Item>
-          <Menu.Item key="8">option8</Menu.Item>
+          <Menu.Item key='5'>option5</Menu.Item>
+          <Menu.Item key='6'>option6</Menu.Item>
+          <Menu.Item key='7'>option7</Menu.Item>
+          <Menu.Item key='8'>option8</Menu.Item>
         </SubMenu>
         <SubMenu
-          key="sub3"
+          key='sub3'
           title={
             <span>
-              <Icon type="notification" />
+              <Icon type='notification' />
               subnav 3
             </span>
           }
         >
-          <Menu.Item key="9">option9</Menu.Item>
-          <Menu.Item key="10">option10</Menu.Item>
-          <Menu.Item key="11">option11</Menu.Item>
-          <Menu.Item key="12">option12</Menu.Item>
+          <Menu.Item key='9'>option9</Menu.Item>
+          <Menu.Item key='10'>option10</Menu.Item>
+          <Menu.Item key='11'>option11</Menu.Item>
+          <Menu.Item key='12'>option12</Menu.Item>
         </SubMenu>
       </Menu>
     </Sider>
@@ -85,17 +85,17 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
         Spotify
         <Button
           onClick={() => {
-            const url = `https://accounts.spotify.com/authorize?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}&response_type=code&scope=${process.env.SPOTIFY_OAUTH_SCOPES}`;
-            openExternal(url);
+            const url = `https://accounts.spotify.com/authorize?client_id=${process.env.SPOTIFY_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.SPOTIFY_OAUTH_CALLBACK}&response_type=code&scope=${process.env.SPOTIFY_OAUTH_SCOPES}`
+            openExternal(url)
           }}
         >
           Authorize Spotify APP
         </Button>
         <div>
-          {spotify?.nowPlaying?.map((nowPlaying) => {
+          {spotify?.nowPlaying?.map(nowPlaying => {
             const token = spotify.tokens.find(
               (t: SpotifySetting) => t.id === nowPlaying.tokenId
-            ) || { id: '', name: '' };
+            ) || { id: '', name: '' }
             return (
               <div key={token.id}>
                 {token.name}
@@ -116,7 +116,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
                 {nowPlaying.tokenId}
                 &name=true&tracking=true&progress=true&interval=1
               </div>
-            );
+            )
           })}
           <pre>
             spotify.nowPlaying:{' '}
@@ -127,11 +127,11 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
       </Content>
     </Layout>
   </>
-);
+)
 
 const smart = connect(
   ({ spotify, webhook }: RootState) => ({ spotify, webhook }),
-  (dispatch) => ({})
-);
+  dispatch => ({})
+)
 
-export default smart(PageOBS) as ConnectedComponent<any, any>;
+export default smart(PageOBS) as ConnectedComponent<any, any>

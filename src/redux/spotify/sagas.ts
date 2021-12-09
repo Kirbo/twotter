@@ -1,26 +1,37 @@
-import axios, { AxiosRequestConfig } from 'axios';
-import moment from 'moment';
-import { select } from 'redux-saga/effects';
-import { RootState } from 'twotter';
-import { NowPlayingState, SpotifyArtist, SpotifySetting } from '.';
-import storage from '../../main/src/Storage';
-import { connectionStatus, streamingStatus } from '../obs';
-import store from '../storeMain';
-import { nowPlaying, songChanged } from './actions';
-import { SCOPE } from './actionTypes';
+import axios, { AxiosRequestConfig } from 'axios'
+import moment from 'moment'
+import { select } from 'redux-saga/effects'
+import { RootState } from 'twotter'
+import { NowPlayingState, SpotifyArtist, SpotifySetting } from '.'
+import storage from '../../main/src/Storage'
+import { connectionStatus, streamingStatus } from '../obs'
+import store from '../storeMain'
+import { nowPlaying, songChanged } from './actions'
+import { SCOPE } from './actionTypes'
 
 export function* storageSave() {
-  const state = yield select();
-  const save = state[SCOPE];
-  delete save.nowPlaying;
-  storage.set(SCOPE, save);
+  const state: RootState = yield select()
+  const currentState = state[SCOPE]
+
+  const save = Object.entries(currentState).reduce((accum, [key, value]) => {
+    if (key !== 'nowPlaying') {
+      return {
+        ...accum,
+        [key]: value,
+      }
+    }
+
+    return accum
+  }, {})
+
+  storage.set(SCOPE, save)
 }
 
 export function* songChangedWebhook() {
-  const state: RootState = yield select();
-  const { spotify, webhook: webhooksData, obs } = state;
-  const { tokens } = spotify;
-  const { webhooks } = webhooksData;
+  const state: RootState = yield select()
+  const { spotify, webhook: webhooksData, obs } = state
+  const { tokens } = spotify
+  const { webhooks } = webhooksData
 
   if (
     obs.connection.status === connectionStatus.CONNECTED &&
@@ -28,26 +39,26 @@ export function* songChangedWebhook() {
       obs.streaming.status
     )
   ) {
-    spotify.nowPlaying.forEach((np) => {
-      const token = tokens.find((t) => t.id === np.tokenId);
+    spotify.nowPlaying.forEach(np => {
+      const token = tokens.find(t => t.id === np.tokenId)
       if (token) {
-        const webhook = webhooks.find((w) => w.id === token.webhook);
+        const webhook = webhooks.find(w => w.id === token.webhook)
         if (webhook) {
           axios.post(webhook.url, {
             content: `Now playing: ${np.spotifyUrl}`,
-          });
+          })
         }
       }
-    });
+    })
   }
 }
 
 export function compareNowPlaying(state: RootState, current: NowPlayingState) {
-  const { spotify } = state;
-  const { tokens, nowPlaying: nowPlayingData = [] } = spotify;
+  const { spotify } = state
+  const { tokens, nowPlaying: nowPlayingData = [] } = spotify
 
-  tokens.forEach((token) => {
-    const old = nowPlayingData.find((oldNp) => oldNp.tokenId === token.id);
+  tokens.forEach(token => {
+    const old = nowPlayingData.find(oldNp => oldNp.tokenId === token.id)
 
     if (
       (old?.isPlaying &&
@@ -62,31 +73,35 @@ export function compareNowPlaying(state: RootState, current: NowPlayingState) {
         `${current.artist} - ${current.song} (${current.album}) ${
           current.durationMs / 1000
         }sec`
-      );
-      store.dispatch(songChanged(current));
+      )
+      store.dispatch(songChanged(current))
     } else {
-      store.dispatch(nowPlaying(current));
+      store.dispatch(nowPlaying(current))
     }
-  });
+  })
 }
 
 export function updateNowPlaying(state: RootState, instance: SpotifySetting) {
-  const { accessToken, expires } = instance;
+  const { accessToken, expires } = instance
   const config = {
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
-  } as AxiosRequestConfig;
+  } as AxiosRequestConfig
 
   if (moment(expires) < moment() || instance.status === 'fetching') {
-    return;
+    return
   }
+
+  const old = state?.spotify?.nowPlaying?.find(
+    token => token.tokenId === instance.id
+  )
 
   axios
     .get('https://api.spotify.com/v1/me/player/currently-playing', config)
-    .then((response) => {
-      const { data } = response;
-      const { item } = data;
+    .then(response => {
+      const { data } = response
+      const { item } = data
 
       if (item && item.artists.length && item.album.name && item.name) {
         const currentlyPlaying = {
@@ -100,9 +115,11 @@ export function updateNowPlaying(state: RootState, instance: SpotifySetting) {
           progressMs: data.progress_ms,
           durationMs: item.duration_ms,
           spotifyUrl: item.external_urls.spotify,
-        };
+        }
 
-        compareNowPlaying(state, currentlyPlaying);
+        if (!old || JSON.stringify(old) !== JSON.stringify(currentlyPlaying)) {
+          compareNowPlaying(state, currentlyPlaying)
+        }
       } else if (!data.is_playing) {
         const currentlyPlaying = {
           tokenId: instance.id,
@@ -113,14 +130,16 @@ export function updateNowPlaying(state: RootState, instance: SpotifySetting) {
           progressMs: 0,
           durationMs: 0,
           spotifyUrl: '',
-        };
+        }
 
-        store.dispatch(nowPlaying(currentlyPlaying));
+        if (!old || JSON.stringify(old) !== JSON.stringify(currentlyPlaying)) {
+          store.dispatch(nowPlaying(currentlyPlaying))
+        }
       }
     })
-    .catch((error) => {
+    .catch(error => {
       if (!error.code || (error.code && error.code !== 'ECANCELED')) {
-        console.error('nowPlaying error', error);
+        console.error('nowPlaying error', error)
       }
-    });
+    })
 }

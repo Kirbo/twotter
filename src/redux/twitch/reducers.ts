@@ -1,14 +1,14 @@
-import { ReduxActionUpdate } from 'twotter';
+import { ReduxActionUpdate } from 'twotter'
 
-import ACTION_TYPES from './actionTypes';
-import initialState from './initialState';
-import { TwitchState, TwitchSetting } from '.';
+import ACTION_TYPES from './actionTypes'
+import initialState from './initialState'
+import { TwitchState, TwitchSetting } from '.'
 
 export default (
   state: TwitchState = initialState,
   action: ReduxActionUpdate
 ) => {
-  const { type, payload } = action;
+  const { type, payload } = action
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): TwitchState => ({
@@ -35,7 +35,7 @@ export default (
         s.id === payload.token.id ? { ...s, ...payload.token } : s
       ),
     }),
-  };
+  }
 
-  return (types[type] ? types[type]() : state) as TwitchState;
-};
+  return (types[type] ? types[type]() : state) as TwitchState
+}

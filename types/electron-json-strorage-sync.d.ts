@@ -1,1 +1,1 @@
-declare module 'electron-json-storage-sync';
+declare module 'electron-json-storage-sync'

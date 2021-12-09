@@ -1,34 +1,34 @@
-import { take, call } from 'redux-saga/effects';
+import { take, call } from 'redux-saga/effects'
 
-import { Actions, ScopedActions } from 'twotter';
+import { Actions, ScopedActions } from 'twotter'
 
-import axios, { AxiosResponse, AxiosError } from 'axios';
+import axios, { AxiosResponse, AxiosError } from 'axios'
 
-export const SCOPE_DELIMITER = '/';
+export const SCOPE_DELIMITER = '/'
 
 export const scopeActions = (scope: string, actions: Actions): ScopedActions =>
   Object.keys(actions).reduce((scopedActions: ScopedActions, key: string) => {
-    scopedActions[key] = `${scope}${SCOPE_DELIMITER}${actions[key]}`;
-    return scopedActions;
-  }, {});
+    scopedActions[key] = `${scope}${SCOPE_DELIMITER}${actions[key]}`
+    return scopedActions
+  }, {})
 
 export const callApi = (endpoint: string) =>
   axios(endpoint)
     .then((response: AxiosResponse) => response)
-    .catch((error: AxiosError) => error);
+    .catch((error: AxiosError) => error)
 
 function* takexSaga(scope: string) {
-  let action;
-  const pattern = new RegExp(scope, 'gi');
+  let action
+  const pattern = new RegExp(scope, 'gi')
   while (true) {
-    action = yield take('*');
+    action = yield take('*')
     if (pattern.test(action.type)) {
-      break;
+      break
     }
   }
-  return action;
+  return action
 }
 
 export function takex(pattern: string) {
-  return call(takexSaga, pattern);
+  return call(takexSaga, pattern)
 }

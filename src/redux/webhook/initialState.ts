@@ -1,7 +1,7 @@
-import { WebhookState } from '.';
+import { WebhookState } from '.'
 
 const initial = {
   webhooks: [],
-};
+}
 
-export default initial as WebhookState;
+export default initial as WebhookState

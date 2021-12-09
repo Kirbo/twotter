@@ -1,8 +1,8 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from 'styled-components'
 
 interface WrapperProps {
-  isPlaying: boolean;
-  hideEffect: string;
+  isPlaying: boolean
+  hideEffect: string
 }
 
 export const Wrapper = styled.div`
@@ -49,7 +49,7 @@ export const Wrapper = styled.div`
   & * {
     line-height: 1;
   }
-`;
+`
 
 export const Text = styled.div`
   height: 14px;
@@ -74,4 +74,4 @@ export const Text = styled.div`
     transition: transform 0s !important;
     transform: translateX(0);
   }
-`;
+`

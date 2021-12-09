@@ -1,18 +1,18 @@
-import { ReduxActionUpdate } from 'twotter';
+import { ReduxActionUpdate } from 'twotter'
 import {
   NowPlayingState,
   SpotifyRefreshToken,
   SpotifySetting,
   SpotifyState,
-} from '.';
-import ACTION_TYPES from './actionTypes';
-import initialState from './initialState';
+} from '.'
+import ACTION_TYPES from './actionTypes'
+import initialState from './initialState'
 
 export default (
   state: SpotifyState = initialState,
   action: ReduxActionUpdate
 ) => {
-  const { type, payload } = action;
+  const { type, payload } = action
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): SpotifyState => ({
@@ -64,29 +64,29 @@ export default (
       const nowPlaying = (state.nowPlaying || []).filter(
         (token: NowPlayingState) =>
           token.tokenId !== payload.updateNowPlaying.tokenId
-      );
+      )
 
       return {
         ...state,
         nowPlaying: [...nowPlaying, payload.updateNowPlaying],
-      };
+      }
     },
     [ACTION_TYPES.SONG_CHANGED]: (): SpotifyState => {
       const nowPlaying = (state.nowPlaying || []).filter(
         (token: NowPlayingState) =>
           token.tokenId !== payload.updateNowPlaying.tokenId
-      );
+      )
 
       return {
         ...state,
         nowPlaying: [...nowPlaying, payload.updateNowPlaying],
-      };
+      }
     },
     [ACTION_TYPES.SET_INTERVAL]: (): SpotifyState => ({
       ...state,
       interval: payload.interval,
     }),
-  };
+  }
 
-  return (types[type] ? types[type]() : state) as SpotifyState;
-};
+  return (types[type] ? types[type]() : state) as SpotifyState
+}

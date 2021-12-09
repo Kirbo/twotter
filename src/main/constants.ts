@@ -20,4 +20,4 @@ export default {
       default: 60 * 1000,
     },
   },
-};
+}

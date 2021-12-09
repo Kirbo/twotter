@@ -1,8 +1,8 @@
-import { ScopedActions } from 'twotter';
+import { ScopedActions } from 'twotter'
 
-import { scopeActions } from '../helper';
+import { scopeActions } from '../helper'
 
-export const SCOPE = 'settings';
+export const SCOPE = 'settings'
 
 const ACTIONS = {
   INITIAL: 'INITIAL',
@@ -10,6 +10,6 @@ const ACTIONS = {
   ADD_SETTING: 'ADD-SETTING',
   REMOVE_SETTING: 'REMOVE-SETTING',
   SAVE_SETTING: 'SAVE-SETTING',
-};
+}
 
-export default scopeActions(SCOPE, ACTIONS) as ScopedActions;
+export default scopeActions(SCOPE, ACTIONS) as ScopedActions

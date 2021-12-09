@@ -1,6 +1,6 @@
-import { RootState } from 'twotter';
+import { RootState } from 'twotter'
 
-import React from 'react';
+import React from 'react'
 import {
   Layout,
   Menu,
@@ -10,47 +10,47 @@ import {
   Input,
   Table,
   Select,
-} from 'antd';
-import { ipcRenderer } from 'electron';
-import { connect, ConnectedComponent } from 'react-redux';
+} from 'antd'
+import { ipcRenderer } from 'electron'
+import { connect, ConnectedComponent } from 'react-redux'
 
-import { OBSState, connectionStatus } from '../../../redux/obs';
+import { OBSState, connectionStatus } from '../../../redux/obs'
 import {
   ServerState,
   SettingsState,
   addSetting,
   saveSetting,
-} from '../../../redux/settings';
-import { saveServer } from '../../../redux/settings/actions';
+} from '../../../redux/settings'
+import { saveServer } from '../../../redux/settings/actions'
 import {
   requestConnect,
   requestDisconnect,
-} from '../../../redux/obs/actions/connection';
-import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes';
+} from '../../../redux/obs/actions/connection'
+import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes'
 
-import { Current, Category } from './Styled';
-import { TwitchState } from '../../../redux/twitch';
+import { Current, Category } from './Styled'
+import { TwitchState } from '../../../redux/twitch'
 
 interface IProps {
-  obs: OBSState;
-  settings: SettingsState;
-  twitch: TwitchState;
-  callConnect: any;
-  callDisconnect: any;
-  callRequestScenes: any;
-  callSwitchScene: any;
-  callSaveServer: any;
-  callAddSetting: any;
-  callSaveSetting: any;
+  obs: OBSState
+  settings: SettingsState
+  twitch: TwitchState
+  callConnect: any
+  callDisconnect: any
+  callRequestScenes: any
+  callSwitchScene: any
+  callSaveServer: any
+  callAddSetting: any
+  callSaveSetting: any
 }
 
 interface ISceneRow {
-  name: string;
+  name: string
 }
 
-const { SubMenu } = Menu;
-const { Content, Sider } = Layout;
-const { Option } = Select;
+const { SubMenu } = Menu
+const { Content, Sider } = Layout
+const { Option } = Select
 
 export const PageOBS: React.FunctionComponent<IProps> = ({
   obs,
@@ -72,12 +72,12 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
       render: (text: string) =>
         text === obs.currentScene ? <Current>{text}</Current> : text,
     },
-  ];
+  ]
 
   const { category, twitchId }: any =
-    settings.scenes.find((s: any) => s.sceneName === obs.currentScene) || {};
+    settings.scenes.find((s: any) => s.sceneName === obs.currentScene) || {}
 
-  const selectedTwitchId = twitchId;
+  const selectedTwitchId = twitchId
   // if (!selectedTwitchId && twitch.tokens.length > 0) {
   //   selectedTwitchId = twitch.tokens[0].id;
   // }
@@ -86,24 +86,24 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
     callSaveServer({
       ...settings.server,
       [field]: e.target.value || null,
-    });
-  };
+    })
+  }
 
   const onCategoryChange = ({
     target,
   }: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    const { value } = target;
+    const { value } = target
     const callback = settings.scenes.find(
       (s: any) => s.sceneName === obs.currentScene
     )
       ? callSaveSetting
-      : callAddSetting;
+      : callAddSetting
     callback({
       twitchId: selectedTwitchId,
       sceneName: obs.currentScene,
       category: value,
-    });
-  };
+    })
+  }
 
   const onTwitchAccountChange = (
     value: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
@@ -112,64 +112,64 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
       (s: any) => s.sceneName === obs.currentScene
     )
       ? callSaveSetting
-      : callAddSetting;
+      : callAddSetting
     callback({
       sceneName: obs.currentScene,
       category,
       twitchId: value,
-    });
-  };
+    })
+  }
 
   return (
     <>
       <Sider width={200} style={{ background: '#fff' }}>
         <Menu
-          mode="inline"
+          mode='inline'
           defaultSelectedKeys={['1']}
           defaultOpenKeys={['sub1']}
           style={{ height: '100%', borderRight: 0 }}
         >
           <SubMenu
-            key="sub1"
+            key='sub1'
             title={
               <span>
-                <Icon type="user" />
+                <Icon type='user' />
                 subnav 1
               </span>
             }
           >
-            <Menu.Item key="1">option1</Menu.Item>
-            <Menu.Item key="2">option2</Menu.Item>
-            <Menu.Item key="3">option3</Menu.Item>
-            <Menu.Item key="4">option4</Menu.Item>
+            <Menu.Item key='1'>option1</Menu.Item>
+            <Menu.Item key='2'>option2</Menu.Item>
+            <Menu.Item key='3'>option3</Menu.Item>
+            <Menu.Item key='4'>option4</Menu.Item>
           </SubMenu>
           <SubMenu
-            key="sub2"
+            key='sub2'
             title={
               <span>
-                <Icon type="laptop" />
+                <Icon type='laptop' />
                 subnav 2
               </span>
             }
           >
-            <Menu.Item key="5">option5</Menu.Item>
-            <Menu.Item key="6">option6</Menu.Item>
-            <Menu.Item key="7">option7</Menu.Item>
-            <Menu.Item key="8">option8</Menu.Item>
+            <Menu.Item key='5'>option5</Menu.Item>
+            <Menu.Item key='6'>option6</Menu.Item>
+            <Menu.Item key='7'>option7</Menu.Item>
+            <Menu.Item key='8'>option8</Menu.Item>
           </SubMenu>
           <SubMenu
-            key="sub3"
+            key='sub3'
             title={
               <span>
-                <Icon type="notification" />
+                <Icon type='notification' />
                 subnav 3
               </span>
             }
           >
-            <Menu.Item key="9">option9</Menu.Item>
-            <Menu.Item key="10">option10</Menu.Item>
-            <Menu.Item key="11">option11</Menu.Item>
-            <Menu.Item key="12">option12</Menu.Item>
+            <Menu.Item key='9'>option9</Menu.Item>
+            <Menu.Item key='10'>option10</Menu.Item>
+            <Menu.Item key='11'>option11</Menu.Item>
+            <Menu.Item key='12'>option12</Menu.Item>
           </SubMenu>
         </Menu>
       </Sider>
@@ -200,7 +200,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
             <div>
               Host:{' '}
               <Input
-                placeholder="Host"
+                placeholder='Host'
                 allowClear
                 onChange={setServer('host')}
                 value={settings.server.host}
@@ -209,7 +209,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
             <div>
               Port:{' '}
               <Input
-                placeholder="Port"
+                placeholder='Port'
                 allowClear
                 onChange={setServer('port')}
                 value={settings.server.port}
@@ -218,7 +218,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
             <div>
               Password:{' '}
               <Input
-                placeholder="Password"
+                placeholder='Password'
                 allowClear
                 onChange={setServer('password')}
                 value={settings.server.password}
@@ -238,17 +238,17 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
               <Table
                 dataSource={obs.scenes}
                 columns={columns}
-                rowKey="name"
+                rowKey='name'
                 onRow={({ name }: ISceneRow) => {
                   return {
                     onClick: () => {
                       if (
                         obs.connection.status === connectionStatus.CONNECTED
                       ) {
-                        callSwitchScene(name);
+                        callSwitchScene(name)
                       }
                     },
-                  };
+                  }
                 }}
               />
 
@@ -269,12 +269,12 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
         </Content>
       </Layout>
     </>
-  );
-};
+  )
+}
 
 const smart = connect(
   ({ obs, settings, twitch }: RootState) => ({ obs, settings, twitch }),
-  (dispatch) => ({
+  dispatch => ({
     callConnect: () => dispatch(requestConnect()),
     callDisconnect: () => dispatch(requestDisconnect()),
     callRequestScenes: () => dispatch(requestScenes()),
@@ -283,6 +283,6 @@ const smart = connect(
     callAddSetting: (setting: object) => dispatch(addSetting(setting)),
     callSaveSetting: (setting: object) => dispatch(saveSetting(setting)),
   })
-);
+)
 
-export default smart(PageOBS) as ConnectedComponent<any, any>;
+export default smart(PageOBS) as ConnectedComponent<any, any>
