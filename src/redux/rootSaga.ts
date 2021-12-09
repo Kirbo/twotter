@@ -8,6 +8,7 @@ import {
   watchRequestStreamingStatus,
   watchStreaming,
   watchSwitchScene,
+  watchUpdateCurrentScene,
 } from './obs/sagaWatchers'
 import { watchPowerState } from './powerState/sagaWatchers'
 import { watchSettings } from './settings/sagaWatchers'
@@ -45,6 +46,7 @@ export default function* root() {
     refreshTokenIntervalTwitch(),
 
     watchSceneChanges(),
+    watchUpdateCurrentScene(),
 
     watchNowPlaying(),
     watchSongChanged(),

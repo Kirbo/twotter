@@ -1,26 +1,27 @@
-import { RootState } from 'twotter'
-
-import React from 'react'
 import { Progress } from 'antd'
+import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
-
-import { Wrapper, Text } from './Styled'
-import store from '../../../../redux/storeOverlay'
-import { updateInterval } from '../../../../redux/spotify/actions'
+import { RootState } from 'twotter'
+import { SocketConnectionStatuses, SocketState } from '../../../../redux/socket'
 import { NowPlayingState } from '../../../../redux/spotify'
+import { updateInterval } from '../../../../redux/spotify/actions'
+import store from '../../../../redux/storeOverlay'
 import { lengthFormat } from '../../../lib/utils'
+import { Text, Wrapper } from './Styled'
 
 interface IProps {
   classname: string
   params: any
   nowPlaying: any
   spotify: any
+  socket: SocketState
 }
 
 interface NowPlayingWrapperProps {
   classname: string
   nowPlaying: any
   spotify: any
+  socket: any
   router: any
 }
 
@@ -52,6 +53,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
   params,
   nowPlaying,
   spotify,
+  socket,
 }) => {
   if (nowPlaying) {
     let display = ''
@@ -69,7 +71,12 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
       params.progress && JSON.parse(params.progress) ? (
         <Progress
           percent={(nowPlaying.progressMs / nowPlaying.durationMs) * 100}
-          status={nowPlaying.isPlaying ? 'active' : 'exception'}
+          status={
+            nowPlaying.isPlaying &&
+            socket.status === SocketConnectionStatuses.CONNECTED
+              ? 'active'
+              : 'exception'
+          }
           showInfo={false}
         />
       ) : null
@@ -94,6 +101,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
     return (
       <Wrapper
         className='now-playing'
+        isConnected={socket.status === SocketConnectionStatuses.CONNECTED}
         isPlaying={nowPlaying.isPlaying}
         ref={refWrapper}
         hideEffect={hideEffect}
@@ -193,13 +201,14 @@ class NowPlayingWrapper extends React.Component<
         nowPlaying={this.state.nowPlaying}
         params={this.state.params}
         spotify={this.props.spotify}
+        socket={this.props.socket}
       />
     )
   }
 }
 
 const smart = connect(
-  ({ router, spotify }: RootState) => ({ router, spotify }),
+  ({ router, spotify, socket }: RootState) => ({ router, spotify, socket }),
   dispatch => ({})
 )
 

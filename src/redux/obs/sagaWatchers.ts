@@ -59,6 +59,13 @@ export function* watchSwitchScene() {
     const sceneName = payload.currentScene
     yield delay(100)
     yield call(requestSwitchScene, sceneName)
+  }
+}
+
+export function* watchUpdateCurrentScene() {
+  while (true) {
+    yield take(ACTION_TYPES.CURRENT_SCENE)
+    yield delay(100)
     yield call(switchingSceneWebhook)
   }
 }

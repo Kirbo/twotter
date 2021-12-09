@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components'
 
 interface WrapperProps {
+  isConnected: boolean
   isPlaying: boolean
   hideEffect: string
 }
@@ -22,24 +23,24 @@ export const Wrapper = styled.div`
     transition: background-color: 0.5s ease;
   }
 
-  ${({ isPlaying, hideEffect }: WrapperProps) =>
-    !isPlaying &&
+  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
+    (!isPlaying || !isConnected) &&
     hideEffect === 'slideDown' &&
     css`
       transition-delay: 5s;
       transform: translateY(60px);
     `}
 
-  ${({ isPlaying, hideEffect }: WrapperProps) =>
-    !isPlaying &&
+  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
+    (!isPlaying || !isConnected) &&
     hideEffect === 'slideUp' &&
     css`
       transition-delay: 5s;
       transform: translateY(-60px);
     `}
 
-  ${({ isPlaying, hideEffect }: WrapperProps) =>
-    !isPlaying &&
+  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
+    (!isPlaying || !isConnected) &&
     hideEffect === 'fadeOut' &&
     css`
       transition-delay: 5s;

@@ -58,7 +58,7 @@ const columns = (
         }}
       >
         {Object.entries(WebhookHooks).map(([key, hook]) => (
-          <Option value={key} key={`${record.id}-${key}`}>
+          <Option value={hook} key={`${record.id}-${key}`}>
             {hook}
           </Option>
         ))}

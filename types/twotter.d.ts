@@ -3,6 +3,7 @@ import { DiscordState } from '../src/redux/discord'
 import { OBSState } from '../src/redux/obs'
 import { PowerState } from '../src/redux/powerState'
 import { SettingsState } from '../src/redux/settings'
+import { SocketState } from '../src/redux/socket'
 import { SpotifyState } from '../src/redux/spotify'
 import { TwitchState } from '../src/redux/twitch'
 import { WebhookState } from '../src/redux/webhook'
@@ -39,6 +40,7 @@ export interface RootState {
   settings: SettingsState
   discord: DiscordState
   twitch: TwitchState
+  socket: SocketState
   spotify: SpotifyState
   webhook: WebhookState
 }

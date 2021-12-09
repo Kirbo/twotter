@@ -6,6 +6,7 @@ import { NowPlayingState, SpotifyArtist, SpotifySetting } from '.'
 import storage from '../../main/src/Storage'
 import { connectionStatus, streamingStatus } from '../obs'
 import store from '../storeMain'
+import { WebhookHooks } from '../webhook'
 import { nowPlaying, songChanged } from './actions'
 import { SCOPE } from './actionTypes'
 
@@ -30,7 +31,6 @@ export function* storageSave() {
 export function* songChangedWebhook() {
   const state: RootState = yield select()
   const { spotify, webhook: webhooksData, obs } = state
-  const { tokens } = spotify
   const { webhooks } = webhooksData
 
   if (
@@ -40,15 +40,17 @@ export function* songChangedWebhook() {
     )
   ) {
     spotify.nowPlaying.forEach(np => {
-      const token = tokens.find(t => t.id === np.tokenId)
-      if (token) {
-        const webhook = webhooks.find(w => w.id === token.webhook)
-        if (webhook) {
+      webhooks.forEach(webhook => {
+        if (webhook.hooks?.includes(WebhookHooks.NOW_PLAYING)) {
+          const content = `Now playing: ${np.artist} - ${np.song}\n${np.spotifyUrl}`
+
           axios.post(webhook.url, {
-            content: `Now playing: ${np.spotifyUrl}`,
+            content,
           })
+
+          // console.log('content', content);
         }
-      }
+      })
     })
   }
 }

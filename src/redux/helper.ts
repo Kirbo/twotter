@@ -1,8 +1,6 @@
-import { take, call } from 'redux-saga/effects'
-
+import axios, { AxiosError, AxiosResponse } from 'axios'
+import { call, take } from 'redux-saga/effects'
 import { Actions, ScopedActions } from 'twotter'
-
-import axios, { AxiosResponse, AxiosError } from 'axios'
 
 export const SCOPE_DELIMITER = '/'
 
@@ -32,3 +30,5 @@ function* takexSaga(scope: string) {
 export function takex(pattern: string) {
   return call(takexSaga, pattern)
 }
+
+export type ValueOf<T> = T[keyof T]

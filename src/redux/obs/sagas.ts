@@ -1,6 +1,6 @@
 import axios from 'axios'
 import OBSWebSocket from 'obs-websocket-js'
-import { put, select } from 'redux-saga/effects'
+import { delay, put, select } from 'redux-saga/effects'
 import { RootState } from 'twotter'
 import { connectionStatus, recordingStatus, streamingStatus } from '.'
 import log from '../../main/src/Logger'
@@ -14,6 +14,7 @@ const obs = new OBSWebSocket()
 
 export function* requestConnect() {
   const { settings } = yield select()
+  yield delay(100)
 
   obs
     // Connection events
@@ -46,10 +47,7 @@ export function* requestConnect() {
         status.updateStreaming({ status: streamingStatus.STOPPED })
       )
     )
-    .on('StreamStatus', data => {
-      console.log('data', data)
-      return updateStream(data)
-    })
+    .on('StreamStatus', data => updateStream(data))
 
     // Status events - recording
     .on('RecordingStarting', () =>
@@ -82,9 +80,9 @@ export function* requestConnect() {
     )
 
     // Scenes events
-    .on('SwitchScenes', (data: any) =>
+    .on('SwitchScenes', (data: any) => {
       store.dispatch(scenes.updateCurrentScene(data.sceneName))
-    )
+    })
     .on('ScenesChanged', () => store.dispatch(scenes.requestScenes()))
     .on('SceneCollectionChanged', () => store.dispatch(scenes.requestScenes()))
     .on('SceneCollectionListChanged', () =>
@@ -272,7 +270,7 @@ export function* streamingStatusWebhook() {
         )
 
         const content = scene
-          ? `Stream starting, going to play ${scene.category}\nhttps://twitch.tv/kirbowned`
+          ? `Starting to steam ${scene.category}\nhttps://twitch.tv/kirbowned`
           : `Stream starting\nhttps://twitch.tv/kirbowned`
 
         axios.post(webhook.url, {
@@ -302,7 +300,7 @@ export function* switchingSceneWebhook() {
         )
 
         if (scene) {
-          const content = `Going to play ${scene.category} <https://twitch.tv/kirbowned>`
+          const content = `Switching to ${scene.category} <https://twitch.tv/kirbowned>`
 
           axios.post(webhook.url, {
             content,
