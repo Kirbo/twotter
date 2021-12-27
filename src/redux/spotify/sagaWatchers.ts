@@ -48,7 +48,7 @@ export function* watchNowPlaying() {
   while (true) {
     const state: RootState = yield select()
     const { powerState, spotify } = state
-    if (updatePowerStates(powerState)) {
+    if (updatePowerStates(powerState.powerState)) {
       spotify.tokens.forEach((instance: SpotifySetting) =>
         updateNowPlaying(state, instance)
       )

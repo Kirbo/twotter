@@ -4,6 +4,7 @@ interface WrapperProps {
   isConnected: boolean
   isPlaying: boolean
   hideEffect: string
+  delay: number
 }
 
 export const Wrapper = styled.div`
@@ -11,9 +12,8 @@ export const Wrapper = styled.div`
   color: #fff;
   margin: 0;
   padding: 6px 10px;
-  width: 100vw !important;
+  width: 100% !important;
   line-height: 1;
-  position: absolute;
   opacity: 1;
   transform: translateY(0);
   transition: all 0.5s ease;
@@ -23,29 +23,45 @@ export const Wrapper = styled.div`
     transition: background-color: 0.5s ease;
   }
 
-  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
+  ${({ isConnected, isPlaying, hideEffect, delay }: WrapperProps) =>
     (!isPlaying || !isConnected) &&
     hideEffect === 'slideDown' &&
     css`
-      transition-delay: 5s;
-      transform: translateY(60px);
+      transition-delay: ${delay}s;
+      transform: translateY(100%);
     `}
 
-  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
-    (!isPlaying || !isConnected) &&
-    hideEffect === 'slideUp' &&
-    css`
-      transition-delay: 5s;
-      transform: translateY(-60px);
-    `}
+    ${({ isConnected, isPlaying, hideEffect, delay }: WrapperProps) =>
+      (!isPlaying || !isConnected) &&
+      hideEffect === 'slideUp' &&
+      css`
+        transition-delay: ${delay}s;
+        transform: translateY(-100%);
+      `}
 
-  ${({ isConnected, isPlaying, hideEffect }: WrapperProps) =>
-    (!isPlaying || !isConnected) &&
-    hideEffect === 'fadeOut' &&
-    css`
-      transition-delay: 5s;
-      opacity: 0;
-    `}
+    ${({ isConnected, isPlaying, hideEffect, delay }: WrapperProps) =>
+      (!isPlaying || !isConnected) &&
+      hideEffect === 'slideLeft' &&
+      css`
+        transition-delay: ${delay}s;
+        transform: translateX(-100%);
+      `}
+
+    ${({ isConnected, isPlaying, hideEffect, delay }: WrapperProps) =>
+      (!isPlaying || !isConnected) &&
+      hideEffect === 'slideRight' &&
+      css`
+        transition-delay: ${delay}s;
+        transform: translateX(100%);
+      `}
+
+    ${({ isConnected, isPlaying, hideEffect, delay }: WrapperProps) =>
+      (!isPlaying || !isConnected) &&
+      hideEffect === 'fadeOut' &&
+      css`
+        transition-delay: ${delay}s;
+        opacity: 0;
+      `}
 
   & * {
     line-height: 1;

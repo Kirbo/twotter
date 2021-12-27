@@ -9,6 +9,7 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
   const types = {
     // Initial
     [ACTION_TYPES.INITIAL]: (): OBSState => ({
+      ...state,
       ...payload.state,
     }),
     // Connection reducers
@@ -71,6 +72,9 @@ export default (state: OBSState = initialState, action: ReduxActionUpdate) => {
     [ACTION_TYPES.SWITCH_SCENE]: (): OBSState => ({
       ...state,
       currentScene: payload.currentScene,
+    }),
+    [ACTION_TYPES.CHANGE_AFK_GROUP_VISIBILITY]: (): OBSState => ({
+      ...state,
     }),
   }
 

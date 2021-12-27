@@ -1,8 +1,7 @@
 import { ReduxActionUpdate } from 'twotter'
-
+import { SceneSetting, SettingsState } from '.'
 import ACTION_TYPES from './actionTypes'
 import initialState from './initialState'
-import { SettingsState, SceneSetting } from '.'
 
 export default (
   state: SettingsState = initialState,
@@ -12,6 +11,7 @@ export default (
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): SettingsState => ({
+      ...state,
       ...payload.state,
     }),
     [ACTION_TYPES.SAVE_SERVER]: (): SettingsState => ({
@@ -30,10 +30,13 @@ export default (
     }),
     [ACTION_TYPES.SAVE_SETTING]: (): SettingsState => ({
       ...state,
-      scenes: state.scenes.map(
-        (s: any): SceneSetting =>
-          s.sceneName === payload.setting.sceneName ? payload.setting : s
-      ),
+      scenes: payload.setting?.sceneName
+        ? state.scenes.map(
+            (s: any): SceneSetting =>
+              s.sceneName === payload.setting.sceneName ? payload.setting : s
+          )
+        : state.scenes,
+      afk: payload.setting.afk || state.afk,
     }),
   }
 

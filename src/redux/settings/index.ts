@@ -8,9 +8,15 @@ export interface IServerState {
 
 export type ServerState = IServerState
 
+export interface AfkSettings {
+  time: number
+  toggleGroup: boolean
+}
+
 export interface ISettingsState {
   server: ServerState
   scenes: SceneSetting[]
+  afk: AfkSettings
 }
 
 export type SettingsState = ISettingsState

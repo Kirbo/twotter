@@ -2,6 +2,8 @@ import { all } from 'redux-saga/effects'
 import { watchSettings as watchDiscordSettings } from './discord/sagaWatchers'
 import { requestConnect } from './obs/sagas'
 import {
+  toggleAfkGroupVisibility,
+  tryToReconnect,
   watchConnect,
   watchDisconnect,
   watchRequestScenes,
@@ -10,7 +12,7 @@ import {
   watchSwitchScene,
   watchUpdateCurrentScene,
 } from './obs/sagaWatchers'
-import { watchPowerState } from './powerState/sagaWatchers'
+import { watchIdleTime, watchPowerState } from './powerState/sagaWatchers'
 import { watchSettings } from './settings/sagaWatchers'
 import {
   refreshTokenInterval as refreshTokenIntervalSpotify,
@@ -40,6 +42,7 @@ export default function* root() {
     watchWebhookSettings(),
 
     watchPowerState(),
+    watchIdleTime(),
 
     // refreshTokenIntervalDiscord(),
     refreshTokenIntervalSpotify(),
@@ -54,5 +57,7 @@ export default function* root() {
     watchStreaming(),
 
     requestConnect(),
+    tryToReconnect(),
+    toggleAfkGroupVisibility(),
   ])
 }

@@ -5,3 +5,4 @@ export const Current = styled.span`
 `
 
 export const Category = styled.div``
+export const Setting = styled.div``

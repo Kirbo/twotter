@@ -1,3 +1,7 @@
-import { PowerState, status } from '.'
+import { PowerState, Presence, status } from '.'
 
-export default status.RESUME as PowerState
+export default {
+  idleTime: 0,
+  powerState: status.RESUME,
+  presence: Presence.ACTIVE,
+} as PowerState

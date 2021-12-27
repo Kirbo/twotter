@@ -3,9 +3,10 @@ import OBSWebSocket from 'obs-websocket-js'
 import { delay, put, select } from 'redux-saga/effects'
 import { RootState } from 'twotter'
 import { connectionStatus, recordingStatus, streamingStatus } from '.'
+import { resolveMessage } from '../../helpers/message'
 import log from '../../main/src/Logger'
 import store from '../storeMain'
-import { WebhookHooks } from '../webhook'
+import { WebhookHook, WebhookHooks } from '../webhook'
 import * as connection from './actions/connection'
 import * as scenes from './actions/scenes'
 import * as status from './actions/status'
@@ -83,6 +84,26 @@ export function* requestConnect() {
     .on('SwitchScenes', (data: any) => {
       store.dispatch(scenes.updateCurrentScene(data.sceneName))
     })
+
+    // Source / Scene changes
+    .on('SceneItemAdded', () => store.dispatch(scenes.requestScenes()))
+    .on('SceneItemRemoved', () => store.dispatch(scenes.requestScenes()))
+    .on('SceneItemVisibilityChanged', () =>
+      store.dispatch(scenes.requestScenes())
+    )
+    .on('SceneItemTransformChanged', () =>
+      store.dispatch(scenes.requestScenes())
+    )
+    .on('SourceOrderChanged', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceFiltersReordered', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceFilterVisibilityChanged', () =>
+      store.dispatch(scenes.requestScenes())
+    )
+    .on('SourceFilterRemoved', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceFilterAdded', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceRenamed', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceCreated', () => store.dispatch(scenes.requestScenes()))
+    .on('SourceDestroyed', () => store.dispatch(scenes.requestScenes()))
     .on('ScenesChanged', () => store.dispatch(scenes.requestScenes()))
     .on('SceneCollectionChanged', () => store.dispatch(scenes.requestScenes()))
     .on('SceneCollectionListChanged', () =>
@@ -255,29 +276,46 @@ export function requestSwitchScene(sceneName: string) {
 
 export function* streamingStatusWebhook() {
   const state: RootState = yield select()
-  const { webhook: webhooksData, settings } = state
-  const { webhooks } = webhooksData
+  const { webhook: webhooksData, settings, twitch } = state
+  const { webhooks, messages } = webhooksData
   const { currentScene, streaming } = state.obs
+
+  const webhookStatuses = {
+    [streamingStatus.STARTING]: WebhookHooks.STREAM_STARTING,
+    // [streamingStatus.STOPPED]: WebhookHooks.STREAM_STOPPED,
+  } as {
+    [key: string]: WebhookHook
+  }
 
   if (
     state.obs.connection.status === connectionStatus.CONNECTED &&
-    [streamingStatus.STARTING].includes(streaming.status)
+    Object.keys(webhookStatuses).includes(streaming.status)
   ) {
     webhooks.forEach(webhook => {
-      if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
+      if (webhook.hooks?.includes(webhookStatuses[streaming.status])) {
         const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
         )
 
-        const content = scene
-          ? `Starting to steam ${scene.category}\nhttps://twitch.tv/kirbowned`
-          : `Stream starting\nhttps://twitch.tv/kirbowned`
+        const message = messages?.find(
+          ({ id, hook }) =>
+            hook === webhookStatuses[streaming.status] &&
+            webhook.messageIds?.includes(id)
+        )
 
-        axios.post(webhook.url, {
-          content,
-        })
+        const accounts = twitch.tokens.filter(({ id }) =>
+          webhook.twitchIds?.includes(id)
+        )
 
-        // console.log('content', content);
+        if (message && accounts) {
+          accounts.forEach(account => {
+            const content = resolveMessage(message, scene, account)
+
+            axios.post(webhook.url, {
+              content,
+            })
+          })
+        }
       }
     })
   }
@@ -286,7 +324,7 @@ export function* streamingStatusWebhook() {
 export function* switchingSceneWebhook() {
   const state: RootState = yield select()
   const { webhook: webhooksData, settings } = state
-  const { webhooks } = webhooksData
+  const { messages, webhooks } = webhooksData
   const { currentScene, streaming } = state.obs
 
   if (
@@ -294,21 +332,56 @@ export function* switchingSceneWebhook() {
     [streamingStatus.STARTED].includes(streaming.status)
   ) {
     webhooks.forEach(webhook => {
-      if (webhook.hooks?.includes(WebhookHooks.SCENES)) {
+      if (webhook.hooks?.includes(WebhookHooks.SCENE_CHANGE)) {
         const scene = settings.scenes.find(
           ({ sceneName }) => sceneName === currentScene
         )
 
-        if (scene) {
-          const content = `Switching to ${scene.category} <https://twitch.tv/kirbowned>`
+        const message = messages?.find(
+          ({ id, hook }) =>
+            hook === WebhookHooks.SCENE_CHANGE &&
+            webhook.messageIds?.includes(id)
+        )
+
+        if (scene && message) {
+          const content = resolveMessage(message, scene)
 
           axios.post(webhook.url, {
             content,
           })
-
-          // console.log('content', content);
         }
       }
     })
   }
+}
+
+export function* callToggleAfkGroupVisibility(visible: boolean) {
+  const state: RootState = yield select()
+
+  state.obs.scenes.forEach(scene => {
+    if (scene.sources.find(({ name }) => name === 'AFK')) {
+      const payload = {
+        'scene-name': scene.name,
+        item: 'AFK',
+        visible,
+        bounds: {},
+        scale: {},
+        crop: {},
+        position: {},
+      }
+
+      obs.sendCallback(
+        'SetSceneItemProperties',
+        payload,
+        (error, data: any) => {
+          if (error) {
+            log.error('error', error)
+            return
+          }
+
+          store.dispatch(scenes.updateScenes(data.scenes))
+        }
+      )
+    }
+  })
 }

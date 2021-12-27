@@ -1,6 +1,5 @@
 import { select } from 'redux-saga/effects'
 import { preventedPowerStates } from '.'
-
 // import { requestDiscordRefreshToken } from '../../main/src/Auth/Discord';
 import { requestSpotifyRefreshToken } from '../../main/src/Auth/Spotify'
 import { requestTwitchRefreshToken } from '../../main/src/Auth/Twitch'

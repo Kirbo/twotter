@@ -1,4 +1,4 @@
-import { SettingsState, ServerState } from '.'
+import { ServerState, SettingsState } from '.'
 
 const initial = {
   server: {
@@ -8,6 +8,10 @@ const initial = {
     password: undefined,
   } as ServerState,
   scenes: [] as any,
+  afk: {
+    time: 2 * 60,
+    toggleGroup: true,
+  },
 }
 
 export default initial as SettingsState

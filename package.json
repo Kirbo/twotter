@@ -134,6 +134,9 @@
     "webpack": "4.41.5"
   },
   "dependencies": {
+    "@twurple/chat": "5.0.12",
+    "@twurple/eventsub": "5.0.12",
+    "@twurple/pubsub": "5.0.12",
     "@types/node": "12",
     "@types/socket.io": "2.1.4",
     "@types/socket.io-client": "1.4.32",

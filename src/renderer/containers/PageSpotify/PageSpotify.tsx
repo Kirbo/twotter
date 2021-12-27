@@ -1,23 +1,41 @@
-import { Breadcrumb, Button, Icon, Layout, Menu, Progress } from 'antd'
+import { Breadcrumb, Button, Layout, Select, Switch } from 'antd'
 import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
-import { RootState } from 'twotter'
+import { ReduxActionUpdate, RootState } from 'twotter'
 import packageJson from '../../../../package.json'
-import { SpotifySetting, SpotifyState } from '../../../redux/spotify'
+import { SocketConnectionStatuses } from '../../../redux/socket'
+import {
+  NowPlayingHideEffect,
+  NowPlayingHideEffects,
+  NowPlayingSettings,
+  SpotifySetting,
+  SpotifyState,
+  updateTokenSettings,
+} from '../../../redux/spotify'
 import { lengthFormat, openExternal } from '../../lib/utils'
+import { NowPlaying } from '../Overlay/NowPlaying/NowPlaying'
+import { HelperText, Overscan, Screen } from './Styled'
 
 const protocol = packageJson.product.Protocol
 
 interface IProps {
   spotify: SpotifyState
+  handleUpdateTokenSettings: (token: SpotifySetting) => ReduxActionUpdate
 }
 
-const { SubMenu } = Menu
-const { Content, Sider } = Layout
+const { Option } = Select
+// const { SubMenu } = Menu
+const {
+  Content,
+  //  Sider
+} = Layout
 
-export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
+export const PageOBS: React.FunctionComponent<IProps> = ({
+  spotify,
+  handleUpdateTokenSettings,
+}) => (
   <>
-    <Sider width={200} style={{ background: '#fff' }}>
+    {/* <Sider width={200} style={{ background: '#fff' }}>
       <Menu
         mode='inline'
         defaultSelectedKeys={['1']}
@@ -67,7 +85,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
           <Menu.Item key='12'>option12</Menu.Item>
         </SubMenu>
       </Menu>
-    </Sider>
+    </Sider> */}
     <Layout style={{ padding: '0 24px 24px' }}>
       <Breadcrumb style={{ margin: '16px 0' }}>
         <Breadcrumb.Item>Home</Breadcrumb.Item>
@@ -95,26 +113,141 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
           {spotify?.nowPlaying?.map(nowPlaying => {
             const token = spotify.tokens.find(
               (t: SpotifySetting) => t.id === nowPlaying.tokenId
-            ) || { id: '', name: '' }
+            )
+
+            if (!token) {
+              return
+            }
+
+            const {
+              name = 'true',
+              tracking = 'true',
+              progress = 'true',
+              interval = '1',
+              hideEffect = 'slideDown',
+            } = token?.nowPlayingSettings || {}
+
             return (
               <div key={token.id}>
-                {token.name}
-                <Icon
-                  type={nowPlaying.isPlaying ? 'play-circle' : 'pause-circle'}
-                />
-                {nowPlaying.artist} - {nowPlaying.song} (
-                {lengthFormat(nowPlaying.progressMs)} /{' '}
+                {token.name} listening on Spotify: {nowPlaying.artist} -{' '}
+                {nowPlaying.song} ({lengthFormat(nowPlaying.progressMs)} /{' '}
                 {lengthFormat(nowPlaying.durationMs)})
-                <Progress
-                  percent={
-                    (nowPlaying.progressMs / nowPlaying.durationMs) * 100
-                  }
-                  status={nowPlaying.isPlaying ? 'active' : 'normal'}
-                  showInfo={false}
-                />
-                url: http://localhost/overlay#/now-playing?tokenId=
-                {nowPlaying.tokenId}
-                &name=true&tracking=true&progress=true&interval=1
+                <div>
+                  <h1>Modifications:</h1>
+
+                  <div>
+                    Show song name:{' '}
+                    <Switch
+                      defaultChecked={JSON.parse(
+                        `${token.nowPlayingSettings.name || true}`
+                      )}
+                      onChange={(value: boolean) => {
+                        handleUpdateTokenSettings({
+                          ...token,
+                          nowPlayingSettings: {
+                            ...token.nowPlayingSettings,
+                            name: `${value}`,
+                          },
+                        })
+                      }}
+                    />
+                  </div>
+                  <div>
+                    Show progress bar:{' '}
+                    <Switch
+                      defaultChecked={JSON.parse(
+                        `${token.nowPlayingSettings.progress || true}`
+                      )}
+                      onChange={(value: boolean) => {
+                        handleUpdateTokenSettings({
+                          ...token,
+                          nowPlayingSettings: {
+                            ...token.nowPlayingSettings,
+                            progress: `${value}`,
+                          },
+                        })
+                      }}
+                    />
+                  </div>
+                  <div>
+                    Show time elapsed/song length:{' '}
+                    <Switch
+                      defaultChecked={JSON.parse(
+                        `${token.nowPlayingSettings.tracking || true}`
+                      )}
+                      onChange={(value: boolean) => {
+                        handleUpdateTokenSettings({
+                          ...token,
+                          nowPlayingSettings: {
+                            ...token.nowPlayingSettings,
+                            tracking: `${value}`,
+                          },
+                        })
+                      }}
+                    />
+                  </div>
+                  <div>
+                    Hide Effect:{' '}
+                    <Select
+                      style={{ width: 200 }}
+                      defaultValue={
+                        token.nowPlayingSettings.hideEffect ||
+                        NowPlayingHideEffects.SLIDE_DOWN
+                      }
+                      onChange={(value: string) => {
+                        handleUpdateTokenSettings({
+                          ...token,
+                          nowPlayingSettings: {
+                            ...token.nowPlayingSettings,
+                            hideEffect: value as NowPlayingHideEffect,
+                          },
+                        })
+                      }}
+                    >
+                      {Object.entries(NowPlayingHideEffects).map(
+                        ([key, value]) => (
+                          <Option key={key} value={value}>
+                            {value}
+                          </Option>
+                        )
+                      )}
+                    </Select>
+                  </div>
+                </div>
+                <Overscan>
+                  <HelperText position='top'>hidden</HelperText>
+                  <HelperText position='bottom'>hidden</HelperText>
+                  <HelperText position='left'>hidden</HelperText>
+                  <HelperText position='right'>hidden</HelperText>
+                  <Screen>
+                    <HelperText position='middle'>visible</HelperText>
+                    <NowPlaying
+                      params={{
+                        tokenId: nowPlaying.tokenId,
+                        name,
+                        tracking,
+                        progress,
+                        interval,
+                        hideEffect,
+                      }}
+                      spotify={spotify}
+                      nowPlaying={nowPlaying}
+                      socket={{
+                        status: SocketConnectionStatuses.CONNECTED,
+                      }}
+                    />
+                  </Screen>
+                </Overscan>
+                <div>
+                  url:
+                  <p>
+                    http://localhost/overlay#/now-playing?tokenId=
+                    {nowPlaying.tokenId}
+                    &name={name}&tracking={tracking}&progress={progress}
+                    &interval=
+                    {interval}&hideEffect={hideEffect}
+                  </p>
+                </div>
               </div>
             )
           })}
@@ -130,8 +263,14 @@ export const PageOBS: React.FunctionComponent<IProps> = ({ spotify }) => (
 )
 
 const smart = connect(
-  ({ spotify, webhook }: RootState) => ({ spotify, webhook }),
-  dispatch => ({})
+  (
+    { spotify, webhook }: RootState,
+    { params }: { params: NowPlayingSettings }
+  ) => ({ spotify, webhook, params }),
+  dispatch => ({
+    handleUpdateTokenSettings: (token: SpotifySetting) =>
+      dispatch(updateTokenSettings(token)),
+  })
 )
 
 export default smart(PageOBS) as ConnectedComponent<any, any>

@@ -1,4 +1,4 @@
-import { Breadcrumb, Button, Icon, Layout, Menu, Table } from 'antd'
+import { Breadcrumb, Button, Layout, Table } from 'antd'
 import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
 import { RootState } from 'twotter'
@@ -12,8 +12,11 @@ interface IProps {
   discord: DiscordState
 }
 
-const { SubMenu } = Menu
-const { Content, Sider } = Layout
+// const { SubMenu } = Menu
+const {
+  Content,
+  // Sider
+} = Layout
 
 const columns = [
   {
@@ -82,7 +85,7 @@ export const PageDiscord: React.FunctionComponent<IProps> = ({ discord }) => {
 
   return (
     <>
-      <Sider width={200} style={{ background: '#fff' }}>
+      {/* <Sider width={200} style={{ background: '#fff' }}>
         <Menu
           mode='inline'
           defaultSelectedKeys={['1']}
@@ -132,7 +135,7 @@ export const PageDiscord: React.FunctionComponent<IProps> = ({ discord }) => {
             <Menu.Item key='12'>option12</Menu.Item>
           </SubMenu>
         </Menu>
-      </Sider>
+      </Sider> */}
       <Layout style={{ padding: '0 24px 24px' }}>
         <Breadcrumb style={{ margin: '16px 0' }}>
           <Breadcrumb.Item>Home</Breadcrumb.Item>

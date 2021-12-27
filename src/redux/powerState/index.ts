@@ -8,7 +8,16 @@ export enum status {
   UNLOCK_SCREEN = 'unlock-screen',
 }
 
-export type PowerState = status
+export interface PowerState {
+  powerState: status
+  idleTime: number
+  presence: Presence
+}
+
+export enum Presence {
+  IDLE = 'idle',
+  ACTIVE = 'active',
+}
 
 export * from './actions'
 
@@ -25,7 +34,8 @@ export const updateEvents = [
   status.UNLOCK_SCREEN,
 ]
 
-export const preventedPowerStates = (powerState: PowerState) =>
+export const preventedPowerStates = (powerState: status) =>
   preventInterval.includes(powerState)
-export const updatePowerStates = (powerState: PowerState) =>
+
+export const updatePowerStates = (powerState: status) =>
   updateEvents.includes(powerState)

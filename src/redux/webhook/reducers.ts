@@ -11,6 +11,7 @@ export default (
 
   const types = {
     [ACTION_TYPES.INITIAL]: () => ({
+      ...state,
       ...payload.state,
     }),
     [ACTION_TYPES.ADD_WEBHOOK]: () => ({
@@ -25,6 +26,20 @@ export default (
       ...state,
       webhooks: state.webhooks.map(s =>
         s.id === payload.webhook.id ? payload.webhook : s
+      ),
+    }),
+    [ACTION_TYPES.ADD_MESSAGE]: () => ({
+      ...state,
+      messages: [...state.messages, payload.message],
+    }),
+    [ACTION_TYPES.REMOVE_MESSAGE]: () => ({
+      ...state,
+      messages: state.messages.filter(s => s.id !== payload.message.id),
+    }),
+    [ACTION_TYPES.UPDATE_MESSAGE]: () => ({
+      ...state,
+      messages: state.messages.map(s =>
+        s.id === payload.message.id ? payload.message : s
       ),
     }),
   }

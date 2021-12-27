@@ -4,36 +4,56 @@ import {
   Icon,
   Input,
   Layout,
-  Menu,
   Radio,
   Select,
   Table,
+  Tooltip,
 } from 'antd'
 import React, { useState } from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
 import { ReduxActionUpdate, RootState } from 'twotter'
+import { resolveMessage } from '../../../helpers/message'
+import { OBSState } from '../../../redux/obs'
+import { ISceneSetting, SettingsState } from '../../../redux/settings'
+import { TwitchSetting, TwitchState } from '../../../redux/twitch'
 import {
+  addMessage,
   addWebhook,
+  removeMessage,
   removeWebhook,
+  updateMessage,
   updateWebhook,
   WebhookHooks,
+  WebhookMessage,
+  WebhookMessageParams,
   WebhookParams,
   WebhookSetting,
   WebhookState,
 } from '../../../redux/webhook'
 
 interface IProps {
+  obs: OBSState
+  twitch: TwitchState
   webhook: WebhookState
+  settings: SettingsState
   handleAddWebhook: (webhook: WebhookParams) => ReduxActionUpdate
   handleUpdateWebhook: (webhook: WebhookSetting) => ReduxActionUpdate
   handleRemoveWebhook: (webhook: WebhookSetting) => ReduxActionUpdate
+  handleAddMessage: (message: WebhookMessageParams) => ReduxActionUpdate
+  handleUpdateMessage: (message: WebhookMessage) => ReduxActionUpdate
+  handleRemoveMessage: (message: WebhookMessage) => ReduxActionUpdate
 }
 
-const { SubMenu } = Menu
-const { Content, Sider } = Layout
+// const { SubMenu } = Menu
+const {
+  Content,
+  // Sider
+} = Layout
 const { Option } = Select
 
 const columns = (
+  messages: WebhookMessage[],
+  twitchTokens: TwitchSetting[],
   handleUpdateWebhook: (value: WebhookSetting) => ReduxActionUpdate,
   handleRemoveWebhook: (value: WebhookSetting) => ReduxActionUpdate
 ) => [
@@ -66,6 +86,54 @@ const columns = (
     ),
   },
   {
+    title: 'Twitch Accounts',
+    dataIndex: 'twitchIds',
+    render: (text: string[], record: WebhookSetting) => (
+      <Select
+        style={{ width: 200 }}
+        defaultValue={text}
+        mode='multiple'
+        allowClear
+        onChange={(value: string[]) => {
+          handleUpdateWebhook({
+            ...record,
+            twitchIds: value,
+          })
+        }}
+      >
+        {twitchTokens.map(({ id, name }) => (
+          <Option value={id} key={`${record.id}-${name}`}>
+            {name}
+          </Option>
+        ))}
+      </Select>
+    ),
+  },
+  {
+    title: 'Messages',
+    dataIndex: 'messageIds',
+    render: (text: string[], record: WebhookSetting) => (
+      <Select
+        style={{ width: 200 }}
+        defaultValue={text}
+        mode='multiple'
+        allowClear
+        onChange={(value: string[]) => {
+          handleUpdateWebhook({
+            ...record,
+            messageIds: value,
+          })
+        }}
+      >
+        {messages.map(({ id, name }) => (
+          <Option value={id} key={`${record.id}-${name}`}>
+            {name}
+          </Option>
+        ))}
+      </Select>
+    ),
+  },
+  {
     title: 'URL',
     dataIndex: 'url',
     render: (text: string) => <a>{text}</a>,
@@ -81,19 +149,97 @@ const columns = (
   },
 ]
 
+const messageColumns = (
+  account: TwitchSetting,
+  scene: ISceneSetting,
+  handleUpdateMessage: (value: WebhookMessage) => ReduxActionUpdate,
+  handleRemoveMessage: (value: WebhookMessage) => ReduxActionUpdate
+) => [
+  {
+    title: 'Name',
+    dataIndex: 'name',
+  },
+  {
+    title: 'Hook',
+    dataIndex: 'hook',
+    render: (text: string, record: WebhookMessage) => (
+      <Select
+        style={{ width: 200 }}
+        defaultValue={text}
+        allowClear
+        onChange={(value: string) => {
+          handleUpdateMessage({
+            ...record,
+            hook: value,
+          })
+        }}
+      >
+        {Object.entries(WebhookHooks).map(([key, hook]) => (
+          <Option value={hook} key={`${record.id}-${key}`}>
+            {hook}
+          </Option>
+        ))}
+      </Select>
+    ),
+  },
+  {
+    title: 'Message With Category',
+    dataIndex: 'withCategory',
+    render: (withCategory: string) => (
+      <Tooltip title={resolveMessage({ withCategory }, scene, account)}>
+        {withCategory}
+      </Tooltip>
+    ),
+  },
+  {
+    title: 'Message Without Category',
+    dataIndex: 'withoutCategory',
+    render: (withoutCategory: string) => (
+      <Tooltip title={resolveMessage({ withoutCategory }, scene, account)}>
+        {withoutCategory}
+      </Tooltip>
+    ),
+  },
+  {
+    title: 'Actions',
+    dataIndex: 'id',
+    render: (text: string, record: WebhookMessage) => (
+      <Button onClick={() => handleRemoveMessage(record)}>
+        <Icon type='delete' />
+      </Button>
+    ),
+  },
+]
+
 export const PageWebhooks: React.FunctionComponent<IProps> = ({
+  obs,
+  settings,
+  twitch,
   webhook,
   handleAddWebhook,
   handleUpdateWebhook,
   handleRemoveWebhook,
+  handleAddMessage,
+  handleUpdateMessage,
+  handleRemoveMessage,
 }) => {
   const [name, setName] = useState<string>('')
+  const [messageName, setMessageName] = useState<string>('')
+  const [messageHook, setMessageHook] = useState<string>('')
+  const [messageWithCategory, setMessageWithCategory] = useState<string>('')
+  const [messageWithoutCategory, setMessageWithoutCategory] =
+    useState<string>('')
   const [url, setUrl] = useState<string>('')
   const [enabled, setEnabled] = useState<boolean>(true)
 
+  const account = twitch.tokens[0]
+  const scene =
+    settings?.scenes.find(({ sceneName }) => sceneName === obs.currentScene) ||
+    settings?.scenes[0]
+
   return (
     <>
-      <Sider width={200} style={{ background: '#fff' }}>
+      {/* <Sider width={200} style={{ background: '#fff' }}>
         <Menu
           mode='inline'
           defaultSelectedKeys={['1']}
@@ -143,7 +289,7 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
             <Menu.Item key='12'>option12</Menu.Item>
           </SubMenu>
         </Menu>
-      </Sider>
+      </Sider> */}
       <Layout style={{ padding: '0 24px 24px' }}>
         <Breadcrumb style={{ margin: '16px 0' }}>
           <Breadcrumb.Item>Home</Breadcrumb.Item>
@@ -160,7 +306,7 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
         >
           <div>
             <div>
-              Add new:
+              Add new Webhook:
               <Input
                 placeholder='Name'
                 onChange={e => setName(e.currentTarget.value)}
@@ -179,9 +325,6 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
               </Radio.Group>
               <Button
                 onClick={() => {
-                  setName('')
-                  setUrl('')
-
                   handleAddWebhook({
                     name,
                     url,
@@ -193,9 +336,76 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
               </Button>
             </div>
             <Table
-              columns={columns(handleUpdateWebhook, handleRemoveWebhook)}
+              columns={columns(
+                webhook.messages,
+                twitch.tokens,
+                handleUpdateWebhook,
+                handleRemoveWebhook
+              )}
               rowKey='id'
               dataSource={webhook.webhooks}
+            />
+          </div>
+
+          <div>
+            Replacing placeholders, examples:
+            <pre>{`
+<br> = Line Break
+<category> = ${scene?.category}
+<channel-name> = ${account?.name}
+<channel-url> = https://twitch.tv/${account?.name}
+              `}</pre>
+          </div>
+
+          <div>
+            <div>
+              Add new message:
+              <Input
+                placeholder='Name'
+                onChange={e => setMessageName(e.currentTarget.value)}
+              />
+              <Select
+                style={{ width: 200 }}
+                onChange={(value: string) => {
+                  setMessageHook(value)
+                }}
+              >
+                {Object.entries(WebhookHooks).map(([key, hook]) => (
+                  <Option value={hook} key={`${hook}-${key}`}>
+                    {hook}
+                  </Option>
+                ))}
+              </Select>
+              <Input
+                placeholder='Message with <category>'
+                onChange={e => setMessageWithCategory(e.currentTarget.value)}
+              />
+              <Input
+                placeholder='Message without category'
+                onChange={e => setMessageWithoutCategory(e.currentTarget.value)}
+              />
+              <Button
+                onClick={() => {
+                  handleAddMessage({
+                    name: messageName,
+                    hook: messageHook,
+                    withCategory: messageWithCategory,
+                    withoutCategory: messageWithoutCategory,
+                  })
+                }}
+              >
+                Add
+              </Button>
+            </div>
+            <Table
+              columns={messageColumns(
+                account,
+                scene,
+                handleUpdateMessage,
+                handleRemoveMessage
+              )}
+              rowKey='id'
+              dataSource={webhook.messages}
             />
           </div>
         </Content>
@@ -205,13 +415,25 @@ export const PageWebhooks: React.FunctionComponent<IProps> = ({
 }
 
 const smart = connect(
-  ({ webhook }: RootState) => ({ webhook }),
+  ({ obs, settings, twitch, webhook }: RootState) => ({
+    obs,
+    settings,
+    twitch,
+    webhook,
+  }),
   dispatch => ({
     handleAddWebhook: (webhook: WebhookParams) => dispatch(addWebhook(webhook)),
     handleUpdateWebhook: (webhook: WebhookSetting) =>
       dispatch(updateWebhook(webhook)),
     handleRemoveWebhook: (webhook: WebhookSetting) =>
       dispatch(removeWebhook(webhook)),
+
+    handleAddMessage: (message: WebhookMessageParams) =>
+      dispatch(addMessage(message)),
+    handleUpdateMessage: (message: WebhookMessage) =>
+      dispatch(updateMessage(message)),
+    handleRemoveMessage: (message: WebhookMessage) =>
+      dispatch(removeMessage(message)),
   })
 )
 

@@ -67,3 +67,10 @@ export const updateInterval = (interval: number): ReduxActionUpdate => ({
   type: ACTION_TYPES.SET_INTERVAL,
   payload: { interval },
 })
+
+export const updateTokenSettings = (
+  token: SpotifySetting
+): ReduxActionUpdate => ({
+  type: ACTION_TYPES.UPDATE_TOKEN_SETTINGS,
+  payload: { token },
+})

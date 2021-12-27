@@ -2,6 +2,7 @@ import { call, delay, select, take } from 'redux-saga/effects'
 import { connectionStatus } from '.'
 import ACTION_TYPES from './actionTypes/index'
 import {
+  callToggleAfkGroupVisibility,
   requestConnect,
   requestDisconnect,
   requestScenes,
@@ -67,5 +68,28 @@ export function* watchUpdateCurrentScene() {
     yield take(ACTION_TYPES.CURRENT_SCENE)
     yield delay(100)
     yield call(switchingSceneWebhook)
+  }
+}
+
+export function* tryToReconnect() {
+  while (true) {
+    yield delay(5 * 1000)
+    const { obs } = yield select()
+    if (
+      ![
+        connectionStatus.CONNECTED,
+        connectionStatus.CONNECTING,
+        connectionStatus.DISCONNECTING,
+      ].includes(obs.connection.status)
+    ) {
+      yield call(requestConnect)
+    }
+  }
+}
+
+export function* toggleAfkGroupVisibility() {
+  while (true) {
+    const { payload } = yield take(ACTION_TYPES.CHANGE_AFK_GROUP_VISIBILITY)
+    yield call(callToggleAfkGroupVisibility, payload.visible)
   }
 }

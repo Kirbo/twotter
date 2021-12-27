@@ -22,3 +22,10 @@ export const switchScene = (currentScene: string = ''): ReduxActionUpdate => ({
   type: ACTION_TYPES.SWITCH_SCENE,
   payload: { currentScene },
 })
+
+export const changeAfkGroupVisibility = (
+  visible: boolean = false
+): ReduxActionUpdate => ({
+  type: ACTION_TYPES.CHANGE_AFK_GROUP_VISIBILITY,
+  payload: { visible },
+})

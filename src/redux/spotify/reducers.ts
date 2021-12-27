@@ -16,6 +16,7 @@ export default (
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): SpotifyState => ({
+      ...state,
       ...payload.state,
     }),
     [ACTION_TYPES.ADD_AUTHENTICATION]: (): SpotifyState => ({
@@ -85,6 +86,13 @@ export default (
     [ACTION_TYPES.SET_INTERVAL]: (): SpotifyState => ({
       ...state,
       interval: payload.interval,
+    }),
+    [ACTION_TYPES.UPDATE_TOKEN_SETTINGS]: (): SpotifyState => ({
+      ...state,
+      tokens: state.tokens.map(
+        (token: SpotifySetting): SpotifySetting =>
+          token.id === payload.token.id ? { ...token, ...payload.token } : token
+      ),
     }),
   }
 

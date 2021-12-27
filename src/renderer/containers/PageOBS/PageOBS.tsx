@@ -1,35 +1,33 @@
-import { RootState } from 'twotter'
-
-import React from 'react'
 import {
-  Layout,
-  Menu,
   Breadcrumb,
-  Icon,
   Button,
   Input,
-  Table,
+  InputNumber,
+  Layout,
+  Radio,
   Select,
+  Table,
 } from 'antd'
 import { ipcRenderer } from 'electron'
+import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
-
-import { OBSState, connectionStatus } from '../../../redux/obs'
-import {
-  ServerState,
-  SettingsState,
-  addSetting,
-  saveSetting,
-} from '../../../redux/settings'
-import { saveServer } from '../../../redux/settings/actions'
+import { RootState } from 'twotter'
+import { debounce } from '../../../helpers/utils'
+import { connectionStatus, OBSState } from '../../../redux/obs'
 import {
   requestConnect,
   requestDisconnect,
 } from '../../../redux/obs/actions/connection'
 import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes'
-
-import { Current, Category } from './Styled'
+import {
+  addSetting,
+  saveSetting,
+  ServerState,
+  SettingsState,
+} from '../../../redux/settings'
+import { saveServer } from '../../../redux/settings/actions'
 import { TwitchState } from '../../../redux/twitch'
+import { Category, Current, Setting } from './Styled'
 
 interface IProps {
   obs: OBSState
@@ -48,8 +46,11 @@ interface ISceneRow {
   name: string
 }
 
-const { SubMenu } = Menu
-const { Content, Sider } = Layout
+// const { SubMenu } = Menu
+const {
+  Content,
+  // Sider
+} = Layout
 const { Option } = Select
 
 export const PageOBS: React.FunctionComponent<IProps> = ({
@@ -122,7 +123,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
 
   return (
     <>
-      <Sider width={200} style={{ background: '#fff' }}>
+      {/* <Sider width={200} style={{ background: '#fff' }}>
         <Menu
           mode='inline'
           defaultSelectedKeys={['1']}
@@ -172,7 +173,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
             <Menu.Item key='12'>option12</Menu.Item>
           </SubMenu>
         </Menu>
-      </Sider>
+      </Sider> */}
       <Layout style={{ padding: '0 24px 24px' }}>
         <Breadcrumb style={{ margin: '16px 0' }}>
           <Breadcrumb.Item>Home</Breadcrumb.Item>
@@ -263,6 +264,47 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
                   ))}
                 </Select>
                 <Input value={category} onChange={onCategoryChange} />
+              </Category>
+
+              <Category>
+                <h1>AFK Settings</h1>
+                <Setting>
+                  AFK Time delay
+                  <InputNumber
+                    placeholder="Duration to consider you're away from keyboard"
+                    min={10}
+                    max={30 * 60}
+                    onChange={value => {
+                      debounce(
+                        callSaveSetting({
+                          afk: {
+                            ...settings.afk,
+                            time: value,
+                          },
+                        })
+                      )
+                    }}
+                    defaultValue={settings.afk.time}
+                  />
+                </Setting>
+                <Setting>
+                  Toggle AFK group visibility:
+                  <Radio.Group
+                    defaultValue={settings.afk.toggleGroup}
+                    buttonStyle='solid'
+                    onChange={e => {
+                      callSaveSetting({
+                        afk: {
+                          ...settings.afk,
+                          toggleGroup: e.target.value,
+                        },
+                      })
+                    }}
+                  >
+                    <Radio.Button value={true}>Enabled</Radio.Button>
+                    <Radio.Button value={false}>Disabled</Radio.Button>
+                  </Radio.Group>
+                </Setting>
               </Category>
             </React.Fragment>
           ) : null}

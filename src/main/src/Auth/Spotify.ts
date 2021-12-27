@@ -52,6 +52,13 @@ export const handleSpotifyAuth = (uri: string) =>
               userId: id,
               images,
               status: 'fetched',
+              nowPlayingSettings: {
+                name: 'true',
+                tracking: 'true',
+                progress: 'true',
+                interval: '1',
+                hideEffect: 'slideDown',
+              },
             }
             store.dispatch(addAuthentication(token))
             resolve(response)

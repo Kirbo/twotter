@@ -1,15 +1,8 @@
-import { GenericObject } from 'twotter'
+import { SceneItem } from 'obs-websocket-js'
 
 export interface Scene {
-  domain: string
-  email_domain: string
-  emojis: GenericObject[]
-  enabled: boolean
-  icon: GenericObject[]
-  id: string
   name: string
-  profile: GenericObject[]
-  token: string
+  sources: SceneItem[]
 }
 
 export enum connectionStatus {

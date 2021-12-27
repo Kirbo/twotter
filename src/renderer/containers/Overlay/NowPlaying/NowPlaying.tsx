@@ -1,20 +1,27 @@
 import { Progress } from 'antd'
-import React from 'react'
+import React, { useState } from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
 import { RootState } from 'twotter'
 import { SocketConnectionStatuses, SocketState } from '../../../../redux/socket'
-import { NowPlayingState } from '../../../../redux/spotify'
+import { NowPlayingSettings, NowPlayingState } from '../../../../redux/spotify'
 import { updateInterval } from '../../../../redux/spotify/actions'
 import store from '../../../../redux/storeOverlay'
 import { lengthFormat } from '../../../lib/utils'
 import { Text, Wrapper } from './Styled'
 
 interface IProps {
-  classname: string
-  params: any
-  nowPlaying: any
+  classname?: string
+  nowPlaying?: any
   spotify: any
   socket: SocketState
+  params: {
+    router?: {
+      location: {
+        query: object
+      }
+    }
+    tokenId: string
+  } & NowPlayingSettings
 }
 
 interface NowPlayingWrapperProps {
@@ -23,6 +30,7 @@ interface NowPlayingWrapperProps {
   spotify: any
   socket: any
   router: any
+  params?: NowPlayingSettings
 }
 
 interface NowPlayingWrapperState {
@@ -48,6 +56,9 @@ interface NowPlayingWrapperState {
 const refWrapper: any = React.createRef()
 const refText: any = React.createRef()
 
+let delayTimeout: NodeJS.Timeout
+let statusChanged = false
+
 export const NowPlaying: React.FunctionComponent<IProps> = ({
   classname,
   params,
@@ -55,6 +66,8 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
   spotify,
   socket,
 }) => {
+  const [delay, setDelay] = useState(5)
+
   if (nowPlaying) {
     let display = ''
     const tracking = `(${lengthFormat(nowPlaying.progressMs)} / ${lengthFormat(
@@ -89,6 +102,26 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
       store.dispatch(updateInterval(JSON.parse(params.interval)))
     }
 
+    if (nowPlaying.isPlaying && delay !== 5 && statusChanged === false) {
+      statusChanged = true
+      clearTimeout(delayTimeout)
+      delayTimeout = setTimeout(() => {
+        setDelay(5)
+        statusChanged = false
+      }, 0)
+    } else if (
+      !nowPlaying.isPlaying &&
+      delay !== 0 &&
+      statusChanged === false
+    ) {
+      statusChanged = true
+      clearTimeout(delayTimeout)
+      delayTimeout = setTimeout(() => {
+        setDelay(0)
+        statusChanged = false
+      }, delay * 1000)
+    }
+
     display =
       params.name && JSON.parse(params.name)
         ? `${nowPlaying.artist} - ${nowPlaying.song}`
@@ -105,6 +138,7 @@ export const NowPlaying: React.FunctionComponent<IProps> = ({
         isPlaying={nowPlaying.isPlaying}
         ref={refWrapper}
         hideEffect={hideEffect}
+        delay={delay}
       >
         {display && (
           <Text className={`info ${classname}`}>
@@ -129,13 +163,18 @@ class NowPlayingWrapper extends React.Component<
 
   constructor(props: NowPlayingWrapperProps) {
     super(props)
+
+    const params = {
+      ...props.router.location.query,
+      ...props.params,
+    }
+
     this.state = {
       isLonger: false,
       scrolling: false,
-      params: props.router.location.query,
+      params,
       nowPlaying: props.spotify.nowPlaying.find(
-        (t: NowPlayingState) =>
-          t.tokenId === props.router.location.query.tokenId
+        (t: NowPlayingState) => t.tokenId === params.tokenId
       ),
       classname: '',
     }

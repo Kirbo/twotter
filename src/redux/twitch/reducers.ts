@@ -1,8 +1,7 @@
 import { ReduxActionUpdate } from 'twotter'
-
+import { TwitchSetting, TwitchState } from '.'
 import ACTION_TYPES from './actionTypes'
 import initialState from './initialState'
-import { TwitchState, TwitchSetting } from '.'
 
 export default (
   state: TwitchState = initialState,
@@ -12,6 +11,7 @@ export default (
 
   const types = {
     [ACTION_TYPES.INITIAL]: (): TwitchState => ({
+      ...state,
       ...payload.state,
     }),
     [ACTION_TYPES.ADD_AUTHENTICATION]: (): TwitchState => ({

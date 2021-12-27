@@ -1,17 +1,14 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import 'source-map-support/register'
-
-import log from './src/Logger'
-
-import { createMainWindow, allowQuit } from './src/BrowserWindow'
-import MenuBuilder from './src/MenuBuilder'
-import { createTray } from './src/Tray'
-import { watchPowerStates } from './src/PowerMonitor'
-import { handleOpenUrl } from './src/OpenUrl'
-
-import store from '../redux/storeMain'
 import rootSaga from '../redux/rootSaga'
+import store from '../redux/storeMain'
+import { allowQuit, createMainWindow } from './src/BrowserWindow'
+import log from './src/Logger'
+import MenuBuilder from './src/MenuBuilder'
 import { openOBS } from './src/OBS'
+import { handleOpenUrl } from './src/OpenUrl'
+import { watchPowerStates } from './src/PowerMonitor'
+import { createTray } from './src/Tray'
 
 store.runSaga(rootSaga)
 

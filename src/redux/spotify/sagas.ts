@@ -47,8 +47,6 @@ export function* songChangedWebhook() {
           axios.post(webhook.url, {
             content,
           })
-
-          // console.log('content', content);
         }
       })
     })
@@ -71,11 +69,6 @@ export function compareNowPlaying(state: RootState, current: NowPlayingState) {
           old?.durationMs !== current.durationMs)) ||
       (!old?.isPlaying && current.isPlaying)
     ) {
-      console.log(
-        `${current.artist} - ${current.song} (${current.album}) ${
-          current.durationMs / 1000
-        }sec`
-      )
       store.dispatch(songChanged(current))
     } else {
       store.dispatch(nowPlaying(current))
