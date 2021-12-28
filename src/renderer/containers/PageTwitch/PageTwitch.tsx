@@ -1,15 +1,20 @@
-import { Breadcrumb, Button, Layout } from 'antd'
+import { Breadcrumb, Button, Icon, Layout, Table } from 'antd'
 import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
-import { RootState } from 'twotter'
+import { ReduxActionUpdate, RootState } from 'twotter'
 import packageJson from '../../../../package.json'
-import { TwitchState } from '../../../redux/twitch'
+import {
+  removeAuthentication,
+  TwitchSetting,
+  TwitchState,
+} from '../../../redux/twitch'
 import { openExternal } from '../../lib/utils'
 
 const protocol = packageJson.product.Protocol
 
 interface IProps {
   twitch: TwitchState
+  handleRemoveAccount: (token: TwitchSetting) => ReduxActionUpdate
 }
 
 // const { SubMenu } = Menu
@@ -18,7 +23,29 @@ const {
   // Sider
 } = Layout
 
-export const PageTwitch: React.FunctionComponent<IProps> = ({ twitch }) => (
+const columns = (
+  twitchTokens: TwitchSetting[],
+  removeAuthentication: (token: TwitchSetting) => ReduxActionUpdate
+) => [
+  {
+    title: 'Name',
+    dataIndex: 'name',
+  },
+  {
+    title: 'Actions',
+    dataIndex: 'id',
+    render: (text: string, record: TwitchSetting) => (
+      <Button onClick={() => removeAuthentication(record)}>
+        <Icon type='delete' />
+      </Button>
+    ),
+  },
+]
+
+export const PageTwitch: React.FunctionComponent<IProps> = ({
+  twitch,
+  handleRemoveAccount,
+}) => (
   <>
     {/* <Sider width={200} style={{ background: '#fff' }}>
       <Menu
@@ -94,7 +121,11 @@ export const PageTwitch: React.FunctionComponent<IProps> = ({ twitch }) => (
         >
           Authorize Twitch APP
         </Button>
-        <pre>{JSON.stringify(twitch, null, 2)}</pre>
+        <Table
+          columns={columns(twitch.tokens, handleRemoveAccount)}
+          rowKey='id'
+          dataSource={twitch.tokens}
+        />
       </Content>
     </Layout>
   </>
@@ -102,7 +133,10 @@ export const PageTwitch: React.FunctionComponent<IProps> = ({ twitch }) => (
 
 const smart = connect(
   ({ twitch }: RootState) => ({ twitch }),
-  dispatch => ({})
+  dispatch => ({
+    handleRemoveAccount: (token: TwitchSetting) =>
+      dispatch(removeAuthentication(token)),
+  })
 )
 
 export default smart(PageTwitch) as ConnectedComponent<any, any>

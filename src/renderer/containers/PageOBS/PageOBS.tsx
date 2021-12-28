@@ -13,7 +13,7 @@ import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
 import { RootState } from 'twotter'
 import { debounce } from '../../../helpers/utils'
-import { connectionStatus, OBSState } from '../../../redux/obs'
+import { connectionStatus, OBSState, Scene } from '../../../redux/obs'
 import {
   requestConnect,
   requestDisconnect,
@@ -21,6 +21,7 @@ import {
 import { requestScenes, switchScene } from '../../../redux/obs/actions/scenes'
 import {
   addSetting,
+  ISceneSetting,
   saveSetting,
   ServerState,
   SettingsState,
@@ -73,15 +74,57 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
       render: (text: string) =>
         text === obs.currentScene ? <Current>{text}</Current> : text,
     },
+    {
+      title: 'Twitch Account',
+      dataIndex: 'twitchAccount',
+      render: (text: string, { name }: Scene) => {
+        const currentSetting = settings.scenes.find(
+          ({ sceneName }: ISceneSetting) => sceneName === name
+        )
+
+        return (
+          <Select
+            style={{ width: 200 }}
+            defaultValue={currentSetting?.twitchId}
+            allowClear
+            onChange={(value: string) => {
+              onTwitchAccountChange({
+                sceneName: name,
+                twitchId: value,
+              })
+            }}
+          >
+            {twitch.tokens?.map(({ id, name }) => (
+              <Option value={id} key={id}>
+                {name}
+              </Option>
+            ))}
+          </Select>
+        )
+      },
+    },
+    {
+      title: 'Category',
+      dataIndex: 'category',
+      render: (text: string, { name }: Scene) => {
+        const currentSetting = settings.scenes.find(
+          ({ sceneName }: ISceneSetting) => sceneName === name
+        )
+
+        return (
+          <Input
+            value={currentSetting?.category}
+            onChange={({ target }) => {
+              onCategoryChange({
+                sceneName: name,
+                category: target.value,
+              })
+            }}
+          />
+        )
+      },
+    },
   ]
-
-  const { category, twitchId }: any =
-    settings.scenes.find((s: any) => s.sceneName === obs.currentScene) || {}
-
-  const selectedTwitchId = twitchId
-  // if (!selectedTwitchId && twitch.tokens.length > 0) {
-  //   selectedTwitchId = twitch.tokens[0].id;
-  // }
 
   const setServer = (field: string) => (e: any) => {
     callSaveServer({
@@ -91,33 +134,38 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
   }
 
   const onCategoryChange = ({
-    target,
-  }: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    const { value } = target
-    const callback = settings.scenes.find(
+    sceneName,
+    category,
+  }: {
+    sceneName: string
+    category: string
+  }) => {
+    const currentSetting = settings.scenes.find(
       (s: any) => s.sceneName === obs.currentScene
     )
-      ? callSaveSetting
-      : callAddSetting
+    const callback = currentSetting ? callSaveSetting : callAddSetting
     callback({
-      twitchId: selectedTwitchId,
-      sceneName: obs.currentScene,
-      category: value,
+      twitchId: currentSetting?.twitchId,
+      sceneName,
+      category,
     })
   }
 
-  const onTwitchAccountChange = (
-    value: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
-  ) => {
-    const callback = settings.scenes.find(
+  const onTwitchAccountChange = ({
+    sceneName,
+    twitchId,
+  }: {
+    sceneName: string
+    twitchId: string
+  }) => {
+    const currentSetting = settings.scenes.find(
       (s: any) => s.sceneName === obs.currentScene
     )
-      ? callSaveSetting
-      : callAddSetting
+    const callback = currentSetting ? callSaveSetting : callAddSetting
     callback({
-      sceneName: obs.currentScene,
-      category,
-      twitchId: value,
+      sceneName,
+      category: currentSetting?.category,
+      twitchId,
     })
   }
 
@@ -252,19 +300,6 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
                   }
                 }}
               />
-
-              <Category>
-                Twitch Category:
-                <Select
-                  value={selectedTwitchId}
-                  onChange={onTwitchAccountChange}
-                >
-                  {twitch.tokens.map((t: any) => (
-                    <Option key={t.id}>{t.name}</Option>
-                  ))}
-                </Select>
-                <Input value={category} onChange={onCategoryChange} />
-              </Category>
 
               <Category>
                 <h1>AFK Settings</h1>

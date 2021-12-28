@@ -307,7 +307,7 @@ export function* streamingStatusWebhook() {
           webhook.twitchIds?.includes(id)
         )
 
-        if (message && accounts) {
+        if (message && scene && accounts) {
           accounts.forEach(account => {
             const content = resolveMessage(message, scene, account)
 
@@ -323,7 +323,7 @@ export function* streamingStatusWebhook() {
 
 export function* switchingSceneWebhook() {
   const state: RootState = yield select()
-  const { webhook: webhooksData, settings } = state
+  const { webhook: webhooksData, settings, twitch } = state
   const { messages, webhooks } = webhooksData
   const { currentScene, streaming } = state.obs
 
@@ -343,11 +343,17 @@ export function* switchingSceneWebhook() {
             webhook.messageIds?.includes(id)
         )
 
-        if (scene && message) {
-          const content = resolveMessage(message, scene)
+        const accounts = twitch.tokens.filter(({ id }) =>
+          webhook.twitchIds?.includes(id)
+        )
 
-          axios.post(webhook.url, {
-            content,
+        if (message && scene && accounts) {
+          accounts.forEach(account => {
+            const content = resolveMessage(message, scene, account)
+
+            axios.post(webhook.url, {
+              content,
+            })
           })
         }
       }

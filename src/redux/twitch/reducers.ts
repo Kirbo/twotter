@@ -20,13 +20,13 @@ export default (
     }),
     [ACTION_TYPES.REMOVE_AUTHENTICATION]: (): TwitchState => ({
       ...state,
-      tokens: state.tokens.filter((s: any) => s.id !== payload.id),
+      tokens: state.tokens.filter((s: any) => s.id !== payload.token.id),
     }),
     [ACTION_TYPES.RENAME_AUTHENTICATION]: (): TwitchState => ({
       ...state,
       tokens: state.tokens.map(
         (s: any): TwitchSetting =>
-          s.id === payload.id ? { ...s, name: payload.name } : s
+          s.id === payload.token.id ? { ...s, name: payload.token.name } : s
       ),
     }),
     [ACTION_TYPES.REFRESH_AUTHENTICATION]: (): TwitchState => ({
