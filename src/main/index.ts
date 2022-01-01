@@ -85,9 +85,13 @@ const onOpenUrl = (uri: string) => {
 
 const gotTheLock = app.requestSingleInstanceLock()
 
+const extensionsFilePath = `${app.getPath('userData')}/DevTools Extensions`
+
 // if (isDevelopment) {
 
-fs.unlinkSync(`${app.getPath('userData')}/DevTools Extensions`)
+if (fs.existsSync(extensionsFilePath)) {
+  fs.unlinkSync(extensionsFilePath)
+}
 
 app.whenReady().then(() => {
   require('devtron').install()
