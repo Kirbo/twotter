@@ -186,7 +186,10 @@ export function requestScenes() {
       return
     }
 
-    store.dispatch(scenes.updateCurrentScene(data.currentScene))
+    const { obs } = store.getState()
+    if (obs.currentScene !== data.currentScene) {
+      store.dispatch(scenes.updateCurrentScene(data.currentScene))
+    }
     store.dispatch(scenes.updateScenes(data.scenes))
   })
 }

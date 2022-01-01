@@ -65,9 +65,13 @@ export function* watchSwitchScene() {
 
 export function* watchUpdateCurrentScene() {
   while (true) {
-    yield take(ACTION_TYPES.CURRENT_SCENE)
+    const { payload } = yield take(ACTION_TYPES.CURRENT_SCENE)
+    const { obs } = yield select()
     yield delay(100)
-    yield call(switchingSceneWebhook)
+
+    if (payload.currentScene !== obs.currentScene) {
+      yield call(switchingSceneWebhook)
+    }
   }
 }
 

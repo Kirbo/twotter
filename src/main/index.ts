@@ -1,16 +1,18 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow } from 'electron'
+import installExtension, {
+  REACT_DEVELOPER_TOOLS,
+  REDUX_DEVTOOLS,
+} from 'electron-devtools-installer'
+import fs from 'fs'
 import 'source-map-support/register'
 import rootSaga from '../redux/rootSaga'
 import store from '../redux/storeMain'
 import { allowQuit, createMainWindow } from './src/BrowserWindow'
 import log from './src/Logger'
 import MenuBuilder from './src/MenuBuilder'
-import { openOBS } from './src/OBS'
 import { handleOpenUrl } from './src/OpenUrl'
 import { watchPowerStates } from './src/PowerMonitor'
 import { createTray } from './src/Tray'
-
-store.runSaga(rootSaga)
 
 let mainWindow: BrowserWindow
 let quit = false
@@ -50,7 +52,6 @@ const handleQuit = () => {
 }
 
 const handleCreateWindow = async () => {
-  watchPowerStates()
   await createTray(mainWindow, handleOpen, handleQuit)
   showDock()
   await createWindow()
@@ -84,6 +85,20 @@ const onOpenUrl = (uri: string) => {
 
 const gotTheLock = app.requestSingleInstanceLock()
 
+// if (isDevelopment) {
+
+fs.unlinkSync(`${app.getPath('userData')}/DevTools Extensions`)
+
+app.whenReady().then(() => {
+  require('devtron').install()
+  ;[REACT_DEVELOPER_TOOLS, REDUX_DEVTOOLS].forEach(extension => {
+    installExtension(extension)
+      .then(name => log.info(`Added Extension:  ${name}`))
+      .catch(err => log.error('An error occurred: ', err))
+  })
+})
+// }
+
 if (!gotTheLock) {
   app.quit()
 } else {
@@ -97,6 +112,8 @@ if (!gotTheLock) {
       }
     })
     .on('ready', () => {
+      store.runSaga(rootSaga)
+      watchPowerStates()
       handleCreateWindow()
     })
     .on('second-instance', async (event, argv, cwd) => {
@@ -121,17 +138,3 @@ if (!gotTheLock) {
       }
     })
 }
-
-ipcMain
-  .on('renderer-reload', (event: any) => {
-    delete require.cache[require.resolve('../redux/rootReducer')]
-    store.replaceReducer(require('../redux/rootReducer'))
-
-    delete require.cache[require.resolve('../redux/rootSaga')]
-    store.runSaga(require('../redux/rootSaga'))
-
-    event.returnValue = true
-  })
-  .on('open-obs', (event: any) => {
-    openOBS()
-  })

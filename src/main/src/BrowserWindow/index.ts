@@ -3,7 +3,6 @@ import * as path from 'path'
 import { format as formatUrl } from 'url'
 import packageJson from '../../../../package.json'
 import constants from '../../constants'
-import log from '../Logger'
 import storage from '../Storage'
 
 let saveWindowSettingsTimeout: any = null
@@ -94,31 +93,6 @@ export const createMainWindow = () => {
       window.focus()
     })
   })
-
-  // if (isDevelopment) {
-  require('devtron').install()
-
-  window.webContents.on('did-finish-load', () => {
-    const {
-      default: installExtension,
-      REACT_DEVELOPER_TOOLS,
-      REDUX_DEVTOOLS,
-      REACT_PERF,
-      APOLLO_DEVELOPER_TOOLS,
-    } = require('electron-devtools-installer')
-
-    ;[
-      REACT_DEVELOPER_TOOLS,
-      REDUX_DEVTOOLS,
-      REACT_PERF,
-      APOLLO_DEVELOPER_TOOLS,
-    ].forEach(extension => {
-      installExtension(extension).catch((err: Error) =>
-        log.error('An error occurred: ', err)
-      )
-    })
-  })
-  // }
 
   return window
 }
