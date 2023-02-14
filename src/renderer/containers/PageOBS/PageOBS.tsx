@@ -104,6 +104,27 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
       },
     },
     {
+      title: 'Title',
+      dataIndex: 'title',
+      render: (text: string, { name }: Scene) => {
+        const currentSetting = settings.scenes.find(
+          ({ sceneName }: ISceneSetting) => sceneName === name
+        )
+
+        return (
+          <Input
+            value={currentSetting?.title}
+            onChange={({ target }) => {
+              onTitleChange({
+                sceneName: name,
+                title: target.value,
+              })
+            }}
+          />
+        )
+      },
+    },
+    {
       title: 'Category',
       dataIndex: 'category',
       render: (text: string, { name }: Scene) => {
@@ -133,6 +154,25 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
     })
   }
 
+  const onTitleChange = ({
+    sceneName,
+    title,
+  }: {
+    sceneName: string
+    title: string
+  }) => {
+    const currentSetting = settings.scenes.find(
+      (s: any) => s.sceneName === obs.currentScene
+    )
+    const callback = currentSetting ? callSaveSetting : callAddSetting
+    callback({
+      twitchId: currentSetting?.twitchId,
+      sceneName,
+      category: currentSetting?.category,
+      title,
+    })
+  }
+
   const onCategoryChange = ({
     sceneName,
     category,
@@ -147,6 +187,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
     callback({
       twitchId: currentSetting?.twitchId,
       sceneName,
+      title: currentSetting?.title,
       category,
     })
   }
@@ -164,6 +205,7 @@ export const PageOBS: React.FunctionComponent<IProps> = ({
     const callback = currentSetting ? callSaveSetting : callAddSetting
     callback({
       sceneName,
+      title: currentSetting?.title,
       category: currentSetting?.category,
       twitchId,
     })

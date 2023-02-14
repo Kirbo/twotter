@@ -15,13 +15,12 @@ import { TwitchSetting } from '../../../redux/twitch'
 // const protocol = packageJson.product.Protocol
 
 const tokenApi = 'https://id.twitch.tv/oauth2/token'
-const api = 'https://api.twitch.tv/kraken'
+const api = 'https://api.twitch.tv/helix'
 
 export const generateConfig = (accessToken: string) => ({
   headers: {
     'Client-ID': process.env.TWITCH_OAUTH_CLIENT_ID,
-    Authorization: `OAuth ${accessToken}`,
-    Accept: 'application/vnd.twitchtv.v5+json',
+    Authorization: `Bearer ${accessToken}`,
   },
 })
 
@@ -37,11 +36,17 @@ export const handleTwitchAuth = (uri: string) =>
             const { data } = response
             const { access_token, refresh_token, expires_in } = data
 
-            const me = await axios.get(
-              `${api}/user`,
-              generateConfig(access_token)
-            )
-            const { _id, display_name, logo, bio, partnered } = me.data
+            const config = generateConfig(access_token)
+
+            const users = (await axios.get(`${api}/users`, config)).data
+            const [me] = users.data
+            const {
+              id,
+              display_name,
+              profile_image_url,
+              description,
+              broadcaster_type,
+            } = me
 
             const token = {
               id: uuid(),
@@ -50,10 +55,10 @@ export const handleTwitchAuth = (uri: string) =>
               accessToken: access_token,
               refreshToken: refresh_token,
               name: display_name,
-              userId: _id,
-              logo,
-              bio,
-              partnered,
+              userId: id,
+              logo: profile_image_url,
+              description,
+              broadcaster_type,
             }
             store.dispatch(addAuthentication(token))
             resolve(response)
@@ -94,7 +99,7 @@ export const requestTwitchRefreshToken = (instance: TwitchSetting) =>
           reject(error)
         })
     } catch (error) {
-      log.error('handleSpotifyAuth', error)
+      log.error('handleTwitchAuth', error)
       reject(error)
     }
   })

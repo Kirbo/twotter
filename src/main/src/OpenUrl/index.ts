@@ -1,4 +1,5 @@
 import url from 'url'
+import log from '../Logger'
 import packageJson from '../../../../package.json'
 import { handleDiscordAuth } from '../Auth/Discord'
 import { handleSpotifyAuth } from '../Auth/Spotify'
@@ -29,17 +30,17 @@ export const handleOpenUrl = (uri: string) =>
 
 const handleTwitch = (uri: string) =>
   new Promise((resolve, reject) => {
-    const { pathname } = url.parse(uri)
-    const authPath = url.parse(
-      `${process.env.TWITCH_OAUTH_CALLBACK_TEMPORARY}`
-    ).pathname
+    const { hostname, pathname } = url.parse(uri)
+    const verify = `${hostname}${pathname}`
+    const authPath = url.parse(`${process.env.TWITCH_OAUTH_CALLBACK}`).pathname
 
-    if (pathname === authPath) {
+    if (verify === authPath) {
       handleTwitchAuth(uri)
         .then(response => resolve(response))
         .catch(error => reject(error))
     } else {
-      resolve()
+      log.error(`Rejected: ${verify} === ${authPath} -> ${verify === authPath}`)
+      reject()
     }
   })
 
@@ -55,7 +56,10 @@ const handleDiscord = (uri: string) =>
         .then(response => resolve(response))
         .catch(error => reject(error))
     } else {
-      resolve()
+      log.error(
+        `Rejected: ${pathname} === ${authPath} -> ${pathname === authPath}`
+      )
+      reject()
     }
   })
 
@@ -71,6 +75,9 @@ const handleSpotify = (uri: string) =>
         .then(response => resolve(response))
         .catch(error => reject(error))
     } else {
-      resolve()
+      log.error(
+        `Rejected: ${pathname} === ${authPath} -> ${pathname === authPath}`
+      )
+      reject()
     }
   })

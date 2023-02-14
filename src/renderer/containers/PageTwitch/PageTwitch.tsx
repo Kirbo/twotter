@@ -2,7 +2,7 @@ import { Breadcrumb, Button, Icon, Layout, Table } from 'antd'
 import React from 'react'
 import { connect, ConnectedComponent } from 'react-redux'
 import { ReduxActionUpdate, RootState } from 'twotter'
-import packageJson from '../../../../package.json'
+// import packageJson from '../../../../package.json'
 import {
   removeAuthentication,
   TwitchSetting,
@@ -10,7 +10,7 @@ import {
 } from '../../../redux/twitch'
 import { openExternal } from '../../lib/utils'
 
-const protocol = packageJson.product.Protocol
+// const protocol = packageJson.product.Protocol
 
 interface IProps {
   twitch: TwitchState

@@ -25,6 +25,7 @@ export interface ISceneSetting {
   twitchId: uuid
   sceneName: string
   category: string
+  title: string
 }
 
 export type SceneSetting = ISceneSetting

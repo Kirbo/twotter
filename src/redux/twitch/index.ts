@@ -15,8 +15,8 @@ export interface TwitchSetting {
   name: string
   userId: any
   logo: any
-  bio: any
-  partnered: any
+  description: any
+  broadcaster_type: any
 }
 
 export interface TwitchRefreshToken {
