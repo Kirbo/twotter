@@ -5,14 +5,14 @@ import moment from 'moment'
 import { getParameterByName } from '../Utils'
 import log from '../Logger'
 import store from '../../../redux/storeMain'
-import packageJson from '../../../../package.json'
+// import packageJson from '../../../../package.json'
 import {
   addAuthentication,
   refreshAuthentication,
 } from '../../../redux/twitch/actions'
 import { TwitchSetting } from '../../../redux/twitch'
 
-const protocol = packageJson.product.Protocol
+// const protocol = packageJson.product.Protocol
 
 const tokenApi = 'https://id.twitch.tv/oauth2/token'
 const api = 'https://api.twitch.tv/kraken'
@@ -30,7 +30,7 @@ export const handleTwitchAuth = (uri: string) =>
     try {
       const code = getParameterByName(uri, 'code')
       if (code) {
-        const url = `${tokenApi}?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&client_secret=${process.env.TWITCH_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}`
+        const url = `${tokenApi}?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&client_secret=${process.env.TWITCH_OAUTH_CLIENT_SECRET}&code=${code}&grant_type=authorization_code&redirect_uri=${process.env.TWITCH_OAUTH_CALLBACK_TEMPORARY}`
         axios
           .post(url)
           .then(async response => {
