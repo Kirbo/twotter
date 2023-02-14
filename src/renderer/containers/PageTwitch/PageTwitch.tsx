@@ -115,7 +115,7 @@ export const PageTwitch: React.FunctionComponent<IProps> = ({
         Twitch
         <Button
           onClick={() => {
-            const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}&response_type=code&scope=${process.env.TWITCH_OAUTH_SCOPES}`
+            const url = `https://id.twitch.tv/oauth2/authorize?client_id=${process.env.TWITCH_OAUTH_CLIENT_ID}&redirect_uri=${process.env.TWITCH_OAUTH_CALLBACK_TEMPORARY}&response_type=code&scope=${process.env.TWITCH_OAUTH_SCOPES}`
             openExternal(url)
           }}
         >

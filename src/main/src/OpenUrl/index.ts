@@ -31,7 +31,7 @@ const handleTwitch = (uri: string) =>
   new Promise((resolve, reject) => {
     const { pathname } = url.parse(uri)
     const authPath = url.parse(
-      `${protocol}://${process.env.TWITCH_OAUTH_CALLBACK}`
+      `${process.env.TWITCH_OAUTH_CALLBACK_TEMPORARY}`
     ).pathname
 
     if (pathname === authPath) {
@@ -47,7 +47,7 @@ const handleDiscord = (uri: string) =>
   new Promise((resolve, reject) => {
     const { pathname } = url.parse(uri)
     const authPath = url.parse(
-      `${protocol}://${process.env.DISCORD_OAUTH_CALLBACK}`
+      `${process.env.DISCORD_OAUTH_CALLBACK_TEMPORARY}`
     ).pathname
 
     if (pathname === authPath) {
