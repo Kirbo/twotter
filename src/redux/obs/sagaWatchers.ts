@@ -1,4 +1,5 @@
 import { call, delay, select, take } from 'redux-saga/effects'
+import log from '../../main/src/Logger'
 import { connectionStatus } from '.'
 import ACTION_TYPES from './actionTypes/index'
 import {
@@ -65,8 +66,8 @@ export function* watchSwitchScene() {
 
 export function* watchUpdateCurrentScene() {
   while (true) {
-    const { payload } = yield take(ACTION_TYPES.CURRENT_SCENE)
     const { obs } = yield select()
+    const { payload } = yield take(ACTION_TYPES.CURRENT_SCENE)
     yield delay(100)
 
     if (payload.currentScene !== obs.currentScene) {

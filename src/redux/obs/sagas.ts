@@ -354,9 +354,7 @@ export function* switchingSceneWebhook() {
           accounts.forEach(account => {
             const content = resolveMessage(message, scene, account)
 
-            axios.post(webhook.url, {
-              content,
-            })
+            axios.post(webhook.url, { content })
           })
         }
       }
