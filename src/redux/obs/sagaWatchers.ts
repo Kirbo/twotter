@@ -1,5 +1,4 @@
 import { call, delay, select, take } from 'redux-saga/effects'
-import log from '../../main/src/Logger'
 import { connectionStatus } from '.'
 import ACTION_TYPES from './actionTypes/index'
 import {
