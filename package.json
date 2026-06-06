@@ -136,7 +136,7 @@
     "@types/node": "12",
     "@types/socket.io": "2.1.4",
     "@types/socket.io-client": "1.4.32",
-    "axios": "0.19.2",
+    "axios": "0.32.0",
     "devtron": "1.4.0",
     "electron-devtools-installer": "3.2.0",
     "electron-json-storage-sync": "1.1.1",
